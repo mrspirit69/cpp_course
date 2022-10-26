@@ -13,5 +13,5 @@ std::vector<int> Factorize(int n) {
   if (n != 1) {
     ans.push_back(n);
   }
-    return ans;
+  return ans;
 }
