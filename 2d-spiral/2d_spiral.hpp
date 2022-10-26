@@ -4,7 +4,8 @@ int** MakeSpiral(int n) {
     ans[i] = new int[n];
   }
   int cnt = 0;
-  int l = 0, r = n - 1;
+  int l = 0;
+  int r = n - 1;
   while (cnt < n * n) {
     for (int i = l; i <= r; ++i) {
       ans[l][i] = ++cnt;
