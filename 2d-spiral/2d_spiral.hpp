@@ -1,5 +1,5 @@
 int** MakeSpiral(int n) {
-  int **ans = new int *[n];
+  int** ans = new int*[n];
   for (int i = 0; i < n; i++) {
     ans[i] = new int[n];
   }
@@ -10,16 +10,13 @@ int** MakeSpiral(int n) {
     for (int i = l; i <= r; ++i) {
       ans[l][i] = ++cnt;
     }
-    if (cnt >= n * n) { break; }
-    for (int i = l + 1; i <= r; ++i) {
+    for (int i = l + 1; cnt < n * n && i <= r; ++i) {
       ans[i][r] = ++cnt;
     }
-    if (cnt >= n * n) { break; }
-    for (int i = r - 1; i >= l; --i) {
+    for (int i = r - 1; cnt < n * n && i >= l; --i) {
       ans[r][i] = ++cnt;
     }
-    if (cnt >= n * n) { break; }
-    for (int i = r - 1; i > l; --i) {
+    for (int i = r - 1; cnt < n * n && i > l; --i) {
       ans[i][l] = ++cnt;
     }
     l++;
