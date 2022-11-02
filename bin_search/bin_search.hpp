@@ -1,4 +1,5 @@
 #pragma once
+#include <iostream>
 
 int* LowerBound(int* first, int* last, int value) {
   int l = 0;
