@@ -1,14 +1,13 @@
 #pragma once
 
-int* LowerBound(int* first,const int* last, int value) {
+int* LowerBound(int* first, const int* last, int value) {
   int l = 0;
   int r = last - first;
   while (l < r) {
     int mid = (l + r) / 2;
     if (*(first + mid) >= value) {
       r = mid;
-    }
-    else {
+    } else {
       l = mid + 1;
     }
   }
