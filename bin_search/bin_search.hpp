@@ -1,7 +1,6 @@
 #pragma once
-#include <iostream>
 
-int* LowerBound(int* first, int* last, int value) {
+int* LowerBound(int* first,const int* last, int value) {
   int l = 0;
   int r = last - first;
   while (l < r) {
