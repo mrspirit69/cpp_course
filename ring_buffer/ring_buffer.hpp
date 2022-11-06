@@ -6,7 +6,7 @@
 class RingBuffer {
  private:
   size_t size_ring;
-  size_t max_capacity;
+  size_t max_capacity_;
   int begin_;
   int end_;
   std::vector<int> buff_;
@@ -31,7 +31,7 @@ class RingBuffer {
       return false;
     }
     size_ring++;
-    buff[end_] = element;
+    buff_[end_] = element;
     end_++;
     if (end_ == max_capacity_) {
       end_ = 0;
@@ -44,7 +44,7 @@ class RingBuffer {
       return false;
     }
     size_ring--;
-    *element = buff[begin_];
+    *element = buff_[begin_];
     begin_++;
     if (begin_ == max_capacity_) {
       begin_ = 0;
