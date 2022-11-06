@@ -13,7 +13,7 @@ class RingBuffer {
 
  public:
   explicit RingBuffer(size_t capacity)
-      : size_ring_(capacity), buff_(capacity, 0) {
+      : size_ring_(0), buff_(capacity, 0) {
     begin_ = 0;
     end_ = 0;
     max_capacity_ = capacity;
