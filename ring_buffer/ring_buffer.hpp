@@ -30,7 +30,7 @@ class RingBuffer {
     size_ring_++;
     buff_[end_] = element;
     end_++;
-    if (end_ == max_capacity_) {
+    if (end_ == int(max_capacity_)) {
       end_ = 0;
     }
     return true;
@@ -43,7 +43,7 @@ class RingBuffer {
     size_ring_--;
     *element = buff_[begin_];
     begin_++;
-    if (begin_ == max_capacity_) {
+    if (begin_ == int(max_capacity_)) {
       begin_ = 0;
     }
     return true;
