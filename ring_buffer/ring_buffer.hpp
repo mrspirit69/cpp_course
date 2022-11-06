@@ -1,7 +1,7 @@
 #pragma once
+#include <cstddef>
 #include <iostream>
 #include <vector>
-#include <cstddef>
 
 class RingBuffer {
  private:
@@ -11,7 +11,8 @@ class RingBuffer {
   int end_;
   std::vector<int> buff_;
  public:
-  explicit RingBuffer(size_t capacity) : size_ring_(capacity), buff_(capacity, 0) {
+  explicit RingBuffer(size_t capacity)
+      : size_ring_(capacity), buff_(capacity, 0) {
     begin_ = 0;
     end_ = 0;
     max_capacity_ = capacity;
