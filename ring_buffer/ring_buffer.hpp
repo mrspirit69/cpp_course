@@ -10,6 +10,7 @@ class RingBuffer {
   int begin_;
   int end_;
   std::vector<int> buff_;
+
  public:
   explicit RingBuffer(size_t capacity)
       : size_ring_(capacity), buff_(capacity, 0) {
