@@ -19,12 +19,7 @@ class RingBuffer {
 
   size_t Size() const { return size_ring; }
 
-  bool Empty() const {
-    if (size_ring == 0) {
-      return true;
-    }
-    return false;
-  }
+  bool Empty() const { return size_ring == 0; }
 
   bool TryPush(int element) {
     if (size_ring == max_capacity_) {
