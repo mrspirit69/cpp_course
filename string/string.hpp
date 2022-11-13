@@ -145,7 +145,7 @@ class String {
 
   char& Back() const { return str_[size_]; }
 
-  bool& Empty() { return (size_ == 0); }
+  bool Empty() { return (size_ == 0); }
 
   size_t Size() const { return size_; }
 
