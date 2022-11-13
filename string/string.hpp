@@ -145,7 +145,7 @@ class String {
 
   char& Back() const { return str[size]; }
 
-  bool Empty() { return size == 0; }
+  bool const Empty() { return size == 0; }
 
   size_t Size() const { return size; }
 
@@ -155,11 +155,11 @@ class String {
 
   bool operator<(const String& other) {
     if (size < other.size) { return true; }
-    else if (size > other.size) { return false; }
-    else {
+    if (size > other.size) { return false; }
+    if (size == other,size) {
       for (size_t i = 0; i < size; i++) {
         if (int(str[i]) < int(other.str[i])) { return true; }
-        else if (int(str[i]) > int(other.str[i])) { return false; }
+        if (int(str[i]) > int(other.str[i])) { return false; }
       }
       return false;
     }
