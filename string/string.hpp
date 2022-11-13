@@ -4,31 +4,31 @@
 
 class String {
  private:
-  char* str_;
-  size_t size_;
-  size_t capacity_;
+  char* str;
+  size_t size;
+  size_t capacity;
 
  public:
   String() : size(0), str(nullptr), capacity(0) {}
 
-  String(size_t size, char character) : size_(size), capacity_(size) {
+  String(size_t size, char character) : size(size), capacity(size) {
     str = new char[size];
     for(size_t i = 0; i < size; i++) {
-      str_[i] = character;
+      str[i] = character;
     }
   }
 
-  explicit String(char* c_string) : size_(strlen(c_string)), capacity_(strlen(c_string)) {
-    str_ = new char[strlen(c_string)];
+  explicit String(char* c_string):size(strlen(c_string)), capacity(strlen(c_string)) {
+    str = new char[strlen(c_string)];
     for(int i = 0; i < strlen(c_string); ++i) {
-      str_[i] = c_string[i];
+      str[i] = c_string[i];
     }
   }
 
-  String(const String& other):size_(other.size), capacity_(other.capacity) {
-    str_ = new char[strlen(other.str_)];
-    for(int i = 0; i < strlen(other.str_); ++i) {
-      str_[i] = other.str_[i];
+  String(const String& other):size(other.size), capacity(other.capacity) {
+    str = new char[strlen(other.str)];
+    for(int i = 0; i < strlen(other.str); ++i) {
+      str[i] = other.str[i];
     }
   }
 
