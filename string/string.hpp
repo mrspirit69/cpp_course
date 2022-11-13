@@ -18,7 +18,8 @@ class String {
     }
   }
 
-  explicit String(char* c_string) : size_(strlen(c_string)), capacity_(strlen(c_string)) {
+  explicit String(char* c_string)
+      : size_(strlen(c_string)), capacity_(strlen(c_string)) {
     str_ = new char[strlen(c_string)];
     for (int i = 0; i < strlen(c_string); ++i) {
       str_[i] = c_string[i];
@@ -100,8 +101,7 @@ class String {
       }
       *this = String(tmp);
       delete[] tmp;
-    }
-    else { size_ = new_size; }
+    } else { size_ = new_size; }
   }
 
   void Reserve(const size_t& new_cap) {
@@ -123,7 +123,7 @@ class String {
   void ShrinkToFit() {
     if (capacity_ > size_) {
       char* tmp = new char[size_];
-      for (int  i = 0; i < size_; ++i) {
+      for (int i = 0; i < size_; ++i) {
         tmp[i] = str_[i];
       }
       capacity_ = size_;
@@ -160,26 +160,38 @@ class String {
   char* Data() { return str_; }
 
   bool operator<(const String& other) {
-    if (size_ < other.size_) { return true; }
-    if (size_ > other.size_) { return false; }
+    if (size_ < other.size_) {
+      return true;
+    }
+    if (size_ > other.size_) {
+      return false;
+    }
     if (size_ == other.size_) {
       for (size_t i = 0; i < size_; i++) {
-        if (int(str_[i]) < int(other.str_[i])) { return true; }
-        if (int(str_[i]) > int(other.str_[i])) { return false; }
+        if (int(str_[i]) < int(other.str_[i])) {
+          return true;
+        }
+        if (int(str_[i]) > int(other.str_[i])) {
+          return false;
+        }
       }
       return false;
     }
   }
 
-  bool operator==(const String& other) {
-    return strcmp(str_, other.str_) == 0;
+  bool operator==(const String& other) { return strcmp(str_, other.str_) == 0; }
+
+  bool operator>(const String& other) {
+    return !((this->operator==(other)) or (this->operator<(other)));
   }
 
-  bool operator>(const String& other) { return !((this->operator==(other)) or (this->operator<(other))); }
+  bool operator>=(const String& other) {
+    return ((this->operator==(other)) or (this->operator>(other)));
+  }
 
-  bool operator>=(const String& other) { return ((this->operator==(other)) or (this->operator>(other))); }
-
-  bool operator<=(const String& other) { return ((this->operator==(other)) or (this->operator<(other))); }
+  bool operator<=(const String& other) {
+    return ((this->operator==(other)) or (this->operator<(other)));
+  }
 
   bool operator!=(const String& other) { return !(this->operator==(other)); }
 
@@ -188,8 +200,7 @@ class String {
     for (int i = 0; i < sum.size_; ++i) {
       if (i < size_) {
         sum[i] = str_[i];
-      }
-      else {
+      } else {
         sum[i] = other[i];
       }
     }
@@ -221,5 +232,4 @@ class String {
   friend void operator>>(std::istream& str_cin, String& instance) {
     str_cin >> instance.str_;
   }
-
 };
