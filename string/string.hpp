@@ -82,7 +82,7 @@ class String {
       *this = String(tmp);
       delete[] tmp;
     }
-    else size = new_size;
+    else { size = new_size; }
   }
 
   void Resize(const size_t& new_size, const char& character) {
@@ -145,7 +145,7 @@ class String {
 
   char& Back() const { return str[size]; }
 
-  const bool Empty() { return size == 0; }
+  const bool Empty() { return (size == 0;) }
 
   size_t Size() const { return size; }
 
