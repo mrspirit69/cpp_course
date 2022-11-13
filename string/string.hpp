@@ -9,9 +9,9 @@ class String {
   size_t capacity;
 
  public:
-  String():size(0), str(nullptr), capacity(0) {}
+  String() : size(0), str(nullptr), capacity(0) {}
 
-  String(size_t size, char character): size(size), capacity(size) {
+  String(size_t size, char character) : size(size), capacity(size) {
     str = new char[size];
     for(size_t i = 0; i < size; i++) {
       str[i] = character;
@@ -89,17 +89,13 @@ class String {
     if (capacity < new_size) {
       char *tmp = new char[new_size];
       for (size_t i = 0; i < new_size; i++) {
-        if (i < size) {
-          tmp[i] = str[i];
-        }
-        else {
-          tmp[i] = character;
-        }
+        if (i < size) { tmp[i] = str[i]; }
+        else { tmp[i] = character; }
       }
       *this = String(tmp);
       delete[] tmp;
     }
-    else size = new_size;
+    else { size = new_size; }
   }
 
   void Reserve(const size_t& new_cap) {
@@ -149,12 +145,7 @@ class String {
 
   char& Back() const { return str[size]; }
 
-  bool Empty() {
-    if (size == 0)
-      return true;
-    else
-      return false;
-  }
+  bool Empty() { return size == 0; }
 
   size_t Size() const { return size; }
 
@@ -175,8 +166,7 @@ class String {
   }
 
   bool operator==(const String& other) {
-    if (strcmp(str, other.str) == 0) { return true; }
-    else { return false; }
+    return strcmp(str, other.str) == 0;
   }
 
   bool operator>(const String& other) { return !((this->operator==(other)) or (this->operator<(other))); }
