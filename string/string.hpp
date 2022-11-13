@@ -21,14 +21,14 @@ class String {
   explicit String(char* c_string)
       : size_(strlen(c_string)), capacity_(strlen(c_string)) {
     str_ = new char[strlen(c_string)];
-    for (int i = 0; i < strlen(c_string); ++i) {
+    for (size_t i = 0; i < strlen(c_string); ++i) {
       str_[i] = c_string[i];
     }
   }
 
   String(const String& other) : size_(other.size_), capacity_(other.capacity_) {
     str_ = new char[strlen(other.str_)];
-    for (int i = 0; i < strlen(other.str_); ++i) {
+    for (size_t i = 0; i < strlen(other.str_); ++i) {
       str_[i] = other.str_[i];
     }
   }
@@ -40,7 +40,7 @@ class String {
     size_ = other.size_;
     capacity_ = other.capacity_;
     str_ = new char[strlen(other.str_) + 1];
-    for (int i = 0; i < strlen(other.str_); ++i) {
+    for (size_t i = 0; i < strlen(other.str_); ++i) {
       str_[i] = other.str_[i];
     }
     return *this;
@@ -125,7 +125,7 @@ class String {
   void ShrinkToFit() {
     if (capacity_ > size_) {
       char* tmp = new char[size_];
-      for (int i = 0; i < size_; ++i) {
+      for (size_t i = 0; i < size_; ++i) {
         tmp[i] = str_[i];
       }
       capacity_ = size_;
@@ -199,7 +199,7 @@ class String {
 
   String operator+(const String& other) {
     String sum(size_ + other.size_, ' ');
-    for (int i = 0; i < sum.size_; ++i) {
+    for (size_t i = 0; i < sum.size_; ++i) {
       if (i < size_) {
         sum[i] = str_[i];
       } else {
