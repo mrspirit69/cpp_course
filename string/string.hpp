@@ -1,6 +1,6 @@
-#include<cstring>
-#include<iostream>
-#include<vector>
+#include <cstring>
+#include <iostream>
+#include <vector>
 
 class String {
  private:
@@ -13,31 +13,33 @@ class String {
 
   String(size_t size, char character) : size_(size), capacity_(size) {
     str_ = new char[size_];
-    for(size_t i = 0; i < size_; i++) {
+    for (size_t i = 0; i < size_; i++) {
       str_[i] = character;
     }
   }
 
-  explicit String(char* c_string):size_(strlen(c_string)), capacity_(strlen(c_string)) {
+  explicit String(char* c_string) : size_(strlen(c_string)), capacity_(strlen(c_string)) {
     str_ = new char[strlen(c_string)];
-    for(int i = 0; i < strlen(c_string); ++i) {
+    for (int i = 0; i < strlen(c_string); ++i) {
       str_[i] = c_string[i];
     }
   }
 
   String(const String& other) : size_(other.size_), capacity_(other.capacity_) {
     str_ = new char[strlen(other.str_)];
-    for(int i = 0; i < strlen(other.str_); ++i) {
+    for (int i = 0; i < strlen(other.str_); ++i) {
       str_[i] = other.str_[i];
     }
   }
 
   String& operator=(const String& other) {
-    if (this == &other) { return *this; };
+    if (this == &other) {
+      return *this;
+    };
     size_ = other.size_;
     capacity_ = other.capacity_;
     str_ = new char[strlen(other.str_) + 1];
-    for(int i = 0; i < strlen(other.str_); ++i) {
+    for (int i = 0; i < strlen(other.str_); ++i) {
       str_[i] = other.str_[i];
     }
     return *this;
@@ -81,16 +83,20 @@ class String {
       }
       *this = String(tmp);
       delete[] tmp;
+    } else {
+      size_ = new_size;
     }
-    else { size_ = new_size; }
   }
 
   void Resize(const size_t& new_size, const char& character) {
     if (capacity_ < new_size) {
-      char *tmp = new char[new_size];
+      char* tmp = new char[new_size];
       for (size_t i = 0; i < new_size; i++) {
-        if (i < size_) { tmp[i] = str_[i]; }
-        else { tmp[i] = character; }
+        if (i < size_) {
+          tmp[i] = str_[i];
+        } else {
+          tmp[i] = character;
+        }
       }
       *this = String(tmp);
       delete[] tmp;
@@ -179,7 +185,7 @@ class String {
 
   String operator+(const String& other) {
     String sum(size_ + other.size_, ' ');
-    for(int i = 0; i < sum.size_; ++i) {
+    for (int i = 0; i < sum.size_; ++i) {
       if (i < size_) {
         sum[i] = str_[i];
       }
@@ -202,7 +208,7 @@ class String {
     capacity_ *= n;
     size_ *= n;
     String other = *this;
-    for(size_t i = 0; i < n; ++i) {
+    for (size_t i = 0; i < n; ++i) {
       strcat(str_, other.str_);
     }
     return *this;
