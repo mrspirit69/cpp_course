@@ -199,8 +199,9 @@ class String {
 
   String operator*(size_t n) {
     String tmp;
+    operator+=;
     for (size_t i = 0; i < n; i++) {
-      tmp operator+= str_;
+      tmp += str_;
     }
     return tmp;
   }
