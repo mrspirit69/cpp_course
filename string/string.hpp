@@ -200,10 +200,10 @@ class String {
   String operator*(size_t n) {
     char* tmp = new char[capacity_ * n];
     capacity_ *= n;
-    size *= n;
+    size_ *= n;
     String other = *this;
     for(size_t i = 0; i < n; ++i) {
-      strcat(str, other.str);
+      strcat(str_, other.str_);
     }
     return *this;
   }
