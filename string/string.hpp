@@ -26,7 +26,7 @@ class String {
   }
 
   String(const String& other) : size_(other.size_), capacity_(other.capacity_) {
-    str_ = new char[strlen(other.str)];
+    str_ = new char[strlen(other.str_)];
     for(int i = 0; i < strlen(other.str_); ++i) {
       str_[i] = other.str_[i];
     }
@@ -145,7 +145,7 @@ class String {
 
   char& Back() const { return str_[size_]; }
 
-  const bool& Empty() { return (size_ == 0); }
+  bool& Empty() { return (size_ == 0); }
 
   size_t Size() const { return size_; }
 
