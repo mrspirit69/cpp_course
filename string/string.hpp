@@ -169,7 +169,7 @@ class String {
       return false;
     }
     if (size_ == other.size_) {
-      for (size_t i = 0; i < size_; i++) {
+      for (size_t i = 0; i < size_; ++i) {
         if (int(str_[i]) < int(other.str_[i])) {
           return true;
         }
