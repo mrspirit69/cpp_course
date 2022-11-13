@@ -168,15 +168,15 @@ class String {
     if (size_ > other.size_) {
       return false;
     }
-      for (size_t i = 0; i < size_; ++i) {
-        if (int(str_[i]) < int(other.str_[i])) {
-          return true;
-        }
-        if (int(str_[i]) > int(other.str_[i])) {
-          return false;
-        }
+    for (size_t i = 0; i < size_; ++i) {
+      if (int(str_[i]) < int(other.str_[i])) {
+        return true;
       }
-      return false;
+      if (int(str_[i]) > int(other.str_[i])) {
+        return false;
+      }
+    }
+    return false;
   }
 
   bool operator==(const String& other) { return strcmp(str_, other.str_) == 0; }
