@@ -200,7 +200,7 @@ class String {
   String operator*(size_t n) {
     String tmp;
     for (size_t i = 0; i < n; i++) {
-      tmp = tmp + str_;
+      tmp = tmp + str_[size_];
     }
     return tmp;
   }
