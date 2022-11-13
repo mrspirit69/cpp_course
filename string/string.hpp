@@ -198,11 +198,14 @@ class String {
   }
 
   String operator*(size_t n) {
-    String tmp;
-    for (size_t i = 0; i < n; i++) {
-      tmp = tmp + str_[size_];
+    char* tmp = new char[capacity_ * n];
+    capacity_ *= n;
+    size *= n;
+    String other = *this;
+    for(size_t i = 0; i < n; ++i) {
+      strcat(str, other.str);
     }
-    return tmp;
+    return *this;
   }
 
   friend void operator<<(std::ostream& str_cout, String& instance) {
