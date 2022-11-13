@@ -101,7 +101,9 @@ class String {
       }
       *this = String(tmp);
       delete[] tmp;
-    } else { size_ = new_size; }
+    } else {
+      size_ = new_size;
+    }
   }
 
   void Reserve(const size_t& new_cap) {
