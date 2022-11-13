@@ -178,7 +178,7 @@ class String {
   bool operator!=(const String& other) { return !(this->operator==(other)); }
 
   String operator+(const String& other) {
-    String sum(size_ + other.size_, );
+    String sum(size_ + other.size_, ' ');
     for(int i = 0; i < sum.size_; ++i) {
       if (i < size_) {
         sum[i] = str_[i];
