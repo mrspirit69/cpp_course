@@ -141,11 +141,11 @@ class String {
 
   char& Front() const { return str_[0]; }
 
-  char& Back() { return str_[size]; }
+  char& Back() { return str_[size_]; }
 
-  char& Back() const { return str_[size]; }
+  char& Back() const { return str_[size_]; }
 
-  const bool & Empty() { return (size_ == 0); }
+  const bool& Empty() { return (size_ == 0); }
 
   size_t Size() const { return size_; }
 
@@ -206,11 +206,11 @@ class String {
   }
 
   friend void operator<<(std::ostream& str_cout, String& instance) {
-    str_cout << instance.str;
+    str_cout << instance.str_;
   }
 
   friend void operator>>(std::istream& str_cin, String& instance) {
-    str_cin >> instance.str;
+    str_cin >> instance.str_;
   }
 
 };
