@@ -13,7 +13,8 @@ String::String(char* c_string)
     str_[i] = c_string[i];
   }
 }
-String::String(const String& other) : size_(other.size_), capacity_(other.capacity_) {
+String::String(const String& other)
+    : size_(other.size_), capacity_(other.capacity_) {
   str_ = new char[strlen(other.str_)];
   for (size_t i = 0; i < strlen(other.str_); ++i) {
     str_[i] = other.str_[i];
@@ -144,7 +145,9 @@ bool String::operator<(const String& other) {
   }
   return false;
 }
-bool String::operator==(const String& other) { return strcmp(str_, other.str_) == 0; }
+bool String::operator==(const String& other) {
+  return strcmp(str_, other.str_) == 0;
+}
 bool String::operator>(const String& other) {
   return !((this->operator==(other)) or (this->operator<(other)));
 }
@@ -154,7 +157,9 @@ bool String::operator>=(const String& other) {
 bool String::operator<=(const String& other) {
   return ((this->operator==(other)) or (this->operator<(other)));
 }
-bool String::operator!=(const String& other) { return !(this->operator==(other)); }
+bool String::operator!=(const String& other) {
+  return !(this->operator==(other));
+}
 String String::operator+(const String& other) {
   String sum(size_ + other.size_, ' ');
   for (size_t i = 0; i < sum.size_; ++i) {
@@ -180,7 +185,7 @@ String String::operator*(size_t n) {
   for (size_t i = 0; i < n; ++i) {
     strcat(str_, other.str_);
   }
-return *this;
+  return *this;
 }
 void operator<<(std::ostream& str_cout, String& instance) {
   str_cout << instance.str_;
