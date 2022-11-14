@@ -1,6 +1,6 @@
 #include "string.hpp"
 String::String() : size_(0), str_(nullptr), capacity_(0) {}
-String::String(size_t size, char character) : size_(size), capacity_(size) {
+String::String(size_t size_, char character) : size_(size_), capacity_(size_) {
   str_ = new char[size_];
   for (size_t i = 0; i < size_; i++) {
     str_[i] = character;
@@ -19,7 +19,7 @@ String::String(const String& other) : size_(other.size_), capacity_(other.capaci
     str_[i] = other.str_[i];
   }
 }
-String::String& operator=(const String& other) {
+String& String::operator=(const String& other) {
   if (this == &other) {
     return *this;
   };
