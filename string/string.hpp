@@ -11,7 +11,7 @@ class String {
  public:
   String();
 
-  String(const std::size_t size, const char character);
+  String(std::size_t size, char character);
 
   String(const char* c_string);
 
