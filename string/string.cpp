@@ -1,12 +1,12 @@
 #include "string.hpp"
 String::String() : size_(0), str_(nullptr), capacity_(0) {}
-String::String(size_t size, char character) : size_(size), capacity_(size) {
+String::String(const std::size_t size, const char character) : size_(size), capacity_(size) {
   str_ = new char[size_];
   for (size_t i = 0; i < size_; i++) {
     str_[i] = character;
   }
 }
-String::String(char* c_string)
+String::String(const char* c_string)
     : size_(strlen(c_string)), capacity_(strlen(c_string)) {
   str_ = new char[strlen(c_string)];
   for (size_t i = 0; i < strlen(c_string); ++i) {
