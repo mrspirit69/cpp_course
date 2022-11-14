@@ -1,6 +1,7 @@
 #include "string.hpp"
 String::String() : size_(0), str_(nullptr), capacity_(0) {}
-String::String(std::size_t size, char character) : size_(size), capacity_(size) {
+String::String(std::size_t size, char character)
+    : size_(size), capacity_(size) {
   str_ = new char[size_];
   for (size_t i = 0; i < size_; i++) {
     str_[i] = character;
