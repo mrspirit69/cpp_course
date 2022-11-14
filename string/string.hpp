@@ -13,7 +13,7 @@ class String {
 
   String(size_t size, char character);
 
-  explicit String(char* c_string);
+  String(char* c_string);
 
   String(const String& other);
 
