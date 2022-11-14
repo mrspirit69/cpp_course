@@ -6,7 +6,7 @@ String::String(size_t size, char character) : size_(size), capacity_(size) {
     str_[i] = character;
   }
 }
-explicit String::String(char* c_string)
+String::String(char* c_string)
     : size_(strlen(c_string)), capacity_(strlen(c_string)) {
   str_ = new char[strlen(c_string)];
   for (size_t i = 0; i < strlen(c_string); ++i) {
