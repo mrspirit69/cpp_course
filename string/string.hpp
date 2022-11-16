@@ -1,4 +1,3 @@
-#include <cstring>
 #include <iostream>
 #include <vector>
 
@@ -74,6 +73,10 @@ class String {
   String& operator+=(const String& other);
 
   String operator*(size_t n);
+
+  std::vector<String> Split(const String& delim = " ") const;
+
+  String Join(const std::vector<String>& strings);
 
   friend void operator<<(std::ostream& str_cout, String& instance);
 

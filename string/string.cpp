@@ -113,11 +113,8 @@ void String::ShrinkToFit() {
     delete[] tmp;
   }
 }
-void String::Swap(char* other) {
-  char* tmp = other;
-  other = str_;
-  str_ = tmp;
-  delete[] tmp;
+void String::Swap(String& other) {
+
 }
 char& String::operator[](size_t index) { return str_[index]; }
 char& String::operator[](size_t index) const { return str_[index]; }
@@ -188,6 +185,20 @@ String String::operator*(size_t n) {
   }
   return *this;
 }
+std::vector<String> Split(const String& delim = " ") {
+  String tmp;
+  for (int i = 0; i < str_.Size; ++i) {
+    int count = 0;
+    for (int j = 0; j < delim.Size; ++j) {
+      if (str_[i] == delim[j]) {
+        count++;
+      }
+    }
+    if (count == delim.size) {
+    }
+  }
+}
+String Join(const std::vector<String>& strings)
 void operator<<(std::ostream& str_cout, String& instance) {
   str_cout << instance.str_;
 }
