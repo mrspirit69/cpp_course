@@ -187,14 +187,18 @@ String String::operator*(size_t n) {
 }
 std::vector<String> Split(const String& delim = " ") {
   String tmp;
-  for (int i = 0; i < str_.Size; ++i) {
+  for (int i = 0; i < str_.Size(); ++i) {
     int count = 0;
-    for (int j = 0; j < delim.Size; ++j) {
-      if (str_[i] == delim[j]) {
+    for (int j = 0; j < delim.Size(); ++j) {
+      if ((str_[i + j] == delim[j]) && (i + j < str_.Size()) {
         count++;
       }
     }
-    if (count == delim.size) {
+    if (count != delim.Size()) {
+      tmp[i] = str[i];
+    } else {
+      Split.push_back(tmp);
+      tmp.Clear();
     }
   }
 }
