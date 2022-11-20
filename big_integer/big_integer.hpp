@@ -28,6 +28,7 @@ class BigInt {
   BigInt(unsigned long);
   BigInt(signed long long);
   BigInt(unsigned long long);
+
  public:
   class DivideByZero : public std::exception {};
 
