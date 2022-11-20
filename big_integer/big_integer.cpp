@@ -17,11 +17,11 @@ BigInt::BigInt(std::string str) {
       this->is_negative_ = false;
     }
 
-    for (long long i = str.length(); i > 0; i -= 9) {
-      if (i < 9)
+    for (long long i = str.length(); i > 0; i -= MagicNumb) {
+      if (i < MagicNumb)
         this->digits_.push_back(atoi(str.substr(0, i).c_str()));
       else
-        this->digits_.push_back(atoi(str.substr(i - 9, 9).c_str()));
+        this->digits_.push_back(atoi(str.substr(i - MagicNumb, MagicNumb).c_str()));
     }
 
     this->RemoveLeadingZeroes();
@@ -33,16 +33,19 @@ void BigInt::RemoveLeadingZeroes() {
     this->digits_.pop_back();
   }
 
-  if (this->digits_.size() == 1 && this->digits_[0] == 0) this->is_negative_ = false;
+  if (this->digits_.size() == 1 && this->digits_[0] == 0) { this->is_negative_ = false; }
 }
 
 std::ostream& operator <<(std::ostream& os, const BigInt& bi) {
-  if (bi.digits_.empty()) os << 0;
-  else {
-    if (bi.is_negative_) os << '-';
+  if (bi.digits_.empty()) {
+    os << 0;
+  } else {
+    if (bi.is_negative_) {
+      os << '-';
+    }
     os << bi.digits_.back();
     char old_fill = os.fill('0');
-    for (long long i = static_cast<long long>(bi.digits_.size()) - 2; i >= 0; --i) os << std::setw(9) << bi.digits_[i];
+    for (long long i = static_cast<long long>(bi.digits_.size()) - 2; i >= 0; --i) os << std::setw(MagicNumb) << bi.digits_[i];
     os.fill(old_fill);
   }
 

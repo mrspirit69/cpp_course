@@ -7,6 +7,8 @@
 class BigInt {
   static const int kBase = 1000000000;
 
+  static const int MagicNumb = 9;
+
   std::vector<int> digits_;
 
   bool is_negative_;
