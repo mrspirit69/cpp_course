@@ -13,7 +13,7 @@ BigInt::BigInt(std::string str) {
       this->is_negative_ = false;
     }
 
-    for (long long i = str.length(); i > 0; i -= kMagicNumb) {
+    for (int i = str.length(); i > 0; i -= kMagicNumb) {
       if (i < kMagicNumb) {
         this->digits_.push_back(atoi(str.substr(0, i).c_str()));
       } else {
@@ -117,7 +117,7 @@ BigInt operator+(BigInt left, const BigInt& right) {
   if (right.is_negative_) {
     return left - (-right);
   }
-  long long carry = 0;
+  int carry = 0;
   for (size_t i = 0;
        i < std::max(left.digits_.size(), right.digits_.size()) || carry != 0;
        ++i) {
@@ -126,7 +126,7 @@ BigInt operator+(BigInt left, const BigInt& right) {
     }
     left.digits_[i] +=
         carry + (i < right.digits_.size() ? right.digits_[i] : 0);
-    carry = static_cast<long long>(left.digits_[i] >= BigInt::kBase);
+    carry = (left.digits_[i] >= BigInt::kBase);
     if (carry != 0) {
       left.digits_[i] -= BigInt::kBase;
     }
@@ -182,11 +182,11 @@ BigInt operator-(BigInt left, const BigInt& right) {
   if (left < right) {
     return -(right - left);
   }
-  long long carry = 0;
+  int carry = 0;
   for (size_t i = 0; i < right.digits_.size() || carry != 0; ++i) {
     left.digits_[i] -=
         carry + (i < right.digits_.size() ? right.digits_[i] : 0);
-    carry = static_cast<long long>(left.digits_[i] < 0);
+    carry = (left.digits_[i] < 0);
     if (carry != 0) {
       left.digits_[i] += BigInt::kBase;
     }
@@ -242,7 +242,7 @@ BigInt operator/(const BigInt& left, const BigInt& right) {
   BigInt b = right;
   b.is_negative_ = false;
   result.digits_.resize(left.digits_.size());
-  for (int i = static_cast<int>(left.digits_.size()) - 1; i >= 0; --i) {
+  for (int i = static_cast<long long>(left.digits_.size()) - 1; i >= 0; --i) {
     current.ShiftRight();
     current.digits_[0] = left.digits_[i];
     current.RemoveLeadingZeroes();
