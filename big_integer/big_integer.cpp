@@ -295,8 +295,7 @@ std::ostream& operator<<(std::ostream& os, const BigInt& bi) {
       }
       os << bi.digits_.back();
       char old_fill = os.fill('0');
-      for (int i = static_cast<int>(bi.digits_.size()) - 2; i >= 0;
-           --i) {
+      for (int i = static_cast<int>(bi.digits_.size()) - 2; i >= 0; --i) {
         os << std::setw(BigInt::kMagicNumb) << bi.digits_[i];
       }
       os.fill(old_fill);
