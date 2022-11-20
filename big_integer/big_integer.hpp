@@ -16,6 +16,9 @@ class BigInt {
   void RemoveLeadingZeroes();
   void ShiftRight();
 
+ public:
+  class DivideByZero : public std::exception {};
+
   BigInt();
   BigInt(std::string);
   BigInt(signed char);
@@ -28,9 +31,6 @@ class BigInt {
   BigInt(unsigned long);
   BigInt(signed long long);
   BigInt(unsigned long long);
-
- public:
-  class DivideByZero : public std::exception {};
 
   friend std::ostream& operator<<(std::ostream&, const BigInt&);
   operator std::string() const;
