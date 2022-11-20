@@ -9,7 +9,7 @@ class BigInt {
 
   static const int kMagicNumb = 9;
 
-  std::vector<int> digits_;
+  std::vector<long long> digits_;
 
   bool is_negative_;
 
