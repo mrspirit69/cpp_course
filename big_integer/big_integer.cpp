@@ -242,8 +242,7 @@ BigInt operator/(const BigInt& left, const BigInt& right) {
   BigInt b = right;
   b.is_negative_ = false;
   result.digits_.resize(left.digits_.size());
-  for (long long i = static_cast<int>(left.digits_.size()) - 1; i >= 0;
-       --i) {
+  for (long long i = static_cast<int>(left.digits_.size()) - 1; i >= 0; --i) {
     current.ShiftRight();
     current.digits_[0] = left.digits_[i];
     current.RemoveLeadingZeroes();
