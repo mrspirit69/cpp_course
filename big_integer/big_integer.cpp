@@ -119,7 +119,7 @@ BigInt operator+(BigInt left, const BigInt& right) {
   }
   long long carry = 0;
   for (size_t i = 0;
-     i < std::max(left.digits_.size(), right.digits_.size()) || carry != 0;
+       i < std::max(left.digits_.size(), right.digits_.size()) || carry != 0;
        ++i) {
     if (i == left.digits_.size()) {
       left.digits_.push_back(0);
