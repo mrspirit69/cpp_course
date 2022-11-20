@@ -147,73 +147,6 @@ BigInt::operator std::string() const {
   return ss.str();
 }
 
-BigInt::BigInt(signed char c) {
-  this->is_negative_ = c < 0;
-  this->digits_.push_back(std::abs(c));
-}
-
-BigInt::BigInt(unsigned char c) {
-  this->is_negative_ = false;
-  this->digits_.push_back(c);
-}
-
-BigInt::BigInt(signed short s) {
-  this->is_negative_ = s < 0;
-  this->digits_.push_back(std::abs(s));
-}
-
-BigInt::BigInt(unsigned short s) {
-  this->is_negative_ = false;
-  this->digits_.push_back(s);
-}
-
-BigInt::BigInt(signed int i) {
-  this->is_negative_ = i < 0;
-  this->digits_.push_back(std::abs(i) % BigInt::kBase);
-  i /= BigInt::kBase;
-  if (i != 0) {
-    this->digits_.push_back(std::abs(i));
-  }
-}
-
-BigInt::BigInt(unsigned int i) {
-  this->digits_.push_back(i % BigInt::kBase);
-  i /= BigInt::kBase;
-  if (i != 0) {
-    this->digits_.push_back(i);
-  }
-}
-
-BigInt::BigInt(signed long l) {
-  this->is_negative_ = l < 0;
-  this->digits_.push_back(std::abs(l) % BigInt::kBase);
-  l /= BigInt::kBase;
-  if (l != 0) {
-    this->digits_.push_back(std::abs(l));
-  }
-}
-
-BigInt::BigInt(unsigned long l) {
-  this->digits_.push_back(l % BigInt::kBase);
-  l /= BigInt::kBase;
-  if (l != 0) {
-    this->digits_.push_back(l);
-  }
-}
-
-BigInt::BigInt(signed long long l) {
-  if (l < 0) {
-    this->is_negative_ = true;
-    l = -l;
-  } else {
-    this->is_negative_ = false;
-  }
-  do {
-    this->digits_.push_back(l % BigInt::kBase);
-    l /= BigInt::kBase;
-  } while (l != 0);
-}
-
 BigInt::BigInt(unsigned long long l) {
   this->is_negative_ = false;
   do {
@@ -222,14 +155,14 @@ BigInt::BigInt(unsigned long long l) {
   } while (l != 0);
 }
 
-BigInt BigInt::operator++(long long) {
+BigInt BigInt::operator++(int) {
   *this += 1;
   return *this - 1;
 }
 
 BigInt BigInt::operator--() { return *this -= 1; }
 
-BigInt BigInt::operator--(long long) {
+BigInt BigInt::operator--(int) {
   *this -= 1;
   return *this + 1;
 }
