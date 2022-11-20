@@ -252,17 +252,16 @@ BigInt operator/(const BigInt& left, const BigInt& right) {
     while (l <= r) {
       long long m = (l + r) / 2;
       BigInt t = b * m;
-      if (t <= current) {
-        x = m;
+      if (t > current) {
         l = m + 1;
       } else {
-        r = m - 1;
+        r = m;
       }
     }
-    result.digits_[i] = x;
-    current = current - b * x;
+    result.digits_[i] = l;
+    current = current - b * l;
   }
-  result.is_negative_ = left.is_negative_ != right.is_negative_;
+  result.is_negative_ = (left.is_negative_ != right.is_negative_);
   result.RemoveLeadingZeroes();
   return result;
 }
