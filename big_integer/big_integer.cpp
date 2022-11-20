@@ -289,7 +289,7 @@ BigInt operator*(const BigInt& left, const BigInt& right) {
     for (size_t j = 0; j < right.digits_.size() || carry != 0; ++j) {
       long long cur = result.digits_[i + j] +
                       left.digits_[i] * 1LL *
-                          (j < right.digits_.size() ? right.digits_[j] : 0)+
+                          (j < right.digits_.size() ? right.digits_[j] : 0) +
                       carry;
       result.digits_[i + j] = static_cast<int>(cur % BigInt::kBase);
       carry = static_cast<int>(cur / BigInt::kBase);
