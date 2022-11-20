@@ -63,7 +63,7 @@ BigInt BigInt::operator+() const { return BigInt(*this); }
 
 BigInt BigInt::operator-() const {
   BigInt copy(*this);
-  copy.is_negative_ = 1 & copy.is_negative_;
+  copy.is_negative_ = 1 - copy.is_negative_;
   return copy;
 }
 
@@ -287,7 +287,7 @@ std::ostream& operator<<(std::ostream& os, const BigInt& bi) {
   if (bi.digits_.empty()) {
     os << 0;
   } else {
-    if (bi.size() == 1 && bi.digits_[0] == 0) {
+    if (bi.digits_.size() == 1 && bi.digits_[0] == 0) {
       os << 0;
     } else {
       if (bi.is_negative_) {
