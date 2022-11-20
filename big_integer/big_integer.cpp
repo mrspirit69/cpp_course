@@ -328,7 +328,7 @@ BigInt operator/(const BigInt& left, const BigInt& right) {
     current.ShiftRight();
     current.digits_[0] = left.digits_[i];
     current.RemoveLeadingZeroes();
-    int x = 0;
+    long long x = 0;
     int l = 0;
     int r = BigInt::kBase;
     while (l <= r) {
