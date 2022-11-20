@@ -94,19 +94,19 @@ bool operator<(const BigInt &left, const BigInt &right) {
       return ((-right) < (-left));
     }
     return true;
-  } else if (right.is_negative_) {
-    return false;
-  } else {
-    if (left.digits_.size() != right.digits_.size()) {
-      return left.digits_.size() < right.digits_.size();
-    }
-    for (long long i = left.digits_.size() - 1; i >= 0; --i) {
-      if (left.digits_[i] != right.digits_[i]) {
-        return left.digits_[i] < right.digits_[i];
-      }
-    }
+  }
+  if (right.is_negative_) {
     return false;
   }
+  if (left.digits_.size() != right.digits_.size()) {
+    return left.digits_.size() < right.digits_.size();
+  }
+  for (long long i = left.digits_.size() - 1; i >= 0; --i) {
+    if (left.digits_[i] != right.digits_[i]) {
+      return left.digits_[i] < right.digits_[i];
+    }
+  }
+  return false;
 }
 
 bool operator!=(const BigInt &left, const BigInt &right) {
@@ -129,10 +129,10 @@ BigInt operator+(BigInt left, const BigInt &right) {
   if (left.is_negative_) {
     if (right.is_negative_) {
       return -(-left + (-right));
-    } else {
-      return right - (-left);
     }
-  } else if (right.is_negative_) {
+    return right - (-left);
+  }
+  if (right.is_negative_) {
     return left - (-right);
   }
   int carry = 0;
@@ -144,7 +144,7 @@ BigInt operator+(BigInt left, const BigInt &right) {
     }
     left.digits_[i] +=
         carry + (i < right.digits_.size() ? right.digits_[i] : 0);
-    carry = left.digits_[i] >= BigInt::kBase;
+    carry = static_cast<int>(left.digits_[i] >= BigInt::kBase);
     if (carry != 0) {
       left.digits_[i] -= BigInt::kBase;
     }
@@ -166,11 +166,7 @@ BigInt::operator std::string() const {
 }
 
 BigInt::BigInt(signed char c) {
-  if (c < 0) {
-    this->is_negative_ = true;
-  } else {
-    this->is_negative_ = false;
-  }
+  this->is_negative_ = c < 0;
   this->digits_.push_back(std::abs(c));
 }
 
@@ -180,11 +176,7 @@ BigInt::BigInt(unsigned char c) {
 }
 
 BigInt::BigInt(signed short s) {
-  if (s < 0) {
-    this->is_negative_ = true;
-  } else {
-    this->is_negative_ = false;
-  }
+  this->is_negative_ = s < 0;
   this->digits_.push_back(std::abs(s));
 }
 
@@ -194,11 +186,7 @@ BigInt::BigInt(unsigned short s) {
 }
 
 BigInt::BigInt(signed int i) {
-  if (i < 0) {
-    this->is_negative_ = true;
-  } else {
-    this->is_negative_ = false;
-  }
+  this->is_negative_ = i < 0;
   this->digits_.push_back(std::abs(i) % BigInt::kBase);
   i /= BigInt::kBase;
   if (i != 0) {
@@ -215,11 +203,7 @@ BigInt::BigInt(unsigned int i) {
 }
 
 BigInt::BigInt(signed long l) {
-  if (l < 0) {
-    this->is_negative_ = true;
-  } else {
-    this->is_negative_ = false;
-  }
+  this->is_negative_ = l < 0;
   this->digits_.push_back(std::abs(l) % BigInt::kBase);
   l /= BigInt::kBase;
   if (l != 0) {
@@ -271,9 +255,11 @@ BigInt BigInt::operator--(int) {
 BigInt operator-(BigInt left, const BigInt &right) {
   if (right.is_negative_) {
     return left + (-right);
-  } else if (left.is_negative_) {
+  }
+  if (left.is_negative_) {
     return -(-left + right);
-  } else if (left < right) {
+  }
+  if (left < right) {
     return -(right - left);
   }
   int carry = 0;
