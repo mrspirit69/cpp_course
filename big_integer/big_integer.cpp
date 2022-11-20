@@ -148,10 +148,12 @@ BigInt::operator std::string() const {
 }
 
 BigInt::BigInt(long long l) {
-  if (l < 0) { this->_is_negative = true; l = -l; }
-  else this->_is_negative = false;
+  if (l < 0) { this->is_negative_ = true; l = -l; }
+  else {
+     this->is_negative_ = false;
+  }
   do {
-    this->_digits.push_back(l % BigInt::kBase);
+    this->digits_.push_back(l % BigInt::kBase);
     l /= BigInt::kBase;
   } while (l != 0);
 }
