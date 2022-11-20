@@ -147,7 +147,7 @@ BigInt::operator std::string() const {
   return ss.str();
 }
 
-BigInt::BigInt(long long l) {
+BigInt::BigInt(signed long long l) {
   if (l < 0) {
     this->is_negative_ = true;
     l = -l;
@@ -250,7 +250,7 @@ BigInt operator/(const BigInt& left, const BigInt& right) {
     int l = 0;
     int r = BigInt::kBase;
     while (l <= r) {
-      int m = (l + r) / 2;
+      long long m = (l + r) / 2;
       BigInt t = b * m;
       if (t <= current) {
         x = m;
