@@ -302,8 +302,7 @@ std::istream& operator>>(std::istream& in, const BigInt& bi) {
   std::string tmp;
   in >> tmp;
 
-  BigInt bi_tmp(tmp);
-  bi = bi_tmp;
+  BigInt bi(tmp);
 
   return in;
 }
