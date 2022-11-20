@@ -117,7 +117,7 @@ BigInt operator+(BigInt left, const BigInt& right) {
   if (right.is_negative_) {
     return left - (-right);
   }
-  int carry = 0;
+  long long carry = 0;
   for (size_t i = 0;
        i < std::max(left.digits_.size(), right.digits_.size()) || carry != 0;
        ++i) {
@@ -126,7 +126,7 @@ BigInt operator+(BigInt left, const BigInt& right) {
     }
     left.digits_[i] +=
         carry + (i < right.digits_.size() ? right.digits_[i] : 0);
-    carry = static_cast<int>(left.digits_[i] >= BigInt::kBase);
+    carry = static_cast<long long>(left.digits_[i] >= BigInt::kBase);
     if (carry != 0) {
       left.digits_[i] -= BigInt::kBase;
     }
@@ -222,14 +222,14 @@ BigInt::BigInt(unsigned long long l) {
   } while (l != 0);
 }
 
-BigInt BigInt::operator++(int) {
+BigInt BigInt::operator++(long long) {
   *this += 1;
   return *this - 1;
 }
 
 BigInt BigInt::operator--() { return *this -= 1; }
 
-BigInt BigInt::operator--(int) {
+BigInt BigInt::operator--(long long) {
   *this -= 1;
   return *this + 1;
 }
@@ -244,11 +244,11 @@ BigInt operator-(BigInt left, const BigInt& right) {
   if (left < right) {
     return -(right - left);
   }
-  int carry = 0;
+  long long carry = 0;
   for (size_t i = 0; i < right.digits_.size() || carry != 0; ++i) {
     left.digits_[i] -=
         carry + (i < right.digits_.size() ? right.digits_[i] : 0);
-    carry = static_cast<int>(left.digits_[i] < 0);
+    carry = static_cast<long long>(left.digits_[i] < 0);
     if (carry != 0) {
       left.digits_[i] += BigInt::kBase;
     }
@@ -266,14 +266,14 @@ BigInt operator*(const BigInt& left, const BigInt& right) {
   BigInt result;
   result.digits_.resize(left.digits_.size() + right.digits_.size());
   for (size_t i = 0; i < left.digits_.size(); ++i) {
-    int carry = 0;
+    long long carry = 0;
     for (size_t j = 0; j < right.digits_.size() || carry != 0; ++j) {
       long long cur = result.digits_[i + j] +
                       left.digits_[i] * 1LL *
                           (j < right.digits_.size() ? right.digits_[j] : 0) +
                       carry;
-      result.digits_[i + j] = static_cast<int>(cur % BigInt::kBase);
-      carry = static_cast<int>(cur / BigInt::kBase);
+      result.digits_[i + j] = static_cast<long long>(cur % BigInt::kBase);
+      carry = static_cast<long long>(cur / BigInt::kBase);
     }
   }
 
@@ -363,29 +363,4 @@ std::ostream& operator<<(std::ostream& os, const BigInt& bi) {
   }
 
   return os;
-}
-
-std::istream& operator>>(std::istream& stream, BigInt& v) {
-  std::string s;
-  stream >> s;
-  v.read(s);
-  return stream;
-}
-
-void Read(const std::string& s) {
-  sign = 1;
-  a.clear();
-  int pos = 0;
-  while (pos < (int) s.size() && (s[pos] == '-' || s[pos] == '+')) {
-    if (s[pos] == '-')
-      sign = -sign;
-    ++pos;
-  }
-  for (int i = s.size() - 1; i >= pos; i -= base_digits) {
-    int x = 0;
-    for (int j = max(pos, i - base_digits + 1); j <= i; j++)
-      x = x * 10 + s[j] - '0';
-    a.push_back(x);
-  }
-  trim();
 }
