@@ -92,23 +92,20 @@ bool operator<(const BigInt &left, const BigInt &right) {
   if (left.is_negative_) {
     if (right.is_negative_) {
       return ((-right) < (-left));
-    } else {
-      return true;
     }
+    return true;
   } else if (right.is_negative_) {
     return false;
   } else {
     if (left.digits_.size() != right.digits_.size()) {
       return left.digits_.size() < right.digits_.size();
-    } else {
-      for (long long i = left.digits_.size() - 1; i >= 0; --i) {
-        if (left.digits_[i] != right.digits_[i]) {
-          return left.digits_[i] < right.digits_[i];
-        }
-      }
-
-      return false;
     }
+    for (long long i = left.digits_.size() - 1; i >= 0; --i) {
+      if (left.digits_[i] != right.digits_[i]) {
+        return left.digits_[i] < right.digits_[i];
+      }
+    }
+    return false;
   }
 }
 
