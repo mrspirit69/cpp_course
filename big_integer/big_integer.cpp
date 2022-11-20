@@ -256,7 +256,7 @@ BigInt operator/(const BigInt& left, const BigInt& right) {
         x = m;
         l = m + 1;
       } else {
-        r = m;
+        r = m - 1;
       }
     }
     result.digits_[i] = x;
@@ -284,6 +284,7 @@ BigInt& BigInt::operator%=(const BigInt& value) {
 }
 
 std::ostream& operator<<(std::ostream& os, const BigInt& bi) {
+  bi.RemoveLeadingZeroes();
   if (bi.digits_.empty()) {
     os << 0;
   } else {
