@@ -5,17 +5,17 @@
 #include <sstream>
 
 class BigInt {
-  static const int BASE = 1000000000;
+  static const int kBase = 1000000000;
 
-  std::vector<int> _digits;
+  std::vector<int> digits_;
 
   bool _is_negative;
 
-  void _remove_leading_zeros();
-  void _shift_right();
+  void RemoveLeadingZeroes();
+  void ShiftRight();
 
  public:
-  class divide_by_zero: public std::exception {  };
+  class DivideByZero: public std::exception {  };
 
   BigInt();
   BigInt(std::string);
