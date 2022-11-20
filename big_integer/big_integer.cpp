@@ -237,10 +237,8 @@ void BigInt::ShiftRight() {
 }
 
 BigInt operator/(const BigInt& left, const BigInt& right) {
-  BigInt b = right;
+  BigInt result, current, b = right;
   b.is_negative_ = false;
-  BigInt result;
-  BigInt current;
   result.digits_.resize(left.digits_.size());
   for (long long i = static_cast<long long>(left.digits_.size()) - 1; i >= 0;
        --i) {
