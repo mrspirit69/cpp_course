@@ -283,21 +283,22 @@ BigInt& BigInt::operator%=(const BigInt& value) {
   return *this = (*this % value);
 }
 
-std::ostream& operator<<(std::ostream& os, BigInt& bi) {
-  bi.RemoveLeadingZeroes();
-  if (bi.digits_.empty()) {
+std::ostream& operator<<(std::ostream& os, const BigInt& bi) {
+  BigInt tmp(bi);
+  tmp.RemoveLeadingZeroes();
+  if (tmp.digits_.empty()) {
     os << 0;
   } else {
-    if (bi.digits_.size() == 1 && bi.digits_[0] == 0) {
+    if (tmp.digits_.size() == 1 && tmp.digits_[0] == 0) {
       os << 0;
     } else {
-      if (bi.is_negative_) {
+      if (tmp.is_negative_) {
         os << '-';
       }
-      os << bi.digits_.back();
+      os << tmp.digits_.back();
       char old_fill = os.fill('0');
-      for (int i = static_cast<int>(bi.digits_.size()) - 2; i >= 0; --i) {
-        os << std::setw(BigInt::kMagicNumb) << bi.digits_[i];
+      for (int i = static_cast<int>(tmp.digits_.size()) - 2; i >= 0; --i) {
+        os << std::setw(BigInt::kMagicNumb) << tmp.digits_[i];
       }
       os.fill(old_fill);
     }
