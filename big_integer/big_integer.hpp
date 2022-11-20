@@ -21,6 +21,16 @@ class BigInt {
 
   BigInt();
   BigInt(std::string);
+  BigInt(signed char);
+  BigInt(unsigned char);
+  BigInt(signed short);
+  BigInt(unsigned short);
+  BigInt(signed int);
+  BigInt(unsigned int);
+  BigInt(signed long);
+  BigInt(unsigned long);
+  BigInt(signed long long);
+  BigInt(unsigned long long);
 
   friend std::ostream& operator<<(std::ostream&, const BigInt&);
   friend std::istream& operator>>(std::istream&, const BigInt&);

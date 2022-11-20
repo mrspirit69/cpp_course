@@ -35,25 +35,6 @@ void BigInt::RemoveLeadingZeroes() {
   }
 }
 
-std::ostream& operator<<(std::ostream& os, const BigInt& bi) {
-  if (bi.digits_.empty()) {
-    os << 0;
-  } else {
-    if (bi.is_negative_) {
-      os << '-';
-    }
-    os << bi.digits_.back();
-    char old_fill = os.fill('0');
-    for (long long i = static_cast<long long>(bi.digits_.size()) - 2; i >= 0;
-         --i) {
-      os << std::setw(BigInt::kMagicNumb) << bi.digits_[i];
-    }
-    os.fill(old_fill);
-  }
-
-  return os;
-}
-
 bool operator==(const BigInt& left, const BigInt& right) {
   if (left.is_negative_ != right.is_negative_) {
     return false;
@@ -164,6 +145,81 @@ BigInt::operator std::string() const {
   std::stringstream ss;
   ss << *this;
   return ss.str();
+}
+
+BigInt::BigInt(signed char c) {
+  this->is_negative_ = c < 0;
+  this->digits_.push_back(std::abs(c));
+}
+
+BigInt::BigInt(unsigned char c) {
+  this->is_negative_ = false;
+  this->digits_.push_back(c);
+}
+
+BigInt::BigInt(signed short s) {
+  this->is_negative_ = s < 0;
+  this->digits_.push_back(std::abs(s));
+}
+
+BigInt::BigInt(unsigned short s) {
+  this->is_negative_ = false;
+  this->digits_.push_back(s);
+}
+
+BigInt::BigInt(signed int i) {
+  this->is_negative_ = i < 0;
+  this->digits_.push_back(std::abs(i) % BigInt::kBase);
+  i /= BigInt::kBase;
+  if (i != 0) {
+    this->digits_.push_back(std::abs(i));
+  }
+}
+
+BigInt::BigInt(unsigned int i) {
+  this->digits_.push_back(i % BigInt::kBase);
+  i /= BigInt::kBase;
+  if (i != 0) {
+    this->digits_.push_back(i);
+  }
+}
+
+BigInt::BigInt(signed long l) {
+  this->is_negative_ = l < 0;
+  this->digits_.push_back(std::abs(l) % BigInt::kBase);
+  l /= BigInt::kBase;
+  if (l != 0) {
+    this->digits_.push_back(std::abs(l));
+  }
+}
+
+BigInt::BigInt(unsigned long l) {
+  this->digits_.push_back(l % BigInt::kBase);
+  l /= BigInt::kBase;
+  if (l != 0) {
+    this->digits_.push_back(l);
+  }
+}
+
+BigInt::BigInt(signed long long l) {
+  if (l < 0) {
+    this->is_negative_ = true;
+    l = -l;
+  } else {
+    this->is_negative_ = false;
+  }
+  do {
+    this->digits_.push_back(l % BigInt::kBase);
+    l /= BigInt::kBase;
+  } while (l != 0);
+}
+
+BigInt::BigInt(unsigned long long l) {
+  this->is_negative_ = false;
+  do {
+    this->digits_.push_back(l % BigInt::kBase);
+    l /= BigInt::kBase;
+  } while (l != 0);
 }
 
 BigInt BigInt::operator++(int) {
@@ -288,4 +344,30 @@ BigInt operator%(const BigInt& left, const BigInt& right) {
 
 BigInt& BigInt::operator%=(const BigInt& value) {
   return *this = (*this % value);
+}
+
+std::ostream& operator<<(std::ostream& os, const BigInt& bi) {
+  if (bi.digits_.empty()) {
+    os << 0;
+  } else {
+    if (bi.is_negative_) {
+      os << '-';
+    }
+    os << bi.digits_.back();
+    char old_fill = os.fill('0');
+    for (long long i = static_cast<long long>(bi.digits_.size()) - 2; i >= 0;
+         --i) {
+      os << std::setw(BigInt::kMagicNumb) << bi.digits_[i];
+    }
+    os.fill(old_fill);
+  }
+
+  return os;
+}
+
+std::istream& operator>>(std::istream& stream, BigInt& v) {
+  string s;
+  stream >> s;
+  v.read(s);
+  return stream;
 }
