@@ -266,7 +266,7 @@ BigInt operator-(BigInt left, const BigInt &right) {
   for (size_t i = 0; i < right.digits_.size() || carry != 0; ++i) {
     left.digits_[i] -=
         carry + (i < right.digits_.size() ? right.digits_[i] : 0);
-    carry = left.digits_[i] < 0;
+    carry = static_cast<int>(left.digits_[i] < 0);
     if (carry != 0) {
       left.digits_[i] += BigInt::kBase;
     }
@@ -305,7 +305,7 @@ BigInt &BigInt::operator*=(const BigInt &value) {
 }
 
 void BigInt::ShiftRight() {
-  if (this->digits_.size() == 0) {
+  if (this->digits_.empty()) {
     this->digits_.push_back(0);
     return;
   }
@@ -317,15 +317,12 @@ void BigInt::ShiftRight() {
 }
 
 BigInt operator/(const BigInt &left, const BigInt &right) {
-  if (right == 0) {
-    throw BigInt::DivideByZero();
-  }
   BigInt b = right;
   b.is_negative_ = false;
-  BigInt result, current;
+  BigInt result;
+  BigInt current;
   result.digits_.resize(left.digits_.size());
-  for (long long i = static_cast<long long>(left.digits_.size()) - 1; i >= 0;
-       --i) {
+  for (long long i = static_cast<long long>(left.digits_.size()) - 1; i >= 0; --i) {
     current.ShiftRight();
     current.digits_[0] = left.digits_[i];
     current.RemoveLeadingZeroes();
@@ -342,11 +339,9 @@ BigInt operator/(const BigInt &left, const BigInt &right) {
         r = m - 1;
       }
     }
-
     result.digits_[i] = x;
     current = current - b * x;
   }
-
   result.is_negative_ = left.is_negative_ != right.is_negative_;
   result.RemoveLeadingZeroes();
   return result;
