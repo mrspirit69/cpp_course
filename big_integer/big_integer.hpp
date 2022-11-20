@@ -7,7 +7,7 @@
 class BigInt {
   static const int kBase = 1000000000;
 
-  static const int MagicNumb = 9;
+  static const int kMagicNumb = 9;
 
   std::vector<int> digits_;
 
