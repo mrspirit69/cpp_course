@@ -298,12 +298,12 @@ std::ostream& operator<<(std::ostream& os, const BigInt& bi) {
   return os;
 }
 
-std::istream& operator>>(std::istream& in, const BigInt& bi) {
+std::istream& operator>>(std::istream& in, BigInt& bi) {
   std::string tmp;
   in >> tmp;
 
   BigInt bi_tmp(tmp);
   bi = bi_tmp;
-  
+
   return in;
 }
