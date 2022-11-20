@@ -7,7 +7,7 @@
 class BigInt {
   static const int kBase = 1000000000;
 
-  static const int kMagicNumb = 9;
+  int kMagicNumb = 9;
 
   std::vector<int> digits_;
 
@@ -34,27 +34,27 @@ class BigInt {
 
   friend std::ostream& operator <<(std::ostream&, const BigInt&);
   operator std::string() const;
-  const BigInt operator +() const;
-  const BigInt operator -() const;
-  const BigInt operator ++();
-  const BigInt operator ++(int);
-  const BigInt operator --();
-  const BigInt operator --(int);
+  BigInt operator +() const;
+  BigInt operator -() const;
+  BigInt operator ++();
+  BigInt operator ++(int);
+  BigInt operator --();
+  BigInt operator --(int);
   friend bool operator ==(const BigInt&, const BigInt&);
   friend bool operator <(const BigInt&, const BigInt&);
   friend bool operator !=(const BigInt&, const BigInt&);
   friend bool operator <=(const BigInt&, const BigInt&);
   friend bool operator >(const BigInt&, const BigInt&);
   friend bool operator >=(const BigInt&, const BigInt&);
-  friend const BigInt operator +(BigInt, const BigInt&);
+  friend BigInt operator +(BigInt, const BigInt&);
   BigInt& operator +=(const BigInt&);
-  friend const BigInt operator -(BigInt, const BigInt&);
+  friend BigInt operator -(BigInt, const BigInt&);
   BigInt& operator -=(const BigInt&);
-  friend const BigInt operator *(const BigInt&, const BigInt&);
+  friend BigInt operator *(const BigInt&, const BigInt&);
   BigInt& operator *=(const BigInt&);
-  friend const BigInt operator /(const BigInt&, const BigInt&);
+  friend BigInt operator /(const BigInt&, const BigInt&);
   BigInt& operator /=(const BigInt&);
-  friend const BigInt operator %(const BigInt&, const BigInt&);
+  friend BigInt operator %(const BigInt&, const BigInt&);
   BigInt& operator %=(const BigInt&);
 
 };
