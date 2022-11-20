@@ -1,8 +1,8 @@
-#include <vector>
-#include <string>
-#include <ostream>
 #include <iomanip>
+#include <ostream>
 #include <sstream>
+#include <string>
+#include <vector>
 
 class BigInt {
   static const int kBase = 1000000000;
@@ -17,7 +17,7 @@ class BigInt {
   void ShiftRight();
 
  public:
-  class DivideByZero: public std::exception {  };
+  class DivideByZero : public std::exception {};
 
   BigInt();
   BigInt(std::string);
@@ -32,29 +32,28 @@ class BigInt {
   BigInt(signed long long);
   BigInt(unsigned long long);
 
-  friend std::ostream& operator <<(std::ostream&, const BigInt&);
+  friend std::ostream &operator<<(std::ostream &, const BigInt &);
   operator std::string() const;
-  BigInt operator +() const;
-  BigInt operator -() const;
-  BigInt operator ++();
-  BigInt operator ++(int);
-  BigInt operator --();
-  BigInt operator --(int);
-  friend bool operator ==(const BigInt&, const BigInt&);
-  friend bool operator <(const BigInt&, const BigInt&);
-  friend bool operator !=(const BigInt&, const BigInt&);
-  friend bool operator <=(const BigInt&, const BigInt&);
-  friend bool operator >(const BigInt&, const BigInt&);
-  friend bool operator >=(const BigInt&, const BigInt&);
-  friend BigInt operator +(BigInt, const BigInt&);
-  BigInt& operator +=(const BigInt&);
-  friend BigInt operator -(BigInt, const BigInt&);
-  BigInt& operator -=(const BigInt&);
-  friend BigInt operator *(const BigInt&, const BigInt&);
-  BigInt& operator *=(const BigInt&);
-  friend BigInt operator /(const BigInt&, const BigInt&);
-  BigInt& operator /=(const BigInt&);
-  friend BigInt operator %(const BigInt&, const BigInt&);
-  BigInt& operator %=(const BigInt&);
-
+  BigInt operator+() const;
+  BigInt operator-() const;
+  BigInt operator++();
+  BigInt operator++(int);
+  BigInt operator--();
+  BigInt operator--(int);
+  friend bool operator==(const BigInt &, const BigInt &);
+  friend bool operator<(const BigInt &, const BigInt &);
+  friend bool operator!=(const BigInt &, const BigInt &);
+  friend bool operator<=(const BigInt &, const BigInt &);
+  friend bool operator>(const BigInt &, const BigInt &);
+  friend bool operator>=(const BigInt &, const BigInt &);
+  friend BigInt operator+(BigInt, const BigInt &);
+  BigInt &operator+=(const BigInt &);
+  friend BigInt operator-(BigInt, const BigInt &);
+  BigInt &operator-=(const BigInt &);
+  friend BigInt operator*(const BigInt &, const BigInt &);
+  BigInt &operator*=(const BigInt &);
+  friend BigInt operator/(const BigInt &, const BigInt &);
+  BigInt &operator/=(const BigInt &);
+  friend BigInt operator%(const BigInt &, const BigInt &);
+  BigInt &operator%=(const BigInt &);
 };
