@@ -366,8 +366,26 @@ std::ostream& operator<<(std::ostream& os, const BigInt& bi) {
 }
 
 std::istream& operator>>(std::istream& stream, BigInt& v) {
-  string s;
+  std::string s;
   stream >> s;
   v.read(s);
   return stream;
+}
+
+void read(const string& s) {
+  sign = 1;
+  a.clear();
+  int pos = 0;
+  while (pos < (int) s.size() && (s[pos] == '-' || s[pos] == '+')) {
+    if (s[pos] == '-')
+      sign = -sign;
+    ++pos;
+  }
+  for (int i = s.size() - 1; i >= pos; i -= base_digits) {
+    int x = 0;
+    for (int j = max(pos, i - base_digits + 1); j <= i; j++)
+      x = x * 10 + s[j] - '0';
+    a.push_back(x);
+  }
+  trim();
 }
