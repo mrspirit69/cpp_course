@@ -247,11 +247,11 @@ BigInt operator/(const BigInt& left, const BigInt& right) {
     current.ShiftRight();
     current.digits_[0] = left.digits_[i];
     current.RemoveLeadingZeroes();
-    long long x = 0;
-    long long l = 0;
-    long long r = BigInt::kBase;
+    int x = 0;
+    int l = 0;
+    int r = BigInt::kBase;
     while (l <= r) {
-      long long m = (l + r) / 2;
+      int m = (l + r) / 2;
       BigInt t = b * m;
       if (t <= current) {
         x = m;
