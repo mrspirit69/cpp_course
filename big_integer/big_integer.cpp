@@ -283,7 +283,7 @@ BigInt& BigInt::operator%=(const BigInt& value) {
   return *this = (*this % value);
 }
 
-std::ostream& operator<<(std::ostream& os, const BigInt& bi) {
+std::ostream& operator<<(std::ostream& os, BigInt& bi) {
   bi.RemoveLeadingZeroes();
   if (bi.digits_.empty()) {
     os << 0;
