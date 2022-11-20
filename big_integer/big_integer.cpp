@@ -45,7 +45,7 @@ bool operator==(const BigInt& left, const BigInt& right) {
   }
 
   if (right.digits_.empty()) {
-    return left.digits_.size() == 1 && left.digits_[0] == 0;
+    return (left.digits_.size() == 1 && left.digits_[0] == 0);
   }
 
   if (left.digits_.size() != right.digits_.size()) {
@@ -148,9 +148,10 @@ BigInt::operator std::string() const {
 }
 
 BigInt::BigInt(long long l) {
-  this->is_negative_ = false;
+  if (l < 0) { this->_is_negative = true; l = -l; }
+  else this->_is_negative = false;
   do {
-    this->digits_.push_back(l % BigInt::kBase);
+    this->_digits.push_back(l % BigInt::kBase);
     l /= BigInt::kBase;
   } while (l != 0);
 }
