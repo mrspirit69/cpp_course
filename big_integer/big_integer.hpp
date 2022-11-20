@@ -15,7 +15,7 @@ class BigInt {
 
   void RemoveLeadingZeroes();
   void ShiftRight();
-  void read(const string&);
+  void Read(const std::string&);
 
  public:
   class DivideByZero : public std::exception {};

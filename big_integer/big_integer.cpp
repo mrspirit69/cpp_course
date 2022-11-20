@@ -372,7 +372,7 @@ std::istream& operator>>(std::istream& stream, BigInt& v) {
   return stream;
 }
 
-void read(const string& s) {
+void Read(const std::string& s) {
   sign = 1;
   a.clear();
   int pos = 0;
