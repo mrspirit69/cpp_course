@@ -183,7 +183,7 @@ BigInt operator-(BigInt left, const BigInt& right) {
     return -(right - left);
   }
   int carry = 0;
-  for (size_t i = 0; i < right.digits_.size() || carry != 0; ++i) {
+  for (int i = 0; i < right.digits_.size() || carry != 0; ++i) {
     left.digits_[i] -=
         carry + (i < right.digits_.size() ? right.digits_[i] : 0);
     carry = static_cast<int>(left.digits_[i] < 0);
