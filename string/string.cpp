@@ -130,7 +130,7 @@ char& String::Back() const { return str_[size_]; }
 bool String::Empty() const { return (size_ == 0); }
 size_t String::Size() const { return size_; }
 size_t String::Capacity() const { return capacity_; }
-char* String::Data() { return str_; }
+const char* String::Data() const { return str_; }
 bool String::operator<(const String& other) {
   if (size_ < other.size_) {
     return true;
