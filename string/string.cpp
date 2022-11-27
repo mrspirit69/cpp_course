@@ -21,7 +21,7 @@ String::String(const char* c_string) {
 }
 
 String::String(const String& other) {
-  str_ = new char[other.Capacity()];
+  str_ = new char[other.Capacity() + 1];
   strcpy(str_, other.Data());
   capacity_ = other.Capacity();
   size_ = other.Size();
