@@ -237,17 +237,17 @@ String String::Join(const std::vector<String>& strings) const {
   return str;
 }
 
-std::ostream& operator<<(std::ostream& output, const String& instance) {
-  output << instance.Data();
-  return output;
+std::ostream& operator<<(std::ostream& out, const String& instance) {
+  out << instance.Data();
+  return out;
 }
 
-std::istream& operator>>(std::istream& input, String& instance) {
+std::istream& operator>>(std::istream& in, String& instance) {
   char x;
-  while (input >> x) {
+  while (in >> x) {
     if (x != ' ') {
       instance.PushBack(x);
     }
   }
-  return input;
+  return in;
 }
