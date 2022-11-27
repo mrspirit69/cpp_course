@@ -19,13 +19,12 @@ String::String(const char* c_string) {
     str_[i] = c_string[i];
   }
 }
+
 String::String(const String& other) {
-  size_ = other.Size();
+  str_ = new char[other.Capacity()];
+  strcpy(str_, other.Data());
   capacity_ = other.Capacity();
-  str_ = new char[strlen(other.str_)];
-  for (size_t i = 0; i < strlen(other.str_); ++i) {
-    str_[i] = other.str_[i];
-  }
+  size_ = other.Size();
 }
 
 String& String::operator=(const String& other) {
