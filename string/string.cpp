@@ -152,7 +152,7 @@ bool String::operator==(const String& other) {
   if (this->size_ != other.size_) {
     return false;
   }
-  for (int i = 0; i < other.size_; ++i) {
+  for (size_t i = 0; i < other.size_; ++i) {
     if (this->str_[i] != other[i]) {
       return false;
     }
