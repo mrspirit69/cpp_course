@@ -20,13 +20,14 @@ String::String(const char* c_string) {
   }
 }
 String::String(const String& other) {
-  size_ = other.size_;
-  capacity_ = other.capacity_;
+  size_ = other.Size();
+  capacity_ = other.Capacity();
   str_ = new char[strlen(other.str_)];
   for (size_t i = 0; i < strlen(other.str_); ++i) {
     str_[i] = other.str_[i];
   }
 }
+
 String& String::operator=(const String& other) {
   if (this == &other) {
     return *this;
