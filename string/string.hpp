@@ -55,7 +55,7 @@ class String {
 
   size_t Capacity() const;
 
-  const char* Data();
+  char* Data();
 
   bool operator<(const String& other);
 
