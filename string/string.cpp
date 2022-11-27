@@ -116,7 +116,10 @@ void String::ShrinkToFit() {
   }
 }
 void String::Swap(String& other) {
-
+  String tmp;
+  tmp = other;
+  other = *this;
+  *this = tmp;
 }
 char& String::operator[](size_t index) { return str_[index]; }
 char& String::operator[](size_t index) const { return str_[index]; }
@@ -127,7 +130,7 @@ char& String::Back() const { return str_[size_]; }
 bool String::Empty() const { return (size_ == 0); }
 size_t String::Size() const { return size_; }
 size_t String::Capacity() const { return capacity_; }
-char* String::Data() { return str_; }
+const char* String::Data() { return str_; }
 bool String::operator<(const String& other) {
   if (size_ < other.size_) {
     return true;
@@ -198,7 +201,7 @@ std::vector<String> String::Split(const String& delim) {
     tmp[str - stroka] = '\0';
     ans.push_back(String(tmp));
     stroka = str + delim.Size();
-    str = strstr(s, delim.Data());
+    str = strstr(stroka, delim.Data());
   }
   answer.push_back(String(stroka));
   delete[] tmp;

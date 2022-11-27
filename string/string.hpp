@@ -35,7 +35,7 @@ class String {
 
   void ShrinkToFit();
 
-  void Swap(char* other);
+  void Swap(String& other);
 
   char& operator[](size_t index);
 
@@ -55,7 +55,7 @@ class String {
 
   size_t Capacity() const;
 
-  char* Data();
+  const char* Data();
 
   bool operator<(const String& other);
 
