@@ -198,11 +198,17 @@ String& String::operator+=(const String& other) {
   capacity_ += other.capacity_;
   return *this;
 }
-String String::operator*=(size_t n) {
+String String::operator*=(int n) {
   String tmp = String();
   for (size_t i = 0; i < n; ++i) {
     tmp = tmp + str_;
   }
+  return tmp;
+}
+
+String String::operator*(int n) {
+  String tmp = *this;
+  tmp *= n;
   return tmp;
 }
 
