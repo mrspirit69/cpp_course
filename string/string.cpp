@@ -236,11 +236,11 @@ String String::Join(const std::vector<String>& strings) const {
   return str;
 }
 
-  std::ostream operator<<(std::ostream& output, const String& instance) {
+std::ostream operator<<(std::ostream& output, const String& instance) {
   output << instance.Data();
 }
 
-  std::istream& operator>>(std::istream& input, String& instance) {
+std::istream& operator>>(std::istream& input, String& instance) {
   char x;
   while (input >> x) {
     if (x != ' ') {
