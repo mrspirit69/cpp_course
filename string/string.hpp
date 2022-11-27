@@ -28,7 +28,7 @@ class String {
 
   void Resize(const size_t& new_size, const char& character);
 
-  void Reserve(const size_t& new_cap);
+  void Reserve(size_t new_cap);
 
   void ShrinkToFit();
 
