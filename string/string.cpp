@@ -199,12 +199,9 @@ String& String::operator+=(const String& other) {
   return *this;
 }
 String String::operator*(size_t n) {
-  char* tmp = new char[capacity_ * n];
-  capacity_ *= n;
-  size_ *= n;
-  String other = *this;
+  String tmp;
   for (size_t i = 0; i < n; ++i) {
-    strcat(str_, other.str_);
+    tmp += str_;
   }
   return *this;
 }
