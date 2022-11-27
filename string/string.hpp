@@ -69,7 +69,7 @@ class String {
 
   bool operator!=(const String& other);
 
-  String operator+(const String& other);
+  String operator+(const String& other) const;
 
   String& operator+=(const String& other);
 
