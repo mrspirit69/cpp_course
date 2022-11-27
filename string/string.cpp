@@ -254,10 +254,3 @@ std::istream& operator>>(std::istream& in, String& instance) {
   }
   return in;
 }
-
-int main() {
-  String a;
-  String b(4, 'b');
-  a.PushBack('k');
-  std::cout << a;
-}
