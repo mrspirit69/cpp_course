@@ -5,7 +5,7 @@
 #include <vector>
 
 class BigInt {
-  static const int kBase = 10;
+  static const int kBase = 1000000000;
 
   static const int kMagicNumb = 9;
 
