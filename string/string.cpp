@@ -214,7 +214,7 @@ String String::Join(const std::vector<String>& strings) const {
   }
   String str = strings[0];
   for (size_t i = 1; i < strings.size(); ++i) {
-    str += (*this + strings[j]);
+    str += (*this + strings[i]);
   }
   return str;
 }
