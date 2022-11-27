@@ -69,7 +69,7 @@ class String {
 
   String& operator+=(const String& other);
 
-  String operator*(size_t n);
+  String operator*=(size_t n);
 
   std::vector<String> Split(const String& delim = " ");
 
