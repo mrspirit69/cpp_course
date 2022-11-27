@@ -163,7 +163,7 @@ bool String::operator<=(const String& other) {
 bool String::operator!=(const String& other) {
   return !(this->operator==(other));
 }
-String String::operator+(const String& other) {
+String String::operator+(const String& other) const {
   String sum(size_ + other.size_, ' ');
   for (size_t i = 0; i < sum.size_; ++i) {
     if (i < size_) {
@@ -213,7 +213,7 @@ String String::Join(const std::vector<String>& strings) const {
     return String();
   }
   String str = strings[0];
-  for (size_t j = 1; j < strings.size(); ++j) {
+  for (size_t i = 1; i < strings.size(); ++i) {
     str += (*this + strings[j]);
   }
   return str;
