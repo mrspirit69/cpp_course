@@ -199,7 +199,7 @@ String& String::operator+=(const String& other) {
   return *this;
 }
 String String::operator*(size_t n) {
-  String tmp;
+  String tmp = String();
   for (size_t i = 0; i < n; ++i) {
     tmp += str_;
   }
