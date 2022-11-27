@@ -104,7 +104,7 @@ void String::Reserve(const size_t& new_cap) {
     }
     delete str_;
     str_ = new char[new_cap];
-    for (int j = 0; j < strlen(tmp); ++j) {
+    for (size_t j = 0; j < strlen(tmp); ++j) {
       str_[j] = tmp[j];
     }
     str_[size_] = '\0';
