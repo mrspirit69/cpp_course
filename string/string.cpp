@@ -200,7 +200,7 @@ String& String::operator+=(const String& other) {
 }
 String String::operator*=(int n) {
   String tmp = String();
-  for (size_t i = 0; i < n; ++i) {
+  for (int i = 0; i < n; ++i) {
     tmp = tmp + str_;
   }
   return tmp;
