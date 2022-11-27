@@ -147,7 +147,7 @@ BigInt::operator std::string() const {
   return ss.str();
 }
 
-BigInt::BigInt(signed long long l) {
+BigInt::BigInt(unsigned long long l) {
   if (l < 0) {
     this->is_negative_ = true;
     l = -l;
