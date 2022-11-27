@@ -20,9 +20,7 @@ String::String(const char* c_string) {
   }
 }
 
-String::String(const String& other) {
-  *this = String(other.Data());
-}
+String::String(const String& other) { *this = String(other.Data()); }
 
 String& String::operator=(const String& other) {
   if (this == &other) {
