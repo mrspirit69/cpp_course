@@ -5,11 +5,11 @@
 #include <vector>
 
 class BigInt {
-  static const long long kBase = 1000000000;
+  static const int kBase = 1000000000;
 
   static const int kMagicNumb = 9;
 
-  std::vector<long long> digits_;
+  std::vector<int> digits_;
 
   bool is_negative_;
 
