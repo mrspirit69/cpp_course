@@ -207,8 +207,11 @@ String String::operator*=(int n) {
 }
 
 String String::operator*(int n) {
-  *this *= n;
-  return *this;
+  String tmp = String();
+  for (int i = 0; i < n; ++i) {
+    tmp = *this + tmp;
+  }
+  return tmp;
 }
 
 std::vector<String> String::Split(const String& delim) {
