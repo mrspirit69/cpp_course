@@ -1,4 +1,5 @@
 #include "string.hpp"
+
 String::String() : size_(0), str_(nullptr), capacity_(0) {
   str_ = new char[1];
   str_[0] = '\0';
@@ -236,8 +237,9 @@ String String::Join(const std::vector<String>& strings) const {
   return str;
 }
 
-void  String::operator<<(std::ostream& output, const String& instance) {
+std::ostream& operator<<(std::ostream& output, const String& instance) {
   output << instance.Data();
+  return output;
 }
 
 std::istream& operator>>(std::istream& input, String& instance) {
