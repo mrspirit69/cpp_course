@@ -185,49 +185,33 @@ String String::operator*(size_t n) {
   }
   return *this;
 }
-std::vector<String> Split(const String& delim = " ") {
-  String tmp;
-  for (int i = 0; i < str_.Size(); ++i) {
-    int count = 0;
-    for (int j = 0; j < delim.Size(); ++j) {
-      if ((str_[i + j] == delim[j]) && (i + j < str_.Size()) {
-        count++;
-      }
-    }
-    if (count != delim.Size()) {
-      tmp[i] = str[i];
-    } else {
-      Split.push_back(tmp);
-      tmp.Clear();
-    }
-  }
-}
+
 std::vector<String> String::Split(const String& delim) {
-  std::vector<String> answer;
-  char* s = str_;
-  char* str_ = strstr(s, delim.Data());
+  std::vector<String> ans;
+  char* stroka = str_;
+  char* str = strstr(stroka, delim.Data());
   char* tmp = new char[Size()];
-  while (str_ != nullptr) {
-    strncpy(tmp, s, str - s);
-    tmp[str - s] = '\0';
+  while (str != nullptr) {
+    strncpy(tmp, stroka, str - stroka);
+    tmp[str - stroka] = '\0';
     ans.push_back(String(tmp));
-    s = str + delim.Size();
-    str_ = strstr(s, delim.Data());
+    stroka = str + delim.Size();
+    str = strstr(s, delim.Data());
   }
-  ans.push_back(String(s));
+  answer.push_back(String(stroka));
   delete[] tmp;
-  return answer;
+  return ans;
 }
 
 String String::Join(const std::vector<String>& strings) const {
   if (strings.empty()) {
     return String();
   }
-  String str_ = strings[0];
+  String str = strings[0];
   for (size_t j = 1; j < strings.size(); ++j) {
-    str_ += (*this + strings[j]);
+    str += (*this + strings[j]);
   }
-  return str_;
+  return str;
 }
 
 void operator<<(std::ostream& str_cout, String& instance) {
