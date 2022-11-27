@@ -149,7 +149,15 @@ bool String::operator<(const String& other) {
   return false;
 }
 bool String::operator==(const String& other) {
-  return strcmp(str_, other.str_) == 0;
+  if(this->size_ != other.size_) {
+    return false;
+  }
+  for(int i = 0; i < other.size_; ++i) {
+    if(this->str_[i] != other[i]) {
+      return false;
+    }
+    return true;
+  }
 }
 bool String::operator>(const String& other) {
   return !((this->operator==(other)) or (this->operator<(other)));
