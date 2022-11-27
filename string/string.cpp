@@ -149,10 +149,10 @@ bool String::operator<(const String& other) {
   return false;
 }
 bool String::operator==(const String& other) {
-  if(this->size_ != other.size_) {
+  if (this->size_ != other.size_) {
     return false;
   }
-  for(int i = 0; i < other.size_; ++i) {
+  for (int i = 0; i < other.size_; ++i) {
     if (this->str_[i] != other[i]) {
       return false;
     }
