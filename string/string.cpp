@@ -47,7 +47,7 @@ String::~String() { delete[] str_; }
 void String::Clear() { size_ = 0; }
 void String::PushBack(char character) {
   if (capacity_ == 0) {
-    capacity_ ++;
+    ++capacity_;
   }
   if (capacity_ == size_) {
     capacity_ *= 2;
@@ -57,7 +57,7 @@ void String::PushBack(char character) {
     tmp[i] = str_[i];
   }
   tmp[size_] = character;
-  size_++;
+  ++size_;
   *this = String(tmp);
   delete[] tmp;
 }
