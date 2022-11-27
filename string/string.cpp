@@ -152,24 +152,30 @@ bool String::operator<(const String& other) {
   return false;
 }
 bool String::operator==(const String& other) {
-  if (this->size_ != other.size_) {
+  return !((this->operator>(other)) || (this->operator<(other)));
+}
+bool String::operator>(const String& other) {
+  if (size_ > other.size_) {
+    return true;
+  }
+  if (size_ < other.size_) {
     return false;
   }
-  for (size_t i = 0; i < other.size_; ++i) {
-    if (this->str_[i] != other[i]) {
+  for (size_t i = 0; i < size_; ++i) {
+    if (int(str_[i]) > int(other.str_[i])) {
+      return true;
+    }
+    if (int(str_[i]) < int(other.str_[i])) {
       return false;
     }
   }
-  return true;
-}
-bool String::operator>(const String& other) {
-  return !((this->operator==(other)) or (this->operator<(other)));
+  return false;
 }
 bool String::operator>=(const String& other) {
-  return ((this->operator==(other)) or (this->operator>(other)));
+  return ((this->operator==(other)) || (this->operator>(other)));
 }
 bool String::operator<=(const String& other) {
-  return ((this->operator==(other)) or (this->operator<(other)));
+  return ((this->operator==(other)) || (this->operator<(other)));
 }
 bool String::operator!=(const String& other) {
   return !(this->operator==(other));
