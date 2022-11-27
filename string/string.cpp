@@ -101,10 +101,9 @@ void String::Reserve(const size_t& new_cap) {
     capacity_ = new_cap;
     char* tmp = new char[capacity_];
     for (size_t i = 0; i < size_; i++) {
-      if (i < size_) {
-        tmp[i] = str_[i];
-      }
+      tmp[i] = str_[i];
     }
+    tmp[size_] = '\0';
     *this = String(tmp);
     size_ = old_size;
     delete[] tmp;
