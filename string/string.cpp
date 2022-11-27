@@ -46,6 +46,9 @@ String& String::operator=(const String& other) {
 String::~String() { delete[] str_; }
 void String::Clear() { size_ = 0; }
 void String::PushBack(char character) {
+  if (capacity_ == 0) {
+    capacity_ = 1;
+  }
   if (capacity_ == size_) {
     capacity_ *= 2;
   }
