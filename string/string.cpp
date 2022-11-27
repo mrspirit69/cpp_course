@@ -95,11 +95,11 @@ void String::Resize(const size_t& new_size, const char& character) {
     size_ = new_size;
   }
 }
-void String::Reserve(const size_t& new_cap) {
+void String::Reserve(size_t new_cap) {
   if (capacity_ < new_cap) {
     capacity_ = new_cap;
     char* tmp = new char[new_cap];
-    for (size_t i = 0; i < strlen(str_); i++) {
+    for (size_t i = 0; i < size_; i++) {
       tmp[i] = str_[i];
     }
     delete[] str_;
@@ -107,7 +107,6 @@ void String::Reserve(const size_t& new_cap) {
     for (size_t j = 0; j < strlen(tmp); ++j) {
       str_[j] = tmp[j];
     }
-    str_[size_] = '\0';
     delete[] tmp;
   }
 }
