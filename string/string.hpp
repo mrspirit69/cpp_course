@@ -1,6 +1,7 @@
+#include <string.h>
+
 #include <iostream>
 #include <vector>
-#include <string.h>
 
 class String {
  private:
@@ -78,8 +79,6 @@ class String {
   std::vector<String> Split(const String& delim = " ");
 
   String Join(const std::vector<String>& strings);
-
-
 
   friend void operator<<(std::ostream& str_cout, String& instance);
 
