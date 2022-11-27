@@ -22,7 +22,9 @@ String::String(const char* c_string) {
 
 String::String(const String& other) {
   str_ = new char[other.Capacity() + 1];
-  strcpy(str_, other.Data());
+  for(size_t i = 0; i < other.Size(); ++i) {
+    str_[i] = other.str_[i];
+  }
   capacity_ = other.Capacity();
   size_ = other.Size();
 }
