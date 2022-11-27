@@ -78,7 +78,7 @@ class String {
 
   std::vector<String> Split(const String& delim = " ");
 
-  String Join(const std::vector<String>& strings);
+  String Join(const std::vector<String>& strings) const;
 
   friend void operator<<(std::ostream& str_cout, String& instance);
 

@@ -225,7 +225,7 @@ std::vector<String> String::Split(const String& delim) {
   return ans;
 }
 
-String String::Join(const std::vector<String>& strings) {
+String String::Join(const std::vector<String>& strings) const {
   if (strings.empty()) {
     return String();
   }
