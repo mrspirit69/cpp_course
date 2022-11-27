@@ -27,10 +27,10 @@ String& String::operator=(const String& other) {
     return *this;
   }
   delete[] str_;
-  size_ = other.size_;
-  capacity_ = other.capacity_;
-  str_ = new char[strlen(other.str_) + 1];
-  for (size_t i = 0; i < strlen(other.str_); ++i) {
+  size_ = other.Size();
+  capacity_ = other.Capacity();
+  str_ = new char[other.Capacity() + 1];
+  for (size_t i = 0; i < other.Size(); ++i) {
     str_[i] = other.str_[i];
   }
   return *this;
