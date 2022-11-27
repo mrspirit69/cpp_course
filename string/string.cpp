@@ -163,7 +163,7 @@ bool String::operator<=(const String& other) {
 bool String::operator!=(const String& other) {
   return !(this->operator==(other));
 }
-String String::operator+(const String& other) const {
+String String::operator+(const String& other) {
   String sum(size_ + other.size_, ' ');
   for (size_t i = 0; i < sum.size_; ++i) {
     if (i < size_) {
@@ -203,12 +203,12 @@ std::vector<String> String::Split(const String& delim) {
     stroka = str + delim.Size();
     str = strstr(stroka, delim.Data());
   }
-  answer.push_back(String(stroka));
+  ans.push_back(String(stroka));
   delete[] tmp;
   return ans;
 }
 
-String String::Join(const std::vector<String>& strings) const {
+String String::Join(const std::vector<String>& strings) {
   if (strings.empty()) {
     return String();
   }

@@ -69,13 +69,13 @@ class String {
 
   bool operator!=(const String& other);
 
-  String operator+(const String& other) const;
+  String operator+(const String& other);
 
   String& operator+=(const String& other);
 
   String operator*(size_t n);
 
-  std::vector<String> Split(const String& delim = " ") const;
+  std::vector<String> Split(const String& delim = " ");
 
   String Join(const std::vector<String>& strings);
 
