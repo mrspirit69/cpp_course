@@ -242,7 +242,7 @@ BigInt operator/(const BigInt& left, const BigInt& right) {
   BigInt b = right;
   b.is_negative_ = false;
   result.digits_.resize(left.digits_.size());
-  for (int i = static_cast<long long>(left.digits_.size()) - 1; i >= 0; --i) {
+  for (long long i = static_cast<long long>(left.digits_.size()) - 1; i >= 0; --i) {
     current.ShiftRight();
     current.digits_[0] = left.digits_[i];
     current.RemoveLeadingZeroes();
@@ -250,7 +250,7 @@ BigInt operator/(const BigInt& left, const BigInt& right) {
     int l = 0;
     int r = BigInt::kBase;
     while (l <= r) {
-      long long m = (l + r) / 2;
+      int m = (l + r) / 2;
       BigInt t = b * m;
       if (t <= current) {
         x = m;
