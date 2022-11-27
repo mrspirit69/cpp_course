@@ -236,9 +236,16 @@ String String::Join(const std::vector<String>& strings) const {
   return str;
 }
 
-void operator<<(std::ostream& output, const String& instance) {
+std::ostream& operator<<(std::ostream& output, const String& instance) {
   output << instance.Data();
 }
-void operator>>(std::istream& str_cin, String& instance) {
-  str_cin >> instance.str_;
+
+std::istream& operator>>(std::istream& input, String& instance) {
+  char x;
+  while (input >> x) {
+    if (x != ' ') {
+      instance.PushBack(x);
+    }
+  }
+  return input;
 }

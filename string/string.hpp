@@ -80,7 +80,7 @@ class String {
 
   String Join(const std::vector<String>& strings) const;
 
-  friend void operator<<(std::ostream& str_cout, String& instance);
+  friend void operator<<(std::ostream& output, String& instance);
 
-  friend void operator>>(std::istream& str_cin, String& instance);
+  friend void operator>>(std::istream& input, String& instance);
 };
