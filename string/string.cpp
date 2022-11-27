@@ -7,15 +7,17 @@ String::String(std::size_t size, char character)
     str_[i] = character;
   }
 }
-String::String(const char* c_string)
-    : size_(strlen(c_string)), capacity_(size_) {
+String::String(const char* c_string) {
+  size_ = strlen(c_string);
+  capacity_ = size_;
   str_ = new char[size_];
   for (size_t i = 0; i < size_; ++i) {
     str_[i] = c_string[i];
   }
 }
-String::String(const String& other)
-    : size_(other.size_), capacity_(other.capacity_) {
+String::String(const String& other) {
+  size_ = other.size_;
+  capacity_ = other.capacity_;
   str_ = new char[strlen(other.str_)];
   for (size_t i = 0; i < strlen(other.str_); ++i) {
     str_[i] = other.str_[i];
