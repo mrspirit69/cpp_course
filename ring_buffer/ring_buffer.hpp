@@ -4,13 +4,6 @@
 #include <vector>
 
 class RingBuffer {
- private:
-  size_t size_ring_;
-  size_t max_capacity_;
-  int begin_;
-  int end_;
-  std::vector<int> buff_;
-
  public:
   explicit RingBuffer(size_t capacity) : size_ring_(0), buff_(capacity, 0) {
     begin_ = 0;
@@ -47,4 +40,11 @@ class RingBuffer {
     }
     return true;
   }
+
+ private:
+  size_t size_ring_;
+  size_t max_capacity_;
+  int begin_;
+  int end_;
+  std::vector<int> buff_;
 };
