@@ -8,9 +8,9 @@ String::String(std::size_t size, char character)
   }
 }
 String::String(const char* c_string)
-    : size_(strlen(c_string)), capacity_(strlen(c_string)) {
-  str_ = new char[strlen(c_string)];
-  for (size_t i = 0; i < strlen(c_string); ++i) {
+    : size_(strlen(c_string)), capacity_(size_) {
+  str_ = new char[size_];
+  for (size_t i = 0; i < size_; ++i) {
     str_[i] = c_string[i];
   }
 }
