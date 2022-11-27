@@ -236,7 +236,7 @@ String String::Join(const std::vector<String>& strings) const {
   return str;
 }
 
-std::ostream operator<<(std::ostream& output, const String& instance) {
+void  String::operator<<(std::ostream& output, const String& instance) {
   output << instance.Data();
 }
 
