@@ -50,16 +50,11 @@ void String::PushBack(char character) {
     ++capacity_;
   }
   if (capacity_ == size_) {
-    capacity_ *= 2;
+    Reserve(capacity_ * 2);
   }
-  char* tmp = new char[capacity_];
-  for (size_t i = 0; i < size_; i++) {
-    tmp[i] = str_[i];
-  }
-  tmp[size_] = character;
+  str_[size_] = character;
   ++size_;
-  *this = String(tmp);
-  delete[] tmp;
+  str_[size_] = '\0';
 }
 void String::PopBack() {
   if (size_ != 0) {
