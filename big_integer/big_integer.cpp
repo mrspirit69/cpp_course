@@ -150,7 +150,7 @@ BigInt::operator std::string() const {
 BigInt::BigInt(int64_t l) {
   if (l < 0) {
     this->is_negative_ = true;
-    l = -l;
+    l = -static_cast<unsigned long long>(l);
   } else {
     this->is_negative_ = false;
   }
