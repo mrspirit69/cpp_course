@@ -20,7 +20,12 @@ String::String(const char* c_string) {
   }
 }
 
-String::String(const String& other) { *this = String(other.Data()); }
+String::String(const String& other) {
+  str_ = new char[other.Capacity() + 1];
+  strcpy(str_, other.Data());
+  capacity_ = other.Capacity();
+  size_ = other.Size();
+}
 
 String& String::operator=(const String& other) {
   if (this == &other) {
