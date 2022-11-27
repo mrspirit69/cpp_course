@@ -202,7 +202,34 @@ std::vector<String> Split(const String& delim = " ") {
     }
   }
 }
-String Join(const std::vector<String>& strings)
+std::vector<String> String::Split(const String& delim) {
+  std::vector<String> answer;
+  char* s = str_;
+  char* str_ = strstr(s, delim.Data());
+  char* tmp = new char[Size()];
+  while (str_ != nullptr) {
+    strncpy(tmp, s, str - s);
+    tmp[str - s] = '\0';
+    ans.push_back(String(tmp));
+    s = str + delim.Size();
+    str_ = strstr(s, delim.Data());
+  }
+  ans.push_back(String(s));
+  delete[] tmp;
+  return answer;
+}
+
+String String::Join(const std::vector<String>& strings) const {
+  if (strings.empty()) {
+    return String();
+  }
+  String str_ = strings[0];
+  for (size_t j = 1; j < strings.size(); ++j) {
+    str_ += (*this + strings[j]);
+  }
+  return str_;
+}
+
 void operator<<(std::ostream& str_cout, String& instance) {
   str_cout << instance.str_;
 }
