@@ -33,6 +33,7 @@ String& String::operator=(const String& other) {
   for (size_t i = 0; i < other.Size(); ++i) {
     str_[i] = other.str_[i];
   }
+  str_[size_] = '\0';
   return *this;
 }
 String::~String() { delete[] str_; }
