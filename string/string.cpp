@@ -25,7 +25,8 @@ String::String(const String& other) { *this = String(other.Data()); }
 String& String::operator=(const String& other) {
   if (this == &other) {
     return *this;
-  };
+  }
+  delete[] str_;
   size_ = other.size_;
   capacity_ = other.capacity_;
   str_ = new char[strlen(other.str_) + 1];
