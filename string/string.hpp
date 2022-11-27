@@ -71,7 +71,7 @@ class String {
 
   String operator*=(int n);
 
-  String operator*(int n);
+  String operator*(int n) const;
 
   std::vector<String> Split(const String& delim = " ");
 

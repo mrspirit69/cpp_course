@@ -206,7 +206,7 @@ String String::operator*=(int n) {
   return tmp;
 }
 
-String String::operator*(int n) {
+String String::operator*(int n) const {
   String tmp = String();
   for (int i = 0; i < n; ++i) {
     tmp = *this + tmp;
