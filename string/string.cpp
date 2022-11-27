@@ -1,5 +1,8 @@
 #include "string.hpp"
-String::String() : size_(0), str_(nullptr), capacity_(0) {}
+String::String() : size_(0), str_(nullptr), capacity_(0) {
+  str_ = new char[1];
+  str_[0] = '\0';
+}
 String::String(std::size_t size, char character)
     : size_(size), capacity_(size) {
   str_ = new char[size_];
@@ -227,8 +230,8 @@ String String::Join(const std::vector<String>& strings) {
   return str;
 }
 
-void operator<<(std::ostream& str_cout, String& instance) {
-  str_cout << instance.str_;
+void operator<<(std::ostream& output, const String& instance) {
+  output << instance.Data();
 }
 void operator>>(std::istream& str_cin, String& instance) {
   str_cin >> instance.str_;
