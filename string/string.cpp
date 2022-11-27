@@ -46,10 +46,10 @@ String& String::operator=(const String& other) {
 String::~String() { delete[] str_; }
 void String::Clear() { size_ = 0; }
 void String::PushBack(char character) {
-  if (capacity_ == 0) {
-    ++capacity_;
-  }
   if (capacity_ == size_) {
+    if (capacity_ == 0) {
+      capacity_ = 2;
+    }
     Reserve(capacity_ * 2);
   }
   str_[size_] = character;
@@ -253,4 +253,11 @@ std::istream& operator>>(std::istream& in, String& instance) {
     }
   }
   return in;
+}
+
+int main() {
+  String a;
+  String b(4, 'b');
+  a.PushBack('k');
+  std::cout << a;
 }
