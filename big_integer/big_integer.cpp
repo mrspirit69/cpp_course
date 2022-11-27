@@ -161,7 +161,7 @@ BigInt::BigInt(signed long long l) {
 }
 
 BigInt::BigInt(unsigned long long l) {
-  this->_is_negative = false;
+  this->is_negative_ = false;
   do {
     this->digits_.push_back(l % BigInt::kBase);
     l /= BigInt::kBase;
