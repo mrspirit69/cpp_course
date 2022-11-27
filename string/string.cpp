@@ -134,7 +134,7 @@ bool String::Empty() const { return (size_ == 0); }
 size_t String::Size() const { return size_; }
 size_t String::Capacity() const { return capacity_; }
 const char* String::Data() const { return str_; }
-bool String::operator<(const String& other) {
+bool String::operator<(const String& other) const {
   if (size_ < other.size_) {
     return true;
   }
@@ -151,10 +151,10 @@ bool String::operator<(const String& other) {
   }
   return false;
 }
-bool String::operator==(const String& other) {
+bool String::operator==(const String& other) const {
   return !((this->operator>(other)) || (this->operator<(other)));
 }
-bool String::operator>(const String& other) {
+bool String::operator>(const String& other) const {
   if (size_ > other.size_) {
     return true;
   }
@@ -171,16 +171,16 @@ bool String::operator>(const String& other) {
   }
   return false;
 }
-bool String::operator>=(const String& other) {
+bool String::operator>=(const String& other) const {
   return ((this->operator==(other)) || (this->operator>(other)));
 }
-bool String::operator<=(const String& other) {
+bool String::operator<=(const String& other) const {
   return ((this->operator==(other)) || (this->operator<(other)));
 }
-bool String::operator!=(const String& other) {
+bool String::operator!=(const String& other) const {
   return !(this->operator==(other));
 }
-String String::operator+(const String& other) {
+String String::operator+(const String& other) const {
   String sum(size_ + other.size_, ' ');
   for (size_t i = 0; i < sum.size_; ++i) {
     if (i < size_) {
