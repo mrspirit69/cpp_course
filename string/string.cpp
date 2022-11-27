@@ -187,7 +187,7 @@ String String::operator+(const String& other) const {
     if (i < size_) {
       sum[i] = str_[i];
     } else {
-      sum[i] = other[i];
+      sum[i] = other[i - size_];
     }
   }
   return sum;
@@ -198,12 +198,12 @@ String& String::operator+=(const String& other) {
   capacity_ += other.capacity_;
   return *this;
 }
-String String::operator*(size_t n) {
+String String::operator*=(size_t n) {
   String tmp = String();
   for (size_t i = 0; i < n; ++i) {
-    tmp += str_;
+    tmp = tmp + str_;
   }
-  return *this;
+  return tmp;
 }
 
 std::vector<String> String::Split(const String& delim) {
