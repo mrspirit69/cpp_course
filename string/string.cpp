@@ -99,8 +99,8 @@ void String::Reserve(const size_t& new_cap) {
   size_t old_size = size_;
   if (capacity_ < new_cap) {
     capacity_ = new_cap;
-    char* tmp = new char[capacity_];
-    for (size_t i = 0; i < size_; i++) {
+    char* tmp = new char[new_cap];
+    for (size_t i = 0; i < old_size; i++) {
       tmp[i] = str_[i];
     }
     tmp[size_] = '\0';
