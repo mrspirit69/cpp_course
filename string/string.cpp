@@ -253,16 +253,16 @@ String String::Join(const std::vector<String>& strings) const {
 }
 
 std::istream& operator>>(std::istream& in, String& s) {
-  char c;
-  while (in >> c) {
-    s.PushBack(c);
+  char x;
+  while (in >> x) {
+    if (x != ' ') {
+      s.PushBack(x);
+    }
   }
   return in;
 }
 
 std::ostream& operator<<(std::ostream& out, const String& s) {
-  for (size_t i = 0; i < s.Size(); ++i) {
-    out << s[i];
-  }
+  out << s.Data();
   return out;
 }
