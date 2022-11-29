@@ -112,7 +112,6 @@ void String::Resize(size_t new_size, char character) {
 }
 void String::Reserve(size_t new_cap) {
   if (capacity_ < new_cap) {
-    capacity_ = new_cap;
     char* tmp = new char[new_cap + 1];
     for (size_t i = 0; i < size_; ++i) {
       tmp[i] = str_[i];
