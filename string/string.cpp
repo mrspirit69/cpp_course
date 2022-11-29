@@ -116,7 +116,6 @@ void String::Reserve(size_t new_cap) {
     tmp[size_] = '\0';
     delete[] str_;
     str_ = tmp;
-    capacity_ = new_cap;
   }
 }
 void String::ShrinkToFit() {
