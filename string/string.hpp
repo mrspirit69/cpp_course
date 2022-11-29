@@ -36,7 +36,7 @@ class String {
 
   char& operator[](size_t index);
 
-  char& operator[](size_t index) const;
+  const char& operator[](size_t index) const;
 
   char& Front();
 
