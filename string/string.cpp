@@ -262,7 +262,9 @@ std::istream& operator>>(std::istream& in, String& instance) {
   char x;
   instance.Clear();
   while (in >> x) {
-    instance.PushBack(x);
+    if(x != ' ') {
+      instance.PushBack(x);
+    }
   }
   return in;
 }
