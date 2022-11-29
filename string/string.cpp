@@ -79,7 +79,7 @@ void String::Resize(size_t new_size) {
     size_ = new_size;
   }
 }
-void String::Resize(const size_t& new_size, const char& character) {
+void String::Resize(size_t new_size, char character) {
   if (capacity_ < new_size) {
     char* tmp = new char[new_size];
     for (size_t i = 0; i < new_size; i++) {

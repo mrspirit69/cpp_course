@@ -26,7 +26,7 @@ class String {
 
   void Resize(size_t new_size);
 
-  void Resize(const size_t& new_size, const char& character);
+  void Resize(size_t new_size, char character);
 
   void Reserve(size_t new_cap);
 
