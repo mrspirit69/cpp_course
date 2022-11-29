@@ -86,7 +86,7 @@ void String::Resize(size_t new_size) {
     delete[] tmp;
   }
   size_ = new_size;
-  }
+}
 
 void String::Resize(size_t new_size, char character) {
   if (capacity_ < new_size) {
