@@ -98,12 +98,12 @@ void String::Resize(size_t new_size, char character) {
 void String::Reserve(size_t new_cap) {
   if (capacity_ < new_cap) {
     capacity_ = new_cap;
-    char* tmp = new char[new_cap];
+    char* tmp = new char[new_cap + 1];
     for (size_t i = 0; i < size_; ++i) {
       tmp[i] = str_[i];
     }
     delete[] str_;
-    str_ = new char[new_cap];
+    str_ = new char[new_cap + 1];
     for (size_t j = 0; j < size_; ++j) {
       str_[j] = tmp[j];
     }
@@ -257,4 +257,11 @@ std::istream& operator>>(std::istream& in, String& instance) {
     }
   }
   return in;
+}
+
+int main() {
+  String s;
+  s.PushBack('c');
+  //std::cout << s;
+  std::cout << s.Size();
 }
