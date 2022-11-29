@@ -58,12 +58,15 @@ void String::PushBack(char character) {
 }
 void String::PopBack() {
   if (size_ != 0) {
-    char* tmp = new char[capacity_];
-    for (size_t i = 0; i < size_ - 1; i++) {
+    char* tmp = new char[capacity_ + 1];
+    for (size_t i = 0; i < size_ - 1; ++i) {
       tmp[i] = str_[i];
     }
+    delete[] str_;
+    for (size_t j = 0; j < size_ - 1; ++j) {
+      str_[j] = tmp[j];
+    }
     size_ -= 1;
-    *this = String(tmp);
     delete[] tmp;
   }
 }
