@@ -273,9 +273,3 @@ std::istream& operator>>(std::istream& in, String& instance) {
   }
   return in;
 }
-
-int main() {
-  String s = "aba";
-  s.Resize(10);
-  std::cout << s;
-}
