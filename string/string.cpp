@@ -47,7 +47,7 @@ String::~String() { delete[] str_; }
 void String::Clear() { size_ = 0; }
 void String::PushBack(char character) {
   if (capacity_ == size_) {
-    Reserve(capacity_ * 2 + 1);
+    Reserve(size_ * 2 + 1);
   }
   str_[size_] = character;
   ++size_;
@@ -116,6 +116,7 @@ void String::Reserve(size_t new_cap) {
     tmp[size_] = '\0';
     delete[] str_;
     str_ = tmp;
+    capacity_ = new_cap;
   }
 }
 void String::ShrinkToFit() {
@@ -252,17 +253,17 @@ String String::Join(const std::vector<String>& strings) const {
   return str;
 }
 
-std::istream& operator>>(std::istream& input, String& s) {
-  char character;
-  while (input >> character) {
-    s.PushBack(character);
+std::istream& operator>>(std::istream& in, String& s) {
+  char c;
+  while (in >> c) {
+    s.PushBack(c);
   }
-  return input;
+  return in;
 }
 
-std::ostream& operator<<(std::ostream& output, const String& s) {
+std::ostream& operator<<(std::ostream& out, const String& s) {
   for (size_t i = 0; i < s.Size(); ++i) {
-    output << s[i];
+    out << s[i];
   }
-  return output;
+  return out;
 }
