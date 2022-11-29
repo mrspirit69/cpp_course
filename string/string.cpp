@@ -99,10 +99,14 @@ void String::Reserve(size_t new_cap) {
   if (capacity_ < new_cap) {
     capacity_ = new_cap;
     char* tmp = new char[new_cap];
-    strcpy(tmp, str_);
+    for(size_t i = 0; i < size_; ++i) {
+      tmp[i] = str_[i];
+    }
     delete[] str_;
     str_ = new char[new_cap];
-    strcpy(str_, tmp);
+    for(size_t j = 0; j < size_; ++j) {
+      str_[j] = tmp[j];
+    }
     delete[] tmp;
   }
 }
