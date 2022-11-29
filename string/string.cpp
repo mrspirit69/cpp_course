@@ -47,7 +47,7 @@ String::~String() { delete[] str_; }
 void String::Clear() { size_ = 0; }
 void String::PushBack(char character) {
   if (capacity_ == size_) {
-    Reserve(capacity_ + 256);
+    Reserve(capacity_ + kMagicNumber);
   }
   str_[size_] = character;
   ++size_;
