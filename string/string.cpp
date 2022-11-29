@@ -266,9 +266,15 @@ std::ostream& operator<<(std::ostream& out, const String& instance) {
 std::istream& operator>>(std::istream& in, String& instance) {
   char x;
   while (in >> x) {
-    if (x != '') {
+    if (x != ' ') {
       instance.PushBack(x);
     }
   }
   return in;
+}
+void operator<<(std::ostream& str_cout, String& instance) {
+  str_cout << instance.str_;
+}
+void operator>>(std::istream& str_cin, String& instance) {
+  str_cin >> instance.str_;
 }
