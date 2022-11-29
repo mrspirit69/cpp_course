@@ -44,7 +44,7 @@ class String {
 
   char& Back();
 
-  char& Back() const;
+  const char& Back() const;
 
   bool Empty() const;
 
