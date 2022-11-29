@@ -86,4 +86,5 @@ class String {
   char* str_;
   size_t size_;
   size_t capacity_;
+  const int kMagicNumber = 256;
 };
