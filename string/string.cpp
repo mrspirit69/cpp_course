@@ -254,7 +254,6 @@ String String::Join(const std::vector<String>& strings) const {
 
 std::istream& operator>>(std::istream& input, String& s) {
   char character;
-  s.Clear();
   while (input >> character) {
     s.PushBack(character);
   }
