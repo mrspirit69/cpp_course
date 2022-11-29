@@ -47,7 +47,7 @@ String::~String() { delete[] str_; }
 void String::Clear() { size_ = 0; }
 void String::PushBack(char character) {
   if (capacity_ == 0) {
-    Reserve(capacity_ + 1);
+    Reserve(1);
   }
   if (capacity_ == size_) {
     Reserve(capacity_ * 2);
