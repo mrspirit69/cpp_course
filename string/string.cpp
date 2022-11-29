@@ -47,10 +47,10 @@ String::~String() { delete[] str_; }
 void String::Clear() { size_ = 0; }
 void String::PushBack(char character) {
   if (capacity_ == 0) {
-    Reserve(1);
+    Reserve(2);
   }
   if (capacity_ == size_) {
-    Reserve(capacity_ * 2);
+    Reserve(capacity_ * 2 + 1);
   }
   str_[size_] = character;
   ++size_;
@@ -112,12 +112,12 @@ void String::Resize(size_t new_size, char character) {
 }
 void String::Reserve(size_t new_cap) {
   if (capacity_ < new_cap) {
-    char* tmp = new char[new_cap];
+    char* tmp = new char[new_cap + 1];
     for (size_t i = 0; i < size_; ++i) {
       tmp[i] = str_[i];
     }
     delete[] str_;
-    str_ = new char[new_cap];
+    str_ = new char[new_cap + 1];
     for (size_t j = 0; j < size_; ++j) {
       str_[j] = tmp[j];
     }
