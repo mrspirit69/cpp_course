@@ -73,28 +73,38 @@ void String::PopBack() {
 }
 void String::Resize(size_t new_size) {
   if (capacity_ < new_size) {
-    char* tmp = new char[new_size];
-    for (size_t i = 0; i < size_; i++) {
+    char* tmp = new char[new_size  + 1];
+    for (size_t i = 0; i < size_; ++i) {
       tmp[i] = str_[i];
     }
-    *this = String(tmp);
+    delete[] str_;
+    str_ = new char[new_size + 1];
+    for (size_t j = 0; j < size_; ++j) {
+      str_[j] = tmp[j];
+    }
     delete[] tmp;
-  } else {
-    size_ = new_size;
+    capacity_ = new_size;
   }
+  size_ = new_size;
 }
 void String::Resize(size_t new_size, char character) {
   if (capacity_ < new_size) {
     char* tmp = new char[new_size];
-    for (size_t i = 0; i < new_size; i++) {
+    for (size_t i = 0; i < new_size; ++i) {
       if (i < size_) {
         tmp[i] = str_[i];
       } else {
         tmp[i] = character;
       }
     }
-    *this = String(tmp);
+    delete[] str_;
+    str_ = new char[new_size];
+    size_ = new_size;
+    for (size_t j = 0; j < size_; ++j) {
+      str_[j] = tmp[j];
+    }
     delete[] tmp;
+    capacity_ = new_size;
   } else {
     size_ = new_size;
   }
