@@ -63,6 +63,7 @@ void String::PopBack() {
       tmp[i] = str_[i];
     }
     delete[] str_;
+    str_ = new char[capacity_ + 1];
     for (size_t j = 0; j < size_ - 1; ++j) {
       str_[j] = tmp[j];
     }
