@@ -145,8 +145,8 @@ char& String::operator[](size_t index) { return str_[index]; }
 const char& String::operator[](size_t index) const { return str_[index]; }
 char& String::Front() { return str_[0]; }
 const char& String::Front() const { return str_[0]; }
-char& String::Back() { return str_[size_]; }
-const char& String::Back() const { return str_[size_]; }
+char& String::Back() { return str_[size_ - 1]; }
+const char& String::Back() const { return str_[size_ - 1]; }
 bool String::Empty() const { return (size_ == 0); }
 size_t String::Size() const { return size_; }
 size_t String::Capacity() const { return capacity_; }
