@@ -46,9 +46,6 @@ String& String::operator=(const String& other) {
 String::~String() { delete[] str_; }
 void String::Clear() { size_ = 0; }
 void String::PushBack(char character) {
-  if (capacity_ == 0) {
-    Reserve(2);
-  }
   if (capacity_ == size_) {
     Reserve(capacity_ * 2 + 1);
   }
@@ -122,6 +119,7 @@ void String::Reserve(size_t new_cap) {
       str_[j] = tmp[j];
     }
     delete[] tmp;
+    capacity_ = new_cap;
   }
 }
 void String::ShrinkToFit() {
