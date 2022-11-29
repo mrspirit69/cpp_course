@@ -46,8 +46,11 @@ String& String::operator=(const String& other) {
 String::~String() { delete[] str_; }
 void String::Clear() { size_ = 0; }
 void String::PushBack(char character) {
+  if (capacity_ == 0) {
+    Reserve(capacity_ + 1);
+  }
   if (capacity_ == size_) {
-    Reserve(capacity_ + kMagicNumber);
+    Reserve(capacity_ * 2);
   }
   str_[size_] = character;
   ++size_;
@@ -95,10 +98,10 @@ void String::Resize(size_t new_size, char character) {
 void String::Reserve(size_t new_cap) {
   if (capacity_ < new_cap) {
     capacity_ = new_cap;
-    char* tmp = new char[new_cap + 1];
+    char* tmp = new char[new_cap];
     strcpy(tmp, str_);
     delete[] str_;
-    str_ = new char[new_cap + 1];
+    str_ = new char[new_cap];
     strcpy(str_, tmp);
     delete[] tmp;
   }
