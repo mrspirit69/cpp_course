@@ -78,9 +78,9 @@ class String {
 
   String Join(const std::vector<String>& strings) const;
 
-  friend void operator<<(std::ostream& str_cout, String& instance);
+  friend std::ostream& operator<<(std::ostream& out, const String& instance);
 
-  friend void operator>>(std::istream& str_cin, String& instance);
+  friend std::istream& operator>>(std::istream& in, String& instance);
 
  private:
   char* str_;

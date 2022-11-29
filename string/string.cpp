@@ -258,9 +258,18 @@ String String::Join(const std::vector<String>& strings) const {
   return str;
 }
 
-void operator<<(std::ostream& str_cout, String& instance) {
-  str_cout << instance.str_;
+std::istream& operator>>(std::istream& in, String& instance) {
+  char x;
+  instance.Clear();
+  while (in >> x) {
+    instance.PushBack(x);
+  }
+  return in;
 }
-void operator>>(std::istream& str_cin, String& instance) {
-  str_cin >> instance.str_;
+
+std::ostream& operator<<(std::ostream& out, const String& instance) {
+  for (size_t i = 0; i < instance.Size(); ++i) {
+    out << instance[i];
+  }
+  return out;
 }
