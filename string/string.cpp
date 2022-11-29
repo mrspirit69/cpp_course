@@ -260,7 +260,6 @@ String String::Join(const std::vector<String>& strings) const {
 
 std::istream& operator>>(std::istream& in, String& instance) {
   char x;
-  instance.Clear();
   while (in >> x) {
     if (x != ' ') {
       instance.PushBack(x);
