@@ -144,7 +144,7 @@ void String::Swap(String& other) {
 char& String::operator[](size_t index) { return str_[index]; }
 const char& String::operator[](size_t index) const { return str_[index]; }
 char& String::Front() { return str_[0]; }
-char& String::Front() const { return str_[0]; }
+const char& String::Front() const { return str_[0]; }
 char& String::Back() { return str_[size_]; }
 char& String::Back() const { return str_[size_]; }
 bool String::Empty() const { return (size_ == 0); }

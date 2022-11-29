@@ -40,7 +40,7 @@ class String {
 
   char& Front();
 
-  char& Front() const;
+  const char& Front() const;
 
   char& Back();
 
