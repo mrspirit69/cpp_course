@@ -266,7 +266,7 @@ std::ostream& operator<<(std::ostream& out, const String& instance) {
 std::istream& operator>>(std::istream& in, String& instance) {
   char x;
   while (in >> x) {
-    if (x != ' ') {
+    if (x != '') {
       instance.PushBack(x);
     }
   }
