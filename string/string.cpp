@@ -73,6 +73,7 @@ void String::PopBack() {
 }
 void String::Resize(size_t new_size) {
   if (capacity_ < new_size) {
+    capacity_ = new_size;
     char* tmp = new char[new_size + 1];
     for (size_t i = 0; i < size_; ++i) {
       tmp[i] = str_[i];
@@ -82,12 +83,11 @@ void String::Resize(size_t new_size) {
     for (size_t j = 0; j < size_; ++j) {
       str_[j] = tmp[j];
     }
-    capacity_ = new_size;
-    size_ = new_size;
     delete[] tmp;
   }
   size_ = new_size;
-}
+  }
+
 void String::Resize(size_t new_size, char character) {
   if (capacity_ < new_size) {
     char* tmp = new char[new_size];
@@ -272,4 +272,10 @@ std::istream& operator>>(std::istream& in, String& instance) {
     }
   }
   return in;
+}
+
+int main() {
+  String s = "aba";
+  s.Resize(10);
+  std::cout << s;
 }
