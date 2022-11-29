@@ -82,8 +82,9 @@ void String::Resize(size_t new_size) {
     for (size_t j = 0; j < size_; ++j) {
       str_[j] = tmp[j];
     }
-    delete[] tmp;
     capacity_ = new_size;
+    size_ = new_size;
+    delete[] tmp;
   }
   size_ = new_size;
 }
