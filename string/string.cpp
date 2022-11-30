@@ -264,9 +264,10 @@ std::istream& operator>>(std::istream& in, String& s) {
   while (in >> x) {
     if (x != ' ') {
       s.PushBack(x);
+    } else {
+      s.PushBack('\0');
     }
   }
-  s.PushBack('\0');
   return in;
 }
 
