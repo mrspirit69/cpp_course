@@ -267,10 +267,3 @@ std::ostream& operator<<(std::ostream& out, const String& s) {
   out << s.Data();
   return out;
 }
-
-int main() {
-  String s;
-  s.PushBack('x');
-  std::cout << s;
-
-}
