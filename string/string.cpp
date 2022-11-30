@@ -128,7 +128,7 @@ void String::ShrinkToFit() {
       tmp[i] = str_[i];
     }
     delete[] str_;
-    char* str_ = new char[size_];
+    str_ = new char[size_];
     for (size_t j = 0; j < size_; ++j) {
       str_[j] = tmp[j];
     }
