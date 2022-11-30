@@ -259,6 +259,7 @@ std::istream& operator>>(std::istream& in, String& s) {
       s.PushBack(x);
     }
   }
+  return in;
 }
 
 std::ostream& operator<<(std::ostream& out, const String& s) {
