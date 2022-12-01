@@ -10,7 +10,6 @@ String::String(std::size_t size, char character)
   for (size_t i = 0; i < size_; i++) {
     str_[i] = character;
   }
-  str_[size] = '\0';
 }
 String::String(const char* c_string) {
   size_ = strlen(c_string);
@@ -206,7 +205,6 @@ String operator+(const String& first, const String& second) {
       sum[i] = second[i - first.Size()];
     }
   }
-  sum.str_[sum.size_] = '\0';
   return sum;
 }
 String& String::operator+=(const String& other) {
