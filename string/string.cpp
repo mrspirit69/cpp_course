@@ -196,13 +196,13 @@ bool String::operator<=(const String& other) const {
 bool String::operator!=(const String& other) const {
   return !(this->operator==(other));
 }
-String String::operator+(const String& other) const {
-  String sum(size_ + other.Size(), ' ');
+String String::operator+(const String& first, const String& second) {
+  String sum(first.Size() + second.Size(), ' ');
   for (size_t i = 0; i < sum.Size(); ++i) {
-    if (i < size_) {
-      sum[i] = str_[i];
+    if (i < first.Size()) {
+      sum[i] = first[i];
     } else {
-      sum[i] = other[i - size_];
+      sum[i] = [i - first.Size()];
     }
   }
   sum.str_[sum.Size()] = '\0';
