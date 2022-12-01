@@ -197,20 +197,19 @@ bool String::operator!=(const String& other) const {
   return !(this->operator==(other));
 }
 String String::operator+(const String& other) const {
-  String sum(size_ + other.size_, ' ');
-  for (size_t i = 0; i < sum.size_; ++i) {
+  String sum(size_ + other.Size(), ' ');
+  for (size_t i = 0; i < sum.Size(); ++i) {
     if (i < size_) {
       sum[i] = str_[i];
     } else {
       sum[i] = other[i - size_];
     }
   }
+  sum[size_ + other.Size()] = '\0';
   return sum;
 }
 String& String::operator+=(const String& other) {
   *this = *this + other;
-  size_ += other.size_;
-  capacity_ += other.capacity_;
   return *this;
 }
 String String::operator*=(int n) {
