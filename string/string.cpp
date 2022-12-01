@@ -202,15 +202,13 @@ String String::operator+(const String& first, const String& second) {
     if (i < first.Size()) {
       sum[i] = first[i];
     } else {
-      sum[i] = [i - first.Size()];
+      sum[i] = second[i - first.Size()];
     }
   }
   sum.str_[sum.Size()] = '\0';
   return sum;
 }
 String& String::operator+=(const String& other) {
-  this->Resize(size_ + other.Size());
-  this->Reserve(capacity_ + other.Capacity());
   *this = *this + other;
   return *this;
 }
