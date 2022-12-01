@@ -205,7 +205,7 @@ String String::operator+(const String& other) const {
       sum[i] = other[i - size_];
     }
   }
-  sum[size_ + other.Size()] = '\0';
+  sum[sum.Size()] = '\0';
   return sum;
 }
 String& String::operator+=(const String& other) {
@@ -271,4 +271,10 @@ std::ostream& operator<<(std::ostream& output, const String& instance) {
     output << instance[j];
   }
   return output;
+}
+
+int main() {
+  String s = "aboba";
+  String t = "biba";
+  std::cout << s + t;
 }
