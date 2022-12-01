@@ -205,10 +205,11 @@ String String::operator+(const String& other) const {
       sum[i] = other[i - size_];
     }
   }
-  sum[sum.Size()] = '\0';
   return sum;
 }
 String& String::operator+=(const String& other) {
+  this->Resize(size_ + other.Size());
+  this->Reserve(capacity_ + other.Capacity());
   *this = *this + other;
   return *this;
 }
