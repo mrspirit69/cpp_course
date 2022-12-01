@@ -268,6 +268,8 @@ std::istream& operator>>(std::istream& input, String& instance) {
 }
 
 std::ostream& operator<<(std::ostream& output, const String& instance) {
-  output << instance.Data();
+  for (size_t j = 0; j < instance.Size(); ++j) {
+    output << instance[j];
+  }
   return output;
 }
