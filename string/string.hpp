@@ -66,7 +66,7 @@ class String {
 
   bool operator!=(const String& other) const;
 
-  String operator+(const String& other) const;
+  friend String operator+(const String& first, const String& second);
 
   String& operator+=(const String& other);
 

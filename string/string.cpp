@@ -196,7 +196,7 @@ bool String::operator<=(const String& other) const {
 bool String::operator!=(const String& other) const {
   return !(this->operator==(other));
 }
-String String::operator+(const String& first, const String& second) {
+String operator+(const String& first, const String& second) {
   String sum(first.Size() + second.Size(), ' ');
   for (size_t i = 0; i < sum.Size(); ++i) {
     if (i < first.Size()) {
