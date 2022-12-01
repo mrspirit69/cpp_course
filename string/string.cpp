@@ -259,17 +259,17 @@ String String::Join(const std::vector<String>& strings) const {
   return str;
 }
 
-std::istream& operator>>(std::istream& in, String& s) {
+std::istream& operator>>(std::istream& in, String& instance) {
   char x;
   while (in >> x) {
     if (x != ' ') {
-      s.PushBack(x);
+      instance.PushBack(x);
     }
   }
   return in;
 }
 
-std::ostream& operator<<(std::ostream& out, const String& s) {
-  out << s.Data();
+std::ostream& operator<<(std::ostream& out, const String& instance) {
+  out << instance.Data();
   return out;
 }
