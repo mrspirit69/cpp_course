@@ -70,17 +70,7 @@ void String::PopBack() {
 }
 void String::Resize(size_t new_size) {
   if (capacity_ < new_size) {
-    capacity_ = new_size;
-    char* tmp = new char[new_size + 1];
-    for (size_t i = 0; i < size_; ++i) {
-      tmp[i] = str_[i];
-    }
-    delete[] str_;
-    str_ = new char[new_size + 1];
-    for (size_t j = 0; j < size_; ++j) {
-      str_[j] = tmp[j];
-    }
-    delete[] tmp;
+    Reserve(new_size);
   }
   size_ = new_size;
 }
@@ -198,7 +188,7 @@ bool String::operator!=(const String& other) const {
 }
 String operator+(const String& first, const String& second) {
   String sum = first;
-  sum.Reserve(first.Size() + second.Size());
+  sum.Reserve(first.Size() + second.Size() + 1);
   for (size_t j = first.Size(); j < first.Size() + second.Size(); ++j) {
     sum[j] = second[j - first.Size()];
   }
