@@ -103,9 +103,9 @@ void String::Reserve(size_t new_cap) {
     if (str_ != nullptr) {
       memcpy(tmp, str_, size_);
     }
-    tmp[size_] = '\0';
     delete[] str_;
     str_ = tmp;
+    str_[size_] = '\0';
     capacity_ = new_cap;
   }
 }
