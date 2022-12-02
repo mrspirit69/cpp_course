@@ -271,13 +271,3 @@ std::ostream& operator<<(std::ostream& output, const String& instance) {
   }
   return output;
 }
-
-int main() {
-  String s;
-  const size_t num_iterations = 1 << 10;
-  for (size_t i = 0; i < num_iterations; ++i) {
-    String to_add = "a";
-    s = s + to_add;
-  }
-  std::cout << s;
-}
