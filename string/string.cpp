@@ -100,6 +100,9 @@ void String::Resize(size_t new_size, char character) {
 void String::Reserve(size_t new_cap) {
   if (capacity_ < new_cap) {
     char* tmp = new char[new_cap + 1];
+    for(int j = 0; j < new_cap + 1; ++j) {
+      tmp[j] = ' ';
+    }
     if (str_ != nullptr) {
       memcpy(tmp, str_, size_);
     }
@@ -257,4 +260,11 @@ std::ostream& operator<<(std::ostream& output, const String& instance) {
     output << instance[j];
   }
   return output;
+}
+
+int main() {
+
+  String s;
+  s.Resize(10);
+  std::cout << s;
 }
