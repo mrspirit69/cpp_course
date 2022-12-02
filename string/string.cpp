@@ -259,3 +259,9 @@ std::ostream& operator<<(std::ostream& output, const String& instance) {
   }
   return output;
 }
+
+int main() {
+  String s = "aboba";
+  String t = "biba";
+  std::cout << s + t;
+}
