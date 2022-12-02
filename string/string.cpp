@@ -197,15 +197,15 @@ bool String::operator!=(const String& other) const {
   return !(this->operator==(other));
 }
 String operator+(const String& first, const String& second) {
-  String sum(first.Size() + second.Size(), ' ');
-  for (size_t i = 0; i < sum.Size(); ++i) {
-    if (i < first.Size()) {
-      sum[i] = first[i];
-    } else {
-      sum[i] = second[i - first.Size()];
-    }
+  String sum = first;
+  sum.Reserve(sum.Capacity() + second.Size());
+  sum.str_[first.size_] = '\0';
+  sum.Resize(sum.Size() + second.Size());
+  for (size_t j = first.Size(); j < sum.Size(); ++j) {
+    sum[j] = second[j - first.Size()];
   }
   return sum;
+
 }
 String& String::operator+=(const String& other) {
   *this = *this + other;
@@ -270,4 +270,14 @@ std::ostream& operator<<(std::ostream& output, const String& instance) {
     output << instance[j];
   }
   return output;
+}
+
+int main() {
+  String s;
+  const size_t num_iterations = 1 << 10;
+  for (size_t i = 0; i < num_iterations; ++i) {
+    String to_add = "a";
+    s = s + to_add;
+  }
+  std::cout << s;
 }
