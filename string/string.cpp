@@ -192,6 +192,7 @@ String operator+(const String& first, const String& second) {
   sum.str_[first.size_] = '\0';
   strcat(sum.str_, second.Data());
   sum.Resize(sum.Size() + second.Size());
+  sum.str_[sum.size_] = '\0';
   return sum;
 }
 
@@ -258,10 +259,4 @@ std::ostream& operator<<(std::ostream& output, const String& instance) {
     output << instance[j];
   }
   return output;
-}
-
-int main() {
-  String s = "aboba";
-  String t = "biba";
-  std::cout << s + t;
 }
