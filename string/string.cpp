@@ -99,8 +99,8 @@ void String::Resize(size_t new_size, char character) {
 }
 void String::Reserve(size_t new_cap) {
   if (capacity_ < new_cap) {
-    char* tmp = new char[new_cap + 1];
-    for (size_t j = 0; j < new_cap + 1; ++j) {
+    char* tmp = new char[new_cap];
+    for (size_t j = 0; j < new_cap; ++j) {
       tmp[j] = ' ';
     }
     if (str_ != nullptr) {
@@ -110,6 +110,7 @@ void String::Reserve(size_t new_cap) {
     delete[] str_;
     str_ = tmp;
     capacity_ = new_cap;
+    delete[] tmp;
   }
 }
 void String::ShrinkToFit() {
@@ -260,4 +261,12 @@ std::ostream& operator<<(std::ostream& output, const String& instance) {
     output << instance[j];
   }
   return output;
+}
+
+int main() {
+
+  String s;
+  s.Resize(10);
+  std::cout << s;
+  std::cout << " " << s.Size();
 }
