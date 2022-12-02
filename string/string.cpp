@@ -205,7 +205,6 @@ String operator+(const String& first, const String& second) {
     sum[j] = second[j - first.Size()];
   }
   return sum;
-
 }
 String& String::operator+=(const String& other) {
   *this = *this + other;
