@@ -199,11 +199,11 @@ bool String::operator!=(const String& other) const {
 String operator+(const String& first, const String& second) {
   String sum = first;
   sum.Reserve(sum.Capacity() + second.Size());
-  sum.str_[first.size_] = '\0';
   sum.Resize(sum.Size() + second.Size());
   for (size_t j = first.Size(); j < sum.Size(); ++j) {
     sum[j] = second[j - first.Size()];
   }
+  sum.str_[sum.Size()] = '\0';
   return sum;
 }
 String& String::operator+=(const String& other) {
