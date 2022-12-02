@@ -261,10 +261,3 @@ std::ostream& operator<<(std::ostream& output, const String& instance) {
   }
   return output;
 }
-
-int main() {
-
-  String s;
-  s.Resize(10);
-  std::cout << s;
-}
