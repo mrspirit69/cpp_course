@@ -191,7 +191,6 @@ String operator+(const String& first, const String& second) {
   sum.Reserve(first.Capacity() + second.Size() + 1);
   strcat(sum.str_, second.Data());
   sum.Resize(first.Size() + second.Size());
-  sum.str_[sum.Size()] = '\0';
   return sum;
 }
 String& String::operator+=(const String& other) {
