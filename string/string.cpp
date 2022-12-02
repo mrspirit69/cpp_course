@@ -99,7 +99,7 @@ void String::Resize(size_t new_size, char character) {
 }
 void String::Reserve(size_t new_cap) {
   if (capacity_ < new_cap) {
-    char* tmp = new char[new_cap];
+    char* tmp = new char[new_cap + 1];
     for (size_t j = 0; j < new_cap; ++j) {
       tmp[j] = ' ';
     }
