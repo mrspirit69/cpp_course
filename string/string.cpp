@@ -186,7 +186,7 @@ bool String::operator<=(const String& other) const {
 bool String::operator!=(const String& other) const {
   return !(this->operator==(other));
 }
-  String operator+(const String& first, const String& second) {
+String operator+(const String& first, const String& second) {
   String sum = first;
   sum.Reserve(sum.Capacity() + second.Size());
   sum.str_[first.size_] = '\0';
