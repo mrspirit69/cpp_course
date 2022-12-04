@@ -186,7 +186,7 @@ bool String::operator<=(const String& other) const {
 bool String::operator!=(const String& other) const {
   return !(this->operator==(other));
 }
-String operator+(const String& first, const String& second) {
+String String::operator+(const String& first, const String& second) {
   String sum = first;
   sum += second;
   return sum;
