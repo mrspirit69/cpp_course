@@ -103,10 +103,10 @@ void String::Reserve(size_t new_cap) {
     if (str_ != nullptr) {
       memcpy(tmp, str_, size_);
     }
-    delete[] str_;
     tmp[size_] = '\0';
-    str_ = tmp;
+    delete[] str_;
     capacity_ = new_cap;
+    str_ = tmp;
   }
 }
 void String::ShrinkToFit() {
