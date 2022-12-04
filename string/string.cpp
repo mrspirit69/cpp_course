@@ -107,7 +107,6 @@ void String::Reserve(size_t new_cap) {
     tmp[size_] = '\0';
     str_ = tmp;
     capacity_ = new_cap;
-    delete[] tmp;
   }
 }
 void String::ShrinkToFit() {
@@ -189,12 +188,10 @@ bool String::operator!=(const String& other) const {
 }
 String operator+(const String& first, const String& second) {
   String sum = first;
-  sum.Reserve(first.Size() + second.Size());
-  for (size_t j = first.Size(); j < first.Size() + second.Size(); ++j) {
-    sum[j] = second[j - first.Size()];
-  }
-  sum.Resize(first.Size() + second.Size());
-  sum.str_[sum.size_] = '\0';
+  sum.Reserve(sum.Capacity() + second.Size());
+  sum.str_[first.size_] = '\0';
+  strcat(sum.str_, second.Data());
+  sum.Resize(sum.Size() + second.Size());
   return sum;
 }
 
