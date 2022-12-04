@@ -74,6 +74,7 @@ void String::Resize(size_t new_size) {
     Reserve(new_size);
   }
   size_ = new_size;
+  str_[size_] = '\0';
 }
 
 void String::Resize(size_t new_size, char character) {
@@ -190,7 +191,7 @@ bool String::operator!=(const String& other) const {
 String operator+(const String& first, const String& second) {
   String sum = first;
   sum.Reserve(sum.Capacity() + second.Size());
-  for (size_t j = first.Size(); j < first.Size() + second.Size() - 1; ++j) {
+  for (size_t j = first.Size(); j < first.Size() + second.Size(); ++j) {
     sum[j] = second[j - first.Size()];
   }
   sum.Resize(sum.Size() + second.Size());
