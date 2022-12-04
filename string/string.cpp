@@ -194,6 +194,7 @@ String operator+(const String& first, const String& second) {
     sum[j] = second[j - first.Size()];
   }
   sum.Resize(sum.Size() + second.Size());
+  sum.ShrinkToFit();
   return sum;
 }
 
