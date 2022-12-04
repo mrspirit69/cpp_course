@@ -186,18 +186,17 @@ bool String::operator<=(const String& other) const {
 bool String::operator!=(const String& other) const {
   return !(this->operator==(other));
 }
-String String::operator+(const String& first, const String& second) {
+  String operator+(const String& first, const String& second) {
   String sum = first;
-  sum += second;
+  sum.Reserve(sum.Capacity() + second.Size());
+  sum.str_[first.size_] = '\0';
+  strcat(sum.str_, second.Data());
+  sum.Resize(sum.Size() + second.Size());
   return sum;
 }
 
 String& String::operator+=(const String& other) {
-  String tmp = other;
-  Reserve(size_ + tmp.Size());
-  memcpy(str_ + size_, tmp.str_, tmp.Size());
-  size_ += tmp.Size();
-  str_[size_] = '\0';
+  *this = *this + other;
   return *this;
 }
 String String::operator*=(int n) {
