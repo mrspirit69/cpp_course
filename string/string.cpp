@@ -99,14 +99,16 @@ void String::Resize(size_t new_size, char character) {
 }
 void String::Reserve(size_t new_cap) {
   if (capacity_ < new_cap) {
-    char* tmp = new char[new_cap + 1];
-    if (str_ != nullptr) {
-      memcpy(tmp, str_, size_);
-    }
-    tmp[size_] = '\0';
-    delete[] str_;
     capacity_ = new_cap;
-    str_ = tmp;
+    char* tmp = new char[new_cap + 1];
+    for (size_t i = 0; i < strlen(str_); ++i) {
+      tmp[i] = str_[i];
+    }
+    delete[] str_;
+    str_ = new char[new_cap + 1];
+    memcpy(str_, tmp, strlen(tmp));
+    str_[size_] = '\0';
+    delete[] tmp;
   }
 }
 void String::ShrinkToFit() {
