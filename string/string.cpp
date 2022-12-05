@@ -193,7 +193,7 @@ String& String::operator+=(const String& other) {
   return *this;
 }
 
-String String::operator*=(int n) {
+String String::operator*=(size_t n) {
   String tmp;
   for (size_t i = 0; i < n; ++i) {
     tmp += *this;
@@ -202,7 +202,7 @@ String String::operator*=(int n) {
   return *this;
 }
 
-String operator*(const String& stroka, int n) {
+String operator*(const String& stroka, size_t n) {
   String tmp = stroka;
   tmp *= n;
   return tmp;
