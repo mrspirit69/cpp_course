@@ -85,7 +85,7 @@ void String::Reserve(size_t new_cap) {
     char* tmp = new char[new_cap + 1];
     strcpy(tmp, str_);
     delete[] str_;
-    strcpy(str_. tmp);
+    strcpy(str_, tmp);
     capacity_ = new_cap;
     delete[] tmp;
   }
