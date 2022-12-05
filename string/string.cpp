@@ -103,7 +103,7 @@ void String::Reserve(size_t new_cap) {
     for (size_t j = 0; j < size_; ++j) {
       tmp[j] = str_[j];
     }
-    tmp[size_] ='\0';
+    tmp[size_] = '\0';
     delete[] str_;
     str_ = tmp;
     capacity_ = new_cap;
@@ -145,18 +145,18 @@ size_t String::Capacity() const { return capacity_; }
 const char* String::Data() const { return str_; }
 char* String::Data() { return str_; }
 bool String::operator<(const String& other) const {
-  if (size_ < other.size_) {
-    return true;
-  }
   if (size_ > other.size_) {
     return false;
   }
+  if (size_ < other.size_) {
+    return true;
+  }
   for (size_t i = 0; i < size_; ++i) {
-    if (int(str_[i]) < int(other.str_[i])) {
-      return true;
-    }
     if (int(str_[i]) > int(other.str_[i])) {
       return false;
+    }
+    if (int(str_[i]) < int(other.str_[i])) {
+      return true;
     }
   }
   return false;
@@ -165,18 +165,18 @@ bool String::operator==(const String& other) const {
   return !((this->operator>(other)) || (this->operator<(other)));
 }
 bool String::operator>(const String& other) const {
-  if (size_ > other.size_) {
-    return true;
-  }
   if (size_ < other.size_) {
     return false;
   }
+  if (size_ > other.size_) {
+    return true;
+  }
   for (size_t i = 0; i < size_; ++i) {
-    if (int(str_[i]) > int(other.str_[i])) {
-      return true;
-    }
     if (int(str_[i]) < int(other.str_[i])) {
       return false;
+    }
+    if (int(str_[i]) > int(other.str_[i])) {
+      return true;
     }
   }
   return false;
