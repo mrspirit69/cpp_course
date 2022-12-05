@@ -203,7 +203,6 @@ String& String::operator+=(const String& other) {
     this->PushBack(other.str_[i]);
   }
   size_ += other.Size();
-  str_[size_] = '\0';
   return *this;
 }
 
