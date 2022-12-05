@@ -4,8 +4,7 @@ String::String() : size_(0), capacity_(0) {
   str_ = new char[1];
   str_[0] = '\0';
 }
-String::String(size_t size, char character)
-    : size_(size), capacity_(size) {
+String::String(size_t size, char character) : size_(size), capacity_(size) {
   str_ = new char[size_ + 1];
   str_[size_] = '\0';
   for (size_t i = 0; i < size_; i++) {
