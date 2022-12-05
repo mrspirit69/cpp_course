@@ -189,16 +189,18 @@ bool String::operator!=(const String& other) const {
   return !(this->operator==(other));
 }
 String operator+(const String& first, const String& second) {
-  String sum = first;
-  sum.Reserve(first.Capacity() + second.Size());
-  for (size_t j = first.Size(); j < first.Size() + second.Size(); ++j) {
-    sum.PushBack(second[j - first.Size()]);
-  }
-  return sum;
+  String tmp("");
+  tmp += first;
+  tmp += second;
+  return tmp;
 }
 
 String& String::operator+=(const String& other) {
-  *this = *this + other;
+  Reserve(std::max(capacity_ * 2, other.Size() + size_));
+  for (size_t j = size_; j < other.Size() + size_; ++j) {
+    str_[j] = other.str_[j - size_];
+  }
+  size_ += other.Size();
   return *this;
 }
 String String::operator*=(int n) {
