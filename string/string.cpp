@@ -187,7 +187,9 @@ String operator+(const String& first, const String& second) {
 }
 
 String& String::operator+=(const String& other) {
-  Reserve(std::max(capacity_ * 2, other.Size() + size_));
+  if (capacity_ < other.Size() + size_) {
+    Reserve(std::max(capacity_ * 2, other.Size() + size_));
+  }
   strcat(str_, other.Data());
   size_ += other.Size();
   return *this;
@@ -200,7 +202,7 @@ String& String::operator*=(size_t n) {
 
 String operator*(const String& stroka, size_t n) {
   String tmp;
-  tmp.Reserve(n * tmp.Size());
+  tmp.Reserve(n * stroka.Size());
   for (size_t i = 0; i < n; ++i) {
     tmp += stroka;
   }
