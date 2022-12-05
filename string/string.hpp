@@ -74,7 +74,7 @@ class String {
 
   String operator*=(int n);
 
-  String operator*(const String& stroka, int n);
+  friend String operator*(const String& stroka, int n);
 
   std::vector<String> Split(const String& delim = " ");
 

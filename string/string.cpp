@@ -199,7 +199,7 @@ String String::operator*=(int n) {
   return *this;
 }
 
-String String::operator*(const String& stroka, int n) {
+String operator*(const String& stroka, int n) {
   String tmp;
   tmp.Reserve(n * stroka.Size());
   for (int i = 0; i < n; ++i) {
