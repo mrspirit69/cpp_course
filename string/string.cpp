@@ -195,16 +195,16 @@ String& String::operator+=(const String& other) {
 
 String String::operator*=(int n) {
   String tmp;
-  *this = *this * n;
+  for (size_t i = 0; i < n; ++i) {
+    tmp += *this;
+  }
+  *this = tmp;
   return *this;
 }
 
 String operator*(const String& stroka, int n) {
-  String tmp;
-  tmp.Reserve(n * stroka.Size());
-  for (int i = 0; i < n; ++i) {
-    tmp += stroka;
-  }
+  String tmp = stroka;
+  tmp *= n;
   return tmp;
 }
 
