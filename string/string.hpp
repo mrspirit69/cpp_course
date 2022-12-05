@@ -72,9 +72,9 @@ class String {
 
   String& operator+=(const String& other);
 
-  String operator*=(int n);
+  String operator*=(size_t n);
 
-  friend String operator*(const String& stroka, int n);
+  friend String operator*(const String& stroka, size_t n);
 
   std::vector<String> Split(const String& delim = " ");
 
