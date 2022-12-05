@@ -1,7 +1,5 @@
 #include "string.hpp"
 
-const int kKName = 1000;
-
 String::String() : size_(0), capacity_(0) {
   str_ = new char[1];
   str_[0] = '\0';
