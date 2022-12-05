@@ -20,6 +20,7 @@ String::String(const char* c_string) {
   for (size_t i = 0; i < size_; ++i) {
     str_[i] = c_string[i];
   }
+  str_[size_] = '\0';
 }
 
 String::String(const String& other) {
