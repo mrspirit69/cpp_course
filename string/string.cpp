@@ -37,7 +37,7 @@ String& String::operator=(const String& other) {
   delete[] str_;
   size_ = other.Size();
   capacity_ = other.Capacity();
-  str_ = new char[other.Capacity() + 1];
+  str_ = new char[other.Capacity()];
   for (size_t i = 0; i < other.Size(); ++i) {
     str_[i] = other.str_[i];
   }
