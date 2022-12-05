@@ -54,6 +54,8 @@ class String {
 
   const char* Data() const;
 
+  char* Data();
+
   bool operator<(const String& other) const;
 
   bool operator==(const String& other) const;
