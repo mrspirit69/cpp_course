@@ -103,9 +103,8 @@ void String::Reserve(size_t new_cap) {
   if (capacity_ < new_cap) {
     char* tmp = new char[new_cap + 1];
     if (str_ != nullptr) {
-      memcpy(tmp, str_, size_);
+      strcpy(tmp, str_);
     }
-    tmp[size_] = '\0';
     delete[] str_;
     capacity_ = new_cap;
     str_ = tmp;
@@ -197,9 +196,7 @@ String operator+(const String& first, const String& second) {
 
 String& String::operator+=(const String& other) {
   Reserve(std::max(capacity_ * 2, other.Size() + size_));
-  for (size_t j = size_; j < other.Size() + size_; ++j) {
-    str_[j] = other.str_[j - size_];
-  }
+  strcat(str_, other.Data());
   size_ += other.Size();
   return *this;
 }
