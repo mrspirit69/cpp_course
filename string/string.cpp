@@ -6,7 +6,8 @@ String::String() : size_(0), capacity_(0) {
 }
 String::String(std::size_t size, char character)
     : size_(size), capacity_(size) {
-  str_ = new char[size_];
+  str_ = new char[size_ + 1];
+  str_[size_] = '\0';
   for (size_t i = 0; i < size_; i++) {
     str_[i] = character;
   }
@@ -14,7 +15,7 @@ String::String(std::size_t size, char character)
 String::String(const char* c_string) {
   size_ = strlen(c_string);
   capacity_ = size_;
-  str_ = new char[size_];
+  str_ = new char[size_ + 1];
   for (size_t i = 0; i < size_; ++i) {
     str_[i] = c_string[i];
   }
@@ -105,7 +106,6 @@ void String::Reserve(size_t new_cap) {
     strcpy(tmp, str_);
     delete[] str_;
     str_ = tmp;
-    str_[size_] = '\0';
     capacity_ = new_cap;
   }
 }
