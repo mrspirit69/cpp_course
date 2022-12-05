@@ -199,8 +199,11 @@ String operator+(const String& first, const String& second) {
 }
 
 String& String::operator+=(const String& other) {
-  for (size_t i = 0; i < other.Size(); ++i) {
-    this->PushBack(other.str_[i]);
+  if (capacity_ < other.Size() + size_) {
+    Reserve(std::max(capacity_ * 2, other.Size() + size_));
+  }
+  for (size_t j = size_; j < other.Size() + size_; ++j) {
+    str_[j] = other[j - size_];
   }
   size_ += other.Size();
   return *this;
