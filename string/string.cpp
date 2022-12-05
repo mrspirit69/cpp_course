@@ -95,7 +95,6 @@ void String::Reserve(size_t new_cap) {
     delete[] str_;
     str_ = tmp;
     capacity_ = new_cap;
-    delete[] tmp;
   }
 }
 
@@ -253,4 +252,10 @@ std::ostream& operator<<(std::ostream& output, const String& instance) {
     output << instance[j];
   }
   return output;
+}
+
+int main() {
+  String s = "aba";
+  s.PushBack('c');
+  std::cout << s;
 }
