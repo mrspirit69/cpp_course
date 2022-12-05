@@ -190,7 +190,7 @@ bool String::operator!=(const String& other) const {
 }
 String operator+(const String& first, const String& second) {
   String sum = first;
-  sum.ShrinkToFit();
+  sum.Reserve(first.Capacity() + second.Size());
   for (size_t j = first.Size(); j < first.Size() + second.Size(); ++j) {
     sum.PushBack(second[j - first.Size()]);
   }
