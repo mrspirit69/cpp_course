@@ -1,16 +1,20 @@
 #include "string.hpp"
 
-String::String() : size_(0), capacity_(0) {
+const int kKName = 1000;
+
+String::String() : size_(0), capacity_(0){
   str_ = new char[1];
   str_[0] = '\0';
 }
+
 String::String(size_t size, char character) : size_(size), capacity_(size) {
   str_ = new char[size_ + 1];
-  str_[size_] = '\0';
-  for (size_t i = 0; i < size_; i++) {
+  for (size_t i = 0; i < size_; ++i) {
     str_[i] = character;
   }
+  str_[size] = '\0';
 }
+
 String::String(const char* c_string) {
   size_ = strlen(c_string);
   capacity_ = size_;
@@ -30,14 +34,17 @@ String& String::operator=(const String& other) {
     return *this;
   }
   delete[] str_;
+  str_ = new char[other.Capacity() + 1];
   size_ = other.Size();
   capacity_ = other.Capacity();
-  str_ = new char[other.Capacity() + 1];
   strcpy(str_, other.Data());
   return *this;
 }
+
 String::~String() { delete[] str_; }
+
 void String::Clear() { size_ = 0; }
+
 void String::PushBack(char character) {
   if (capacity_ == size_) {
     Reserve(capacity_ * 2 + 1);
@@ -46,11 +53,13 @@ void String::PushBack(char character) {
   ++size_;
   str_[size_] = '\0';
 }
+
 void String::PopBack() {
   if (size_ != 0) {
     --size_;
   }
 }
+
 void String::Resize(size_t new_size) {
   if (capacity_ < new_size) {
     Reserve(new_size);
@@ -80,16 +89,18 @@ void String::Resize(size_t new_size, char character) {
     size_ = new_size;
   }
 }
+
 void String::Reserve(size_t new_cap) {
   if (capacity_ < new_cap) {
     char* tmp = new char[new_cap + 1];
     strcpy(tmp, str_);
     delete[] str_;
-    strcpy(str_, tmp);
+    str_ = tmp;
     capacity_ = new_cap;
     delete[] tmp;
   }
 }
+
 void String::ShrinkToFit() {
   if (capacity_ > size_) {
     char* tmp = new char[size_];
@@ -105,12 +116,14 @@ void String::ShrinkToFit() {
     delete[] tmp;
   }
 }
+
 void String::Swap(String& other) {
-  String tmp;
-  tmp = other;
+  String temp;
+  temp = other;
   other = *this;
-  *this = tmp;
+  *this = temp;
 }
+
 char& String::operator[](size_t index) { return str_[index]; }
 const char& String::operator[](size_t index) const { return str_[index]; }
 char& String::Front() { return str_[0]; }
@@ -121,6 +134,7 @@ bool String::Empty() const { return (size_ == 0); }
 size_t String::Size() const { return size_; }
 size_t String::Capacity() const { return capacity_; }
 const char* String::Data() const { return str_; }
+char* String::Data() { return str_; }
 bool String::operator<(const String& other) const {
   if (size_ < other.size_) {
     return true;
@@ -167,6 +181,7 @@ bool String::operator<=(const String& other) const {
 bool String::operator!=(const String& other) const {
   return !(this->operator==(other));
 }
+
 String operator+(const String& first, const String& second) {
   String tmp;
   tmp += first;
@@ -180,6 +195,7 @@ String& String::operator+=(const String& other) {
   size_ += other.Size();
   return *this;
 }
+
 String String::operator*=(int n) {
   String tmp = String();
   for (int i = 0; i < n; ++i) {
@@ -200,7 +216,7 @@ std::vector<String> String::Split(const String& delim) {
   std::vector<String> ans;
   char* stroka = str_;
   char* str = strstr(stroka, delim.Data());
-  char* tmp = new char[Size()];
+  char* tmp = new char[Size() + 1];
   while (str != nullptr) {
     strncpy(tmp, stroka, str - stroka);
     tmp[str - stroka] = '\0';
