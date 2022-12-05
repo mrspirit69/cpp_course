@@ -4,7 +4,7 @@ String::String() : size_(0), capacity_(0) {
   str_ = new char[1];
   str_[0] = '\0';
 }
-String::String(std::size_t size, char character)
+String::String(size_t size, char character)
     : size_(size), capacity_(size) {
   str_ = new char[size_ + 1];
   str_[size_] = '\0';
