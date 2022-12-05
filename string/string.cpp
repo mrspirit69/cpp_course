@@ -253,9 +253,3 @@ std::ostream& operator<<(std::ostream& output, const String& instance) {
   }
   return output;
 }
-
-int main() {
-  String s = "aba";
-  s.PushBack('c');
-  std::cout << s;
-}
