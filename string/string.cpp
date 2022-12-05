@@ -103,6 +103,7 @@ void String::Reserve(size_t new_cap) {
     for (size_t j = 0; j < size_; ++j) {
       tmp[j] = str_[j];
     }
+    tmp[size_] = '\0';
     delete[] str_;
     str_ = tmp;
     capacity_ = new_cap;
@@ -198,10 +199,11 @@ String operator+(const String& first, const String& second) {
 }
 
 String& String::operator+=(const String& other) {
-  for (size_t j = 0; j < other.Size(); ++j) {
-    this->PushBack(other[j]);
+  for (size_t i = 0; i < other.Size(); ++i) {
+    this->PushBack(other.str_[i]);
   }
   size_ += other.Size();
+  str_[size_] ='\0';
   return *this;
 }
 
