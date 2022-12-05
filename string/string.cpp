@@ -103,7 +103,6 @@ void String::Reserve(size_t new_cap) {
     for (size_t j = 0; j < size_; ++j) {
       tmp[j] = str_[j];
     }
-    tmp[size_] = '\0';
     delete[] str_;
     str_ = tmp;
     capacity_ = new_cap;
