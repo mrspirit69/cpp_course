@@ -107,7 +107,7 @@ void String::Reserve(size_t new_cap) {
     }
     delete[] str_;
     str_ = new char[new_cap + 1];
-    strcpy(str_,tmp);
+    strcpy(str_, tmp);
     capacity_ = new_cap;
     str_[size_] = '\0';
     delete[] tmp;
