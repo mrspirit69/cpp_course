@@ -102,9 +102,7 @@ void String::Resize(size_t new_size, char character) {
 void String::Reserve(size_t new_cap) {
   if (capacity_ < new_cap) {
     char* tmp = new char[new_cap + 1];
-    if (str_ != nullptr) {
-      strcpy(tmp, str_);
-    }
+    strcpy(tmp, str_);
     delete[] str_;
     str_ = new char[new_cap + 1];
     strcpy(str_, tmp);
