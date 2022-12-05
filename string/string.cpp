@@ -193,18 +193,17 @@ String& String::operator+=(const String& other) {
   return *this;
 }
 
-String String::operator*=(size_t n) {
-  String tmp;
-  for (size_t i = 0; i < n; ++i) {
-    tmp += *this;
-  }
-  *this = tmp;
+String& String::operator*=(size_t n) {
+  *this = *this * n;
   return *this;
 }
 
 String operator*(const String& stroka, size_t n) {
-  String tmp = stroka;
-  tmp *= n;
+  String tmp;
+  tmp.Reserve(n * tmp.Size());
+  for (size_t i = 0; i < n; ++i) {
+    tmp += stroka;
+  }
   return tmp;
 }
 

@@ -72,7 +72,7 @@ class String {
 
   String& operator+=(const String& other);
 
-  String operator*=(size_t n);
+  String& operator*=(size_t n);
 
   friend String operator*(const String& stroka, size_t n);
 
