@@ -40,6 +40,7 @@ String& String::operator=(const String& other) {
   capacity_ = other.Capacity();
   str_ = new char[other.Capacity() + 1];
   strcpy(str_, other.Data());
+  str_[size_] = '\0';
   return *this;
 }
 String::~String() { delete[] str_; }
@@ -255,4 +256,10 @@ std::ostream& operator<<(std::ostream& output, const String& instance) {
     output << instance[j];
   }
   return output;
+}
+
+int main() {
+  String s = "aba";
+  s.PushBack('c');
+  std::cout << s.Size() << "\n";
 }
