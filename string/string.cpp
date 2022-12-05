@@ -15,19 +15,14 @@ String::String(const char* c_string) {
   size_ = strlen(c_string);
   capacity_ = size_;
   str_ = new char[size_ + 1];
-  for (size_t i = 0; i < size_; ++i) {
-    str_[i] = c_string[i];
-  }
+  strcpy(str_, c_string);
 }
 
 String::String(const String& other) {
   str_ = new char[other.Capacity() + 1];
-  for (size_t i = 0; i < other.Size(); ++i) {
-    str_[i] = other.str_[i];
-  }
+  strcpy(str_, other.Data());
   capacity_ = other.Capacity();
   size_ = other.Size();
-  str_[size_] = '\0';
 }
 
 String& String::operator=(const String& other) {
@@ -39,7 +34,6 @@ String& String::operator=(const String& other) {
   capacity_ = other.Capacity();
   str_ = new char[other.Capacity() + 1];
   strcpy(str_, other.Data());
-  str_[size_] = '\0';
   return *this;
 }
 String::~String() { delete[] str_; }
@@ -54,17 +48,7 @@ void String::PushBack(char character) {
 }
 void String::PopBack() {
   if (size_ != 0) {
-    char* tmp = new char[capacity_ + 1];
-    for (size_t i = 0; i < size_ - 1; ++i) {
-      tmp[i] = str_[i];
-    }
-    delete[] str_;
-    str_ = new char[capacity_ + 1];
-    for (size_t j = 0; j < size_ - 1; ++j) {
-      str_[j] = tmp[j];
-    }
-    size_ -= 1;
-    delete[] tmp;
+    --size_;
   }
 }
 void String::Resize(size_t new_size) {
@@ -72,7 +56,6 @@ void String::Resize(size_t new_size) {
     Reserve(new_size);
   }
   size_ = new_size;
-  str_[size_] = '\0';
 }
 
 void String::Resize(size_t new_size, char character) {
@@ -104,6 +87,7 @@ void String::Reserve(size_t new_cap) {
     delete[] str_;
     str_ = tmp;
     capacity_ = new_cap;
+    delete[] tmp;
   }
 }
 void String::ShrinkToFit() {
@@ -184,7 +168,7 @@ bool String::operator!=(const String& other) const {
   return !(this->operator==(other));
 }
 String operator+(const String& first, const String& second) {
-  String tmp("");
+  String tmp;
   tmp += first;
   tmp += second;
   return tmp;
