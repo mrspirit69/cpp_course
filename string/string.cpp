@@ -7,17 +7,19 @@ String::String() : size_(0), capacity_(0) {
 
 String::String(size_t size, char character) : size_(size), capacity_(size) {
   str_ = new char[size_ + 1];
+  str_[size] = '\0';
   for (size_t i = 0; i < size_; ++i) {
     str_[i] = character;
   }
-  str_[size] = '\0';
 }
 
 String::String(const char* c_string) {
   size_ = strlen(c_string);
   capacity_ = size_;
   str_ = new char[size_ + 1];
-  strcpy(str_, c_string);
+  for (size_t i = 0; i < size_; ++i) {
+    str_[i] = c_string[i];
+  }
 }
 
 String::String(const String& other) {
