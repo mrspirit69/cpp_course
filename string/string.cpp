@@ -41,7 +41,10 @@ String& String::operator=(const String& other) {
   str_ = new char[other.Capacity() + 1];
   size_ = other.Size();
   capacity_ = other.Capacity();
-  strcpy(str_, other.Data());
+  for (size_t j = 0; j < other.Size(); ++j) {
+    str_[j] = other[j];
+  }
+  str_[size_] = '\0';
   return *this;
 }
 
@@ -97,7 +100,10 @@ void String::Resize(size_t new_size, char character) {
 void String::Reserve(size_t new_cap) {
   if (capacity_ < new_cap) {
     char* tmp = new char[new_cap + 1];
-    strcpy(tmp, str_);
+    for (size_t j = 0; j < size_; ++j) {
+      tmp[j] = str_[j];
+    }
+    tmp[size_] ='\0';
     delete[] str_;
     str_ = tmp;
     capacity_ = new_cap;
