@@ -127,10 +127,10 @@ void String::ShrinkToFit() {
 }
 
 void String::Swap(String& other) {
-  String temp;
-  temp = other;
+  String tmp;
+  tmp = other;
   other = *this;
-  *this = temp;
+  *this = tmp;
 }
 
 char& String::operator[](size_t index) { return str_[index]; }
@@ -244,11 +244,11 @@ String String::Join(const std::vector<String>& strings) const {
   if (strings.empty()) {
     return String();
   }
-  String str = strings[0];
-  for (size_t i = 1; i < strings.size(); ++i) {
-    str += (*this + strings[i]);
+  String stroka = strings[0];
+  for (size_t j = 1; j < strings.size(); ++j) {
+    stroka += (*this + strings[j]);
   }
-  return str;
+  return stroka;
 }
 
 std::istream& operator>>(std::istream& input, String& instance) {
