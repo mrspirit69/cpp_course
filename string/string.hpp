@@ -78,14 +78,14 @@ class String {
   size_t capacity_;
 };
 
-bool operator<(const String& str_, const String& other);
+bool operator<(const String& str, const String& other);
 
-bool operator==(String& str_, String& other);
+bool operator==(String& str, String& other);
 
-bool operator>(const String& str_, const String& other);
+bool operator>(const String& str, const String& other);
 
-bool operator>=(const String& str_, const String& other);
+bool operator>=(const String& str, const String& other);
 
-bool operator<=(const String& str_, const String& other);
+bool operator<=(const String& str, const String& other);
 
-bool operator!=(const String& str_, const String& other);
+bool operator!=(const String& str, const String& other);
