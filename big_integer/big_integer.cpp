@@ -144,7 +144,7 @@ BigInt BigInt::operator++() { return (*this += 1); }
 BigInt::operator std::string() const {
   std::stringstream stroka;
   stroka << *this;
-  return ss.str();
+  return stroka.str();
 }
 
 BigInt::BigInt(int64_t number) {
@@ -240,8 +240,8 @@ BigInt operator/(const BigInt& left, const BigInt& right) {
   BigInt result = 0;
   BigInt val1 = left;
   BigInt val2 = right;
-  a.is_negative_ = false;
-  b.is_negative_ = false;
+  val1.is_negative_ = false;
+  val2.is_negative_ = false;
   result.digits_.resize(left.digits_.size());
   while (val1 > val2) {
     val1 -= val2;
