@@ -237,31 +237,15 @@ void BigInt::ShiftRight() {
 }
 
 BigInt operator/(const BigInt& left, const BigInt& right) {
-  BigInt result;
-  BigInt current;
+  BigInt result = 0;
+  BigInt a = left;
   BigInt b = right;
+  a.is_negative_ = false;
   b.is_negative_ = false;
   result.digits_.resize(left.digits_.size());
-  for (long long i = static_cast<long long>(left.digits_.size()) - 1; i >= 0;
-       --i) {
-    current.ShiftRight();
-    current.digits_[0] = left.digits_[i];
-    current.RemoveLeadingZeroes();
-    int x = 0;
-    int l = 0;
-    int r = BigInt::kBase;
-    while (l <= r) {
-      int m = (l + r) / 2;
-      BigInt t = b * m;
-      if (t <= current) {
-        x = m;
-        l = m + 1;
-      } else {
-        r = m - 1;
-      }
-    }
-    result.digits_[i] = x;
-    current = current - b * x;
+  while (a > b) {
+    a -= b;
+    ++result;
   }
   result.is_negative_ = (left.is_negative_ != right.is_negative_);
   result.RemoveLeadingZeroes();
