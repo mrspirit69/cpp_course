@@ -56,18 +56,6 @@ class String {
 
   char* Data();
 
-  bool operator<(const String& other) const;
-
-  bool operator==(const String& other) const;
-
-  bool operator>(const String& other) const;
-
-  bool operator>=(const String& other) const;
-
-  bool operator<=(const String& other) const;
-
-  bool operator!=(const String& other) const;
-
   friend String operator+(const String& first, const String& second);
 
   String& operator+=(const String& other);
@@ -89,3 +77,15 @@ class String {
   size_t size_;
   size_t capacity_;
 };
+
+bool operator<(const String& str_, const String& other);
+
+bool operator==(String& str_, String& other);
+
+bool operator>(const String& str_, const String& other);
+
+bool operator>=(const String& str_, const String& other);
+
+bool operator<=(const String& str_, const String& other);
+
+bool operator!=(const String& str_, const String& other);

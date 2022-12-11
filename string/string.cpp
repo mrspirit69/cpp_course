@@ -144,51 +144,51 @@ size_t String::Size() const { return size_; }
 size_t String::Capacity() const { return capacity_; }
 const char* String::Data() const { return str_; }
 char* String::Data() { return str_; }
-bool String::operator<(const String& other) const {
-  if (size_ > other.size_) {
+bool operator<(const String& str_, const String& other) {
+  if (str_.Size() > other.Size()) {
     return false;
   }
-  if (size_ < other.size_) {
+  if (str_.Size() < other.Size()) {
     return true;
   }
-  for (size_t i = 0; i < size_; ++i) {
-    if (int(str_[i]) > int(other.str_[i])) {
+  for (size_t i = 0; i < str_.Size(); ++i) {
+    if (int(str_[i]) > int(other[i])) {
       return false;
     }
-    if (int(str_[i]) < int(other.str_[i])) {
+    if (int(str_[i]) < int(other[i])) {
       return true;
     }
   }
   return false;
 }
-bool String::operator==(const String& other) const {
-  return !((this->operator>(other)) || (this->operator<(other)));
-}
-bool String::operator>(const String& other) const {
-  if (size_ < other.size_) {
+bool operator>(const String& str_, const String& other) {
+  if (str_.Size() < other.Size()) {
     return false;
   }
-  if (size_ > other.size_) {
+  if (str_.Size() > other.Size()) {
     return true;
   }
-  for (size_t i = 0; i < size_; ++i) {
-    if (int(str_[i]) < int(other.str_[i])) {
+  for (size_t i = 0; i < str_.Size(); ++i) {
+    if (int(str_[i]) < int(other[i])) {
       return false;
     }
-    if (int(str_[i]) > int(other.str_[i])) {
+    if (int(str_[i]) > int(other[i])) {
       return true;
     }
   }
   return false;
 }
-bool String::operator>=(const String& other) const {
-  return ((this->operator==(other)) || (this->operator>(other)));
+bool operator==(const String& str_, const String& other) {
+  return !((str_ > other) || (str_ < other));
 }
-bool String::operator<=(const String& other) const {
-  return ((this->operator==(other)) || (this->operator<(other)));
+bool operator>=(const String& str_, const String& other) {
+  return ((str_ == other) || (str_ > other));
 }
-bool String::operator!=(const String& other) const {
-  return !(this->operator==(other));
+bool operator<=(const String& str_, const String& other) {
+  return ((str_ == other) || (str_ < other));
+}
+bool operator!=(const String& str_, const String& other) {
+  return !(str_ == other);
 }
 
 String operator+(const String& first, const String& second) {
