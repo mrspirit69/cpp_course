@@ -80,7 +80,7 @@ class String {
 
 bool operator<(const String& str, const String& other);
 
-bool operator==(String& str, String& other);
+bool operator==(const String& str, const String& other);
 
 bool operator>(const String& str, const String& other);
 
