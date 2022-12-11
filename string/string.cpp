@@ -1,0 +1,269 @@
+#include "string.hpp"
+
+String::String() : size_(0), capacity_(0) {
+  str_ = new char[1];
+  str_[0] = '\0';
+}
+
+String::String(size_t size, char character) : size_(size), capacity_(size) {
+  str_ = new char[size_ + 1];
+  str_[size] = '\0';
+  for (size_t i = 0; i < size_; ++i) {
+    str_[i] = character;
+  }
+}
+
+String::String(const char* c_string) {
+  size_ = strlen(c_string);
+  capacity_ = size_;
+  str_ = new char[size_ + 1];
+  for (size_t i = 0; i < size_; ++i) {
+    str_[i] = c_string[i];
+  }
+  str_[size_] = '\0';
+}
+
+String::String(const String& other) {
+  str_ = new char[other.Capacity() + 1];
+  for (size_t i = 0; i < other.Size(); ++i) {
+    str_[i] = other[i];
+  }
+  capacity_ = other.Capacity();
+  size_ = other.Size();
+  str_[size_] = '\0';
+}
+
+String& String::operator=(const String& other) {
+  if (this == &other) {
+    return *this;
+  }
+  delete[] str_;
+  str_ = new char[other.Capacity() + 1];
+  size_ = other.Size();
+  capacity_ = other.Capacity();
+  for (size_t j = 0; j < other.Size(); ++j) {
+    str_[j] = other[j];
+  }
+  str_[size_] = '\0';
+  return *this;
+}
+
+String::~String() { delete[] str_; }
+
+void String::Clear() { size_ = 0; }
+
+void String::PushBack(char character) {
+  if (capacity_ == size_) {
+    Reserve(capacity_ * 2 + 1);
+  }
+  str_[size_] = character;
+  ++size_;
+  str_[size_] = '\0';
+}
+
+void String::PopBack() {
+  if (size_ != 0) {
+    --size_;
+  }
+}
+
+void String::Resize(size_t new_size) {
+  if (capacity_ < new_size) {
+    Reserve(new_size);
+  }
+  size_ = new_size;
+}
+
+void String::Resize(size_t new_size, char character) {
+  if (capacity_ < new_size) {
+    char* tmp = new char[new_size];
+    for (size_t i = 0; i < new_size; ++i) {
+      if (i < size_) {
+        tmp[i] = str_[i];
+      } else {
+        tmp[i] = character;
+      }
+    }
+    delete[] str_;
+    str_ = new char[new_size];
+    size_ = new_size;
+    for (size_t j = 0; j < size_; ++j) {
+      str_[j] = tmp[j];
+    }
+    delete[] tmp;
+    capacity_ = new_size;
+  } else {
+    size_ = new_size;
+  }
+}
+
+void String::Reserve(size_t new_cap) {
+  if (capacity_ < new_cap) {
+    char* tmp = new char[new_cap + 1];
+    for (size_t j = 0; j < size_; ++j) {
+      tmp[j] = str_[j];
+    }
+    tmp[size_] = '\0';
+    delete[] str_;
+    str_ = tmp;
+    capacity_ = new_cap;
+  }
+}
+
+void String::ShrinkToFit() {
+  if (capacity_ > size_) {
+    char* tmp = new char[size_];
+    for (size_t i = 0; i < size_; ++i) {
+      tmp[i] = str_[i];
+    }
+    delete[] str_;
+    str_ = new char[size_];
+    for (size_t j = 0; j < size_; ++j) {
+      str_[j] = tmp[j];
+    }
+    capacity_ = size_;
+    delete[] tmp;
+  }
+}
+
+void String::Swap(String& other) {
+  String tmp;
+  tmp = other;
+  other = *this;
+  *this = tmp;
+}
+
+char& String::operator[](size_t index) { return str_[index]; }
+const char& String::operator[](size_t index) const { return str_[index]; }
+char& String::Front() { return str_[0]; }
+const char& String::Front() const { return str_[0]; }
+char& String::Back() { return str_[size_ - 1]; }
+const char& String::Back() const { return str_[size_ - 1]; }
+bool String::Empty() const { return (size_ == 0); }
+size_t String::Size() const { return size_; }
+size_t String::Capacity() const { return capacity_; }
+const char* String::Data() const { return str_; }
+char* String::Data() { return str_; }
+bool operator<(const String& str, const String& other) {
+  if (str.Size() > other.Size()) {
+    return false;
+  }
+  if (str.Size() < other.Size()) {
+    return true;
+  }
+  for (size_t i = 0; i < str.Size(); ++i) {
+    if (int(str[i]) > int(other[i])) {
+      return false;
+    }
+    if (int(str[i]) < int(other[i])) {
+      return true;
+    }
+  }
+  return false;
+}
+bool operator>(const String& str, const String& other) {
+  if (str.Size() < other.Size()) {
+    return false;
+  }
+  if (str.Size() > other.Size()) {
+    return true;
+  }
+  for (size_t i = 0; i < str.Size(); ++i) {
+    if (int(str[i]) < int(other[i])) {
+      return false;
+    }
+    if (int(str[i]) > int(other[i])) {
+      return true;
+    }
+  }
+  return false;
+}
+bool operator==(const String& str, const String& other) {
+  return !((str > other) || (str < other));
+}
+bool operator>=(const String& str, const String& other) {
+  return ((str == other) || (str > other));
+}
+bool operator<=(const String& str, const String& other) {
+  return ((str == other) || (str < other));
+}
+bool operator!=(const String& str, const String& other) {
+  return !(str == other);
+}
+
+String operator+(const String& first, const String& second) {
+  String tmp;
+  tmp += first;
+  tmp += second;
+  return tmp;
+}
+
+String& String::operator+=(const String& other) {
+  if (capacity_ < other.Size() + size_) {
+    Reserve(std::max(capacity_ * 2, other.Size() + size_));
+  }
+  for (size_t j = size_; j < other.Size() + size_; ++j) {
+    str_[j] = other[j - size_];
+  }
+  size_ += other.Size();
+  return *this;
+}
+
+String& String::operator*=(size_t n) {
+  *this = *this * n;
+  return *this;
+}
+
+String operator*(const String& stroka, size_t n) {
+  String tmp;
+  tmp.Reserve(n * stroka.Size());
+  for (size_t i = 0; i < n; ++i) {
+    tmp += stroka;
+  }
+  return tmp;
+}
+
+std::vector<String> String::Split(const String& delim) {
+  std::vector<String> ans;
+  char* stroka = str_;
+  char* str = strstr(stroka, delim.Data());
+  char* tmp = new char[Size() + 1];
+  while (str != nullptr) {
+    strncpy(tmp, stroka, str - stroka);
+    tmp[str - stroka] = '\0';
+    ans.push_back(String(tmp));
+    stroka = str + delim.Size();
+    str = strstr(stroka, delim.Data());
+  }
+  ans.push_back(String(stroka));
+  delete[] tmp;
+  return ans;
+}
+
+String String::Join(const std::vector<String>& strings) const {
+  if (strings.empty()) {
+    return String();
+  }
+  String stroka = strings[0];
+  for (size_t j = 1; j < strings.size(); ++j) {
+    stroka += (*this + strings[j]);
+  }
+  return stroka;
+}
+
+std::istream& operator>>(std::istream& input, String& instance) {
+  char symbol;
+  while (input >> symbol) {
+    if (symbol != ' ') {
+      instance.PushBack(symbol);
+    }
+  }
+  return input;
+}
+
+std::ostream& operator<<(std::ostream& output, const String& instance) {
+  for (size_t j = 0; j < instance.Size(); ++j) {
+    output << instance[j];
+  }
+  return output;
+}
