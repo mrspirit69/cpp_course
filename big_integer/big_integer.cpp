@@ -142,22 +142,22 @@ BigInt& BigInt::operator+=(const BigInt& value) {
 BigInt BigInt::operator++() { return (*this += 1); }
 
 BigInt::operator std::string() const {
-  std::stringstream ss;
-  ss << *this;
+  std::stringstream stroka;
+  stroka << *this;
   return ss.str();
 }
 
-BigInt::BigInt(int64_t l) {
-  if (l < 0) {
+BigInt::BigInt(int64_t number) {
+  if (number < 0) {
     this->is_negative_ = true;
-    l = -static_cast<unsigned long long>(l);
+    number = -static_cast<unsigned long long>(number);
   } else {
     this->is_negative_ = false;
   }
   do {
-    this->digits_.push_back(l % BigInt::kBase);
-    l /= BigInt::kBase;
-  } while (l != 0);
+    this->digits_.push_back(number % BigInt::kBase);
+    number /= BigInt::kBase;
+  } while (number != 0);
 }
 
 BigInt BigInt::operator++(int) {
@@ -238,13 +238,13 @@ void BigInt::ShiftRight() {
 
 BigInt operator/(const BigInt& left, const BigInt& right) {
   BigInt result = 0;
-  BigInt a = left;
-  BigInt b = right;
+  BigInt val1 = left;
+  BigInt val2 = right;
   a.is_negative_ = false;
   b.is_negative_ = false;
   result.digits_.resize(left.digits_.size());
-  while (a > b) {
-    a -= b;
+  while (val1 > val2) {
+    val1 -= val2;
     ++result;
   }
   result.is_negative_ = (left.is_negative_ != right.is_negative_);
@@ -268,35 +268,35 @@ BigInt& BigInt::operator%=(const BigInt& value) {
   return *this = (*this % value);
 }
 
-std::ostream& operator<<(std::ostream& os, const BigInt& bi) {
-  BigInt tmp(bi);
+std::ostream& operator<<(std::ostream& output, const BigInt& big) {
+  BigInt tmp(big);
   tmp.RemoveLeadingZeroes();
   if (tmp.digits_.empty()) {
-    os << 0;
+    output << 0;
   } else {
     if (tmp.digits_.size() == 1 && tmp.digits_[0] == 0) {
-      os << 0;
+      output << 0;
     } else {
       if (tmp.is_negative_) {
-        os << '-';
+        output << '-';
       }
-      os << tmp.digits_.back();
-      char old_fill = os.fill('0');
+      output << tmp.digits_.back();
+      char old_fill = output.fill('0');
       for (int i = static_cast<int>(tmp.digits_.size()) - 2; i >= 0; --i) {
-        os << std::setw(BigInt::kMagicNumb) << tmp.digits_[i];
+        output << std::setw(BigInt::kMagicNumb) << tmp.digits_[i];
       }
-      os.fill(old_fill);
+      output.fill(old_fill);
     }
   }
-  return os;
+  return output;
 }
 
-std::istream& operator>>(std::istream& in, BigInt& bi) {
+std::istream& operator>>(std::istream& input, BigInt& big) {
   std::string tmp;
-  in >> tmp;
+  input >> tmp;
 
-  BigInt bi_tmp(tmp);
-  bi = bi_tmp;
+  BigInt big_tmp(tmp);
+  big = big_tmp;
 
-  return in;
+  return input;
 }
