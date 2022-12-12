@@ -147,7 +147,7 @@ BigInt::operator std::string() const {
   return stroka.str();
 }
 
-BigInt::BigInt(signed long long num) {
+BigInt::BigInt(int64_t num) {
   if (num < 0) {
     this->is_negative_ = true;
     num = -num;
