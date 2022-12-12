@@ -62,9 +62,8 @@ bool operator==(const BigInt& left, const BigInt& right) {
 BigInt BigInt::operator+() const { return BigInt(*this); }
 
 BigInt BigInt::operator-() const {
-  BigInt copy(*this);
-  copy.is_negative_ = 1 - copy.is_negative_;
-  return copy;
+  this->is_negative_ = !this->is_negative_;
+  return *this;
 }
 
 bool operator<(const BigInt& left, const BigInt& right) {
