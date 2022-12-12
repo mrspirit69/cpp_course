@@ -142,9 +142,9 @@ BigInt& BigInt::operator+=(const BigInt& value) {
 BigInt BigInt::operator++() { return (*this += 1); }
 
 BigInt::operator std::string() const {
-  std::stringstream ss;
-  ss << *this;
-  return ss.str();
+  std::stringstream stroka;
+  stroka << *this;
+  return stroka.str();
 }
 
 BigInt::BigInt(signed long long l) {
@@ -246,21 +246,21 @@ BigInt operator/(const BigInt& left, const BigInt& right) {
     current.ShiftRight();
     current.digits_[0] = left.digits_[i];
     current.RemoveLeadingZeroes();
-    int x = 0;
-    int l = 0;
-    int r = BigInt::kBase;
-    while (l <= r) {
-      long long m = (l + r) / 2;
+    int del = 0;
+    int lend = 0;
+    int rend = BigInt::kBase;
+    while (lend <= rend) {
+      long long mid = (lend + rend) / 2;
       BigInt t = b * m;
       if (t <= current) {
-        x = m;
-        l = m + 1;
+        del = mid;
+        lend = mid + 1;
       } else {
-        r = m - 1;
+        rend = mid - 1;
       }
     }
-    result.digits_[i] = x;
-    current = current - val * x;
+    result.digits_[i] = del;
+    current = current - val * del;
   }
   result.is_negative_ = (left.is_negative_ != right.is_negative_);
   result.RemoveLeadingZeroes();
@@ -303,14 +303,14 @@ std::ostream& operator<<(std::ostream& output, const BigInt& big) {
       output.fill(old_fill);
     }
   }
-  return os;
+  return output;
 }
 
 std::istream& operator>>(std::istream& input, BigInt& big) {
   std::string tmp;
   input >> tmp;
 
-  BigInt bi_tmp(tmp);
+  BigInt big_tmp(tmp);
   big = big_tmp;
 
   return input;
