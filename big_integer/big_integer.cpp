@@ -63,7 +63,7 @@ BigInt BigInt::operator+() const { return BigInt(*this); }
 
 BigInt BigInt::operator-() const {
   BigInt copy(*this);
-  copy.is_negative_ = !copy.is_negative_;
+  copy.is_negative_ = 1 - copy.is_negative_;
   return copy;
 }
 
@@ -242,7 +242,7 @@ BigInt operator/(const BigInt& left, const BigInt& right) {
   BigInt val = right;
   val.is_negative_ = false;
   result.digits_.resize(left.digits_.size());
-  for (int i = static_cast<long long>(left.digits_.size()) - 1; i >= 0; --i) {
+  for (long long i = static_cast<long long>(left.digits_.size()) - 1; i >= 0; --i) {
     current.ShiftRight();
     current.digits_[0] = left.digits_[i];
     current.RemoveLeadingZeroes();
