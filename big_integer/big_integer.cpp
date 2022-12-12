@@ -41,7 +41,7 @@ bool operator==(const BigInt& left, const BigInt& right) {
   }
   if (left.digits_.empty()) {
     return (right.digits_.empty() ||
-            (right.digits_.size() == 1 && right.digits_[0] == 0));
+        (right.digits_.size() == 1 && right.digits_[0] == 0));
   }
 
   if (right.digits_.empty()) {
@@ -142,22 +142,22 @@ BigInt& BigInt::operator+=(const BigInt& value) {
 BigInt BigInt::operator++() { return (*this += 1); }
 
 BigInt::operator std::string() const {
-  std::stringstream stroka;
-  stroka << *this;
-  return stroka.str();
+  std::stringstream ss;
+  ss << *this;
+  return ss.str();
 }
 
-BigInt::BigInt(int64_t number) {
-  if (number < 0) {
+BigInt::BigInt(signed long long l) {
+  if (l < 0) {
     this->is_negative_ = true;
-    number = -static_cast<unsigned long long>(number);
+    l = -l;
   } else {
     this->is_negative_ = false;
   }
   do {
-    this->digits_.push_back(number % BigInt::kBase);
-    number /= BigInt::kBase;
-  } while (number != 0);
+    this->digits_.push_back(l % BigInt::kBase);
+    l /= BigInt::kBase;
+  } while (l != 0);
 }
 
 BigInt BigInt::operator++(int) {
@@ -207,9 +207,9 @@ BigInt operator*(const BigInt& left, const BigInt& right) {
     int carry = 0;
     for (size_t j = 0; j < right.digits_.size() || carry != 0; ++j) {
       long long cur = result.digits_[i + j] +
-                      left.digits_[i] * 1LL *
-                          (j < right.digits_.size() ? right.digits_[j] : 0) +
-                      carry;
+          left.digits_[i] * 1LL *
+              (j < right.digits_.size() ? right.digits_[j] : 0) +
+          carry;
       result.digits_[i + j] = static_cast<int>(cur % BigInt::kBase);
       carry = static_cast<int>(cur / BigInt::kBase);
     }
@@ -237,15 +237,30 @@ void BigInt::ShiftRight() {
 }
 
 BigInt operator/(const BigInt& left, const BigInt& right) {
-  BigInt result = 0;
-  BigInt val1 = left;
-  BigInt val2 = right;
-  val1.is_negative_ = false;
-  val2.is_negative_ = false;
+  BigInt result;
+  BigInt current;
+  BigInt val = right;
+  val.is_negative_ = false;
   result.digits_.resize(left.digits_.size());
-  while (val1 > val2) {
-    val1 -= val2;
-    ++result;
+  for (int i = static_cast<long long>(left.digits_.size()) - 1; i >= 0; --i) {
+    current.ShiftRight();
+    current.digits_[0] = left.digits_[i];
+    current.RemoveLeadingZeroes();
+    int x = 0;
+    int l = 0;
+    int r = BigInt::kBase;
+    while (l <= r) {
+      long long m = (l + r) / 2;
+      BigInt t = b * m;
+      if (t <= current) {
+        x = m;
+        l = m + 1;
+      } else {
+        r = m - 1;
+      }
+    }
+    result.digits_[i] = x;
+    current = current - val * x;
   }
   result.is_negative_ = (left.is_negative_ != right.is_negative_);
   result.RemoveLeadingZeroes();
@@ -288,14 +303,14 @@ std::ostream& operator<<(std::ostream& output, const BigInt& big) {
       output.fill(old_fill);
     }
   }
-  return output;
+  return os;
 }
 
 std::istream& operator>>(std::istream& input, BigInt& big) {
   std::string tmp;
   input >> tmp;
 
-  BigInt big_tmp(tmp);
+  BigInt bi_tmp(tmp);
   big = big_tmp;
 
   return input;
