@@ -147,17 +147,17 @@ BigInt::operator std::string() const {
   return stroka.str();
 }
 
-BigInt::BigInt(signed long long l) {
-  if (l < 0) {
+BigInt::BigInt(signed long long num) {
+  if (num < 0) {
     this->is_negative_ = true;
-    l = -l;
+    num = -num;
   } else {
     this->is_negative_ = false;
   }
   do {
-    this->digits_.push_back(l % BigInt::kBase);
-    l /= BigInt::kBase;
-  } while (l != 0);
+    this->digits_.push_back(num % BigInt::kBase);
+    num /= BigInt::kBase;
+  } while (num != 0);
 }
 
 BigInt BigInt::operator++(int) {
@@ -251,8 +251,8 @@ BigInt operator/(const BigInt& left, const BigInt& right) {
     int rend = BigInt::kBase;
     while (lend <= rend) {
       long long mid = (lend + rend) / 2;
-      BigInt t = b * m;
-      if (t <= current) {
+      BigInt bin = val * mid;
+      if (bin <= current) {
         del = mid;
         lend = mid + 1;
       } else {
