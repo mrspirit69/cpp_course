@@ -236,7 +236,7 @@ void BigInt::ShiftRight() {
   this->digits_[0] = 0;
 }
 
-BigInt operator/(const BigInt& left, const BigInt& right) {
+BigInt BigInt::operator/(const BigInt& left, const BigInt& right) {
   if (right == 0) {
     std::cout << "-1!\n";
     return 0;
