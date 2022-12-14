@@ -41,7 +41,7 @@ bool operator==(const BigInt& left, const BigInt& right) {
   }
   if (left.digits_.empty()) {
     return (right.digits_.empty() ||
-            (right.digits_.size() == 1 && right.digits_[0] == 0));
+        (right.digits_.size() == 1 && right.digits_[0] == 0));
   }
 
   if (right.digits_.empty()) {
@@ -207,9 +207,9 @@ BigInt operator*(const BigInt& left, const BigInt& right) {
     int carry = 0;
     for (size_t j = 0; j < right.digits_.size() || carry != 0; ++j) {
       long long cur = result.digits_[i + j] +
-                      left.digits_[i] * 1LL *
-                          (j < right.digits_.size() ? right.digits_[j] : 0) +
-                      carry;
+          left.digits_[i] * 1LL *
+              (j < right.digits_.size() ? right.digits_[j] : 0) +
+          carry;
       result.digits_[i + j] = static_cast<int>(cur % BigInt::kBase);
       carry = static_cast<int>(cur / BigInt::kBase);
     }
@@ -242,16 +242,17 @@ BigInt operator/(const BigInt& left, const BigInt& right) {
   BigInt val = right;
   val.is_negative_ = false;
   result.digits_.resize(left.digits_.size());
-  for (size_t i = left.digits_.size() - 1;; --i) {
+  for (int i = static_cast<long long>(left.digits_.size()) - 1; i >= 0; --i) {
     current.ShiftRight();
     current.digits_[0] = left.digits_[i];
     current.RemoveLeadingZeroes();
-    int64_t del = 0;
-    int64_t lend = 0;
-    int64_t rend = BigInt::kBase;
+    int del = 0;
+    int lend = 0;
+    int rend = BigInt::kBase;
     while (lend <= rend) {
-      int64_t mid = (lend + rend) / 2;
-      if (val * mid <= current) {
+      long long mid = (lend + rend) / 2;
+      BigInt bin = val * mid;
+      if (bin <= current) {
         del = mid;
         lend = mid + 1;
       } else {
@@ -259,7 +260,7 @@ BigInt operator/(const BigInt& left, const BigInt& right) {
       }
     }
     result.digits_[i] = del;
-    current = current - val * BigInt(del);
+    current = current - val * del;
   }
   result.is_negative_ = (left.is_negative_ != right.is_negative_);
   result.RemoveLeadingZeroes();
