@@ -237,10 +237,6 @@ void BigInt::ShiftRight() {
 }
 
 BigInt BigInt::operator/(const BigInt& left, const BigInt& right) {
-  if (right == 0) {
-    std::cout << "-1!\n";
-    return 0;
-  }
   BigInt result;
   BigInt current;
   BigInt val = right;
