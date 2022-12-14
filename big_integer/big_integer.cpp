@@ -236,17 +236,37 @@ void BigInt::ShiftRight() {
   this->digits_[0] = 0;
 }
 
-BigInt BigInt::operator/(const BigInt left, const BigInt right) {
+BigInt operator/(const BigInt& left, const BigInt& right) {
+  if (right == 0) {
+    std::cout << "-1!\n";
+    return 0;
+  }
   BigInt result;
-  size_t index = 0;
-  size_t dividend = left[index] - '0';
-  while (dividend < right) {
-    dividend = dividend * 10 + (number[++index] - '0');
+  BigInt current;
+  BigInt val = right;
+  val.is_negative_ = false;
+  result.digits_.resize(left.digits_.size());
+  for (size_t i = left.digits_.size() - 1; i >= 0; --i) {
+    current.ShiftRight();
+    current.digits_[0] = left.digits_[i];
+    current.RemoveLeadingZeroes();
+    int64_t del = 0;
+    int64_t lend = 0;
+    int64_t rend = BigInt::kBase;
+    while (lend <= rend) {
+      int64_t mid = (lend + rend) / 2;
+      if (val * mid <= current) {
+        del = mid;
+        lend = mid + 1;
+      } else {
+        rend = mid - 1;
+      }
+    }
+    result.digits_[i] = del;
+    current = current - val * BigInt(del);
   }
-  while (left.size() > index) {
-    result += (dividend / right) + '0';
-    dividend = (dividend % right) * 10 + left[++index] - '0';
-  }
+  result.is_negative_ = (left.is_negative_ != right.is_negative_);
+  result.RemoveLeadingZeroes();
   return result;
 }
 
