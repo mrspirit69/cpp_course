@@ -48,17 +48,6 @@ class Matrix {
     }
     return new_mtx;
   }
-  Matrix<size_t N, size_t K, T = int64_t> operator*(const Matrix<size_t M, size_t K, T = int64_t>& rhs) {
-    Matrix mul(0);
-    for (size_t i = 0; i < N; ++i) {
-      for (size_t j = 0; j < M; ++j) {
-        for (size_t l = 0; l < K; ++l) {
-          mul[i][j] += mat[i][l] * rhs[l][j];
-        }
-      }
-    }
-    return mul;
-  }
   Matrix operator+=(const Matrix<N, M, T>& rhs) {
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
@@ -117,7 +106,19 @@ class Matrix {
       return sum;
     }
   }
-  std::vector<std::vector<T> > mat;
+  std::vector<std::vector<T>> mat;
   size_t rows;
   size_t cols;
 };
+template<size_t, size_t, typename T>
+Matrix<N, K, T> operator*(const Matrix<N, M, T> lhs, const Matrix<M, K, T>& rhs) {
+  Matrix mul(0);
+  for (size_t i = 0; i < N; ++i) {
+    for (size_t j = 0; j < M; ++j) {
+      for (size_t l = 0; l < K; ++l) {
+        mul[i][j] += lhs[i][l] * rhs[l][j];
+      }
+    }
+  }
+  return mul;
+}
