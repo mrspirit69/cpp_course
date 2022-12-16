@@ -6,7 +6,7 @@
 template<size_t N, size_t M, typename T = int64_t>
 class Matrix {
  public:
-  Matrix() : rows(N), cols(M) {
+  Matrix() {
     mat.resize(N);
     for (size_t i = 0; i < N; ++i) {
       mat[i].resize(M);
@@ -111,8 +111,8 @@ class Matrix {
   size_t cols;
 };
 template<size_t N, size_t M, size_t K, typename T = int64_t>
-Matrix<N, K, T> operator*(const Matrix<N, M, T> lhs, const Matrix<M, K, T>& rhs) {
-  Matrix mul(0);
+Matrix<N, K, T> operator*(const Matrix<N, M, T> kLhs, const Matrix<M, K, T>& rhs) {
+  Matrix mul;
   for (size_t i = 0; i < N; ++i) {
     for (size_t j = 0; j < M; ++j) {
       for (size_t l = 0; l < K; ++l) {
