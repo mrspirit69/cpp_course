@@ -48,12 +48,12 @@ class Matrix {
     }
     return new_mtx;
   }
-  Matrix<N, K, T> operator*(const Matrix<M, K, T>& rhs) {
+  Matrix<size_t N, size_t K, T = int64_t> operator*(const Matrix<size_t M, size_t K, T = int64_t>& rhs) {
     Matrix mul(0);
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
         for (size_t l = 0; l < K; ++l) {
-          mul[i][j] += lhs[i][l] * rhs[l][j];
+          mul[i][j] += mat[i][l] * rhs[l][j];
         }
       }
     }
