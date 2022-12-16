@@ -12,7 +12,6 @@ BigInt::BigInt(std::string str) {
     } else {
       this->is_negative_ = false;
     }
-
     for (int i = str.length(); i > 0; i -= kMagicNumb) {
       if (i < kMagicNumb) {
         this->digits_.push_back(atoi(str.substr(0, i).c_str()));
@@ -293,6 +292,9 @@ std::ostream& operator<<(std::ostream& output, const BigInt& big) {
       output << 0;
     } else {
       if (tmp.is_negative_) {
+        for (size_t i = 0; i < tmp.digits_.size(); ++i) {
+
+        }
         output << '-';
       }
       output << tmp.digits_.back();

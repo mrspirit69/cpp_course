@@ -17,7 +17,6 @@ class BigInt {
   void ShiftRight();
 
  public:
-  class DivideByZero : public std::exception {};
 
   BigInt();
   BigInt(std::string);
