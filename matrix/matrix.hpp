@@ -110,7 +110,7 @@ class Matrix {
   size_t rows;
   size_t cols;
 };
-template<size_t, size_t, typename T>
+template<size_t N, size_t M, size_t K, typename T = int64_t>
 Matrix<N, K, T> operator*(const Matrix<N, M, T> lhs, const Matrix<M, K, T>& rhs) {
   Matrix mul(0);
   for (size_t i = 0; i < N; ++i) {
