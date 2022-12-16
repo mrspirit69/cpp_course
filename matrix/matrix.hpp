@@ -8,7 +8,7 @@ class Matrix {
  public:
   Matrix() : rows(N), cols(M) {
     mat.resize(N);
-    for (size_t l = 0; l < N; ++l) {
+    for (size_t i = 0; i < N; ++i) {
       mat[l].resize(M);
     }
     for (size_t i = 0; i < N; ++i) {
@@ -19,8 +19,8 @@ class Matrix {
   }
   Matrix(const std::vector<std::vector<T>>& v_mat) {
     mat.resize(N);
-    for (size_t l = 0; l < N; ++l) {
-      mat[l].resize(M);
+    for (size_t i = 0; i < N; ++i) {
+      mat[i].resize(M);
     }
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
@@ -28,9 +28,9 @@ class Matrix {
       }
     }
   }
-  Martix(const T elem) {
+  Matrix(const T elem) {
     mat.resize(N);
-    for (size_t l = 0; l < N; ++l) {
+    for (size_t i = 0; i < N; ++i) {
       mat[l].resize(M);
     }
     for (size_t i = 0; i < N; ++i) {
@@ -39,7 +39,7 @@ class Matrix {
       }
     }
   }
-  Matrix operator+=(const Matrix<T>& rhs) {
+  Matrix operator+=(const Matrix<N, M, T>& rhs) {
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
         mat[i][j] += rhs.mat[i][j];
@@ -47,7 +47,7 @@ class Matrix {
     }
     return *this;
   }
-  Matrix operator-=(const Matrix<T>& rhs) {
+  Matrix operator-=(const Matrix<N, M, T>& rhs) {
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
         mat[i][j] -= rhs.mat[i][j];
@@ -97,7 +97,7 @@ template<size_t N, size_t M, typename T = int64_t>
 Matrix<N, M, T> operator-(const Matrix<N, M, T>& lhs, const Matrix<N, M, T>& rhs) {
   Matrix dif(lhs);
   for (size_t i = 0; i < N; ++i) {
-    for (size_ j = 0; j < M; ++j) {
+    for (size_t j = 0; j < M; ++j) {
       dif[i][j] += rhs[i][j];
     }
   }
