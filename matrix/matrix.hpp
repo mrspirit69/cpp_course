@@ -6,28 +6,122 @@
 template<size_t N, size_t M, typename T = int64_t>
 class Matrix {
  public:
-  Matrix();
-  Matrix(size_t, size_t);
-  Martix(<T> elem) {
-
+  Matrix() : rows(N), cols(M) {
+    mat.resize(N);
+    for (size_t l = 0; l < N; ++l) {
+      mat[l].resize(M);
+    }
+    for (size_t i = 0; i < N; ++i) {
+      for (size_t j = 0; j < M; ++j) {
+        mat[i][j] = T();
+      }
+    }
   }
-  ~Matrix() {
-    delete[]
+  Matrix(const std::vector<std::vector<T>>& v_mat) {
+    mat.resize(N);
+    for (size_t l = 0; l < N; ++l) {
+      mat[l].resize(M);
+    }
+    for (size_t i = 0; i < N; ++i) {
+      for (size_t j = 0; j < M; ++j) {
+        mat[i][j] = v_mat[i][j];
+      }
+    }
   }
-  Matrix<T> operator+(const Matrix<T>& rhs);
-  Matrix<T>& operator+=(const Matrix<T>& rhs);
-  Matrix<T> operator-(const Matrix<T>& rhs);
-  Matrix<T>& operator-=(const Matrix<T>& rhs);
-  Matrix<T> operator*(const Matrix<T>& rhs);
-  Matrix<T>& operator*=(const Matrix<T>& rhs);
-  Matrix<T> operator*(const T& rhs);
-  std::vector<T> operator*(const std::vector<T>& rhs);
-  T& operator()(const unsigned& row, const unsigned& col);
-  const T& operator()(const unsigned& row, const unsigned& col) const;
-  Matrix<T> Transposed();
-  Matrx<T> Trace();
- private:
+  Martix(const T elem) {
+    mat.resize(N);
+    for (size_t l = 0; l < N; ++l) {
+      mat[l].resize(M);
+    }
+    for (size_t i = 0; i < N; ++i) {
+      for (size_t j = 0; j < M; ++j) {
+        mat[i][j] = elem;
+      }
+    }
+  }
+  Matrix<T> operator+=(const Matrix<T>& rhs) {
+    for (size_t i = 0; i < N; ++i) {
+      for (size_t j = 0; j < M; ++j) {
+        mat[i][j] += rhs.mat[i][j];
+      }
+    }
+    return *this;
+  }
+  Matrix<T> operator-=(const Matrix<T>& rhs) {
+    for (size_t i = 0; i < N; ++i) {
+      for (size_t j = 0; j < M; ++j) {
+        mat[i][j] -= rhs.mat[i][j];
+      }
+    }
+    return *this;
+  }
+  T& operator()(const unsigned& row, const unsigned& col) {
+    return mat[row][col];
+  }
+  const T& operator()(const unsigned& row, const unsigned& col) const {
+    return mat[row][col];
+  }
+  Matrix<T> Transposed() {
+    Matrix mtx;
+    for (size_t i = 0; i < N; ++i) {
+      for (size_t j = 0; j < M; ++j) {
+        mtx[i][j] = mat[j][i];
+      }
+    }
+    return mtx;
+  }
+  Matrix<T> Trace() {
+    if (N == M) {
+      T sum = 0;
+      for (size_t i = 0; i < N; ++i) {
+        sum += mat[i][i];
+      }
+      return sum;
+    }
+  }
   std::vector<std::vector<T> > mat;
-  unsigned rows;
-  unsigned cols;
+  size_t rows;
+  size_t cols;
 };
+template<size_t N, size_t M, typename T = int64_t>
+Matrix<N, M, T> operator+(const Matrix<N, M, T>& lhs, const Matrix<N, M, T>& rhs) {
+  Matrix sum(lhs);
+  for (size_t i = 0; i < N; ++i) {
+    for (size_ j = 0; j < M; ++j) {
+      sum[i][j] += rhs[i][j];
+    }
+  }
+  return sum;
+}
+template<size_t N, size_t M, typename T = int64_t>
+Matrix<N, M, T> operator-(const Matrix<N, M, T>& lhs, const Matrix<N, M, T>& rhs) {
+  Matrix dif(lhs);
+  for (size_t i = 0; i < N; ++i) {
+    for (size_ j = 0; j < M; ++j) {
+      dif[i][j] += rhs[i][j];
+    }
+  }
+  return dif;
+}
+template<size_t N, size_t M, typename T = int64_t>
+Matrix<N, M, T> operator*(const Matrix<N, K, T>& lhs, const Matrix<K, M, T>& rhs) {
+  Matrix mul;
+  for (size_t i = 0; i < N; ++i) {
+    for (size_t j = 0; j < M; ++j) {
+      for (size_t l = 0; l < K; ++l) {
+        mul[i][j] += lhs[i][l] * rhs[l][j];
+      }
+    }
+  }
+  return mul;
+}
+template<size_t N, size_t M, typename T = int64_t>
+Matrix<N, M, T> operator*(const Matrix<N, M, T> mtx, const T elem) {
+  Matrix new_mtx;
+  for (size_t i = 0; i < N; ++i) {
+    for (size_T j = 0; j < M; ++j) {
+      new_mtx[i][j] = mtx[i][j] * elem;
+    }
+  }
+  return new_mtx;
+}
