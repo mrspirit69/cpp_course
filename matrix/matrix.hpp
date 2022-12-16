@@ -104,8 +104,8 @@ Matrix<N, M, T> operator-(const Matrix<N, M, T>& lhs, const Matrix<N, M, T>& rhs
   }
   return dif;
 }
-template<size_t N, size_t M, typename T = int64_t>
-Matrix<N, M, T> operator*(const Matrix<N, K, T>& lhs, const Matrix<K, M, T>& rhs) {
+template<size_t N, size_t M, size_t K, typename T = int64_t>
+Matrix<N, K, M, T> operator*(const Matrix<N, K, T>& lhs, const Matrix<K, M, T>& rhs) {
   Matrix mul;
   for (size_t i = 0; i < N; ++i) {
     for (size_t j = 0; j < M; ++j) {
