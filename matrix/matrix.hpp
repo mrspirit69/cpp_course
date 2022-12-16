@@ -84,10 +84,12 @@ class Matrix {
   size_t cols;
 };
 template<size_t N, size_t M, typename T = int64_t>
+Matrix<N, M, T> operator==(const Matrix)
+template<size_t N, size_t M, typename T = int64_t>
 Matrix<N, M, T> operator+(const Matrix<N, M, T>& lhs, const Matrix<N, M, T>& rhs) {
   Matrix sum(lhs);
   for (size_t i = 0; i < N; ++i) {
-    for (size_ j = 0; j < M; ++j) {
+    for (size_t j = 0; j < M; ++j) {
       sum[i][j] += rhs[i][j];
     }
   }
@@ -119,7 +121,7 @@ template<size_t N, size_t M, typename T = int64_t>
 Matrix<N, M, T> operator*(const Matrix<N, M, T> mtx, const T elem) {
   Matrix new_mtx;
   for (size_t i = 0; i < N; ++i) {
-    for (size_T j = 0; j < M; ++j) {
+    for (size_t j = 0; j < M; ++j) {
       new_mtx[i][j] = mtx[i][j] * elem;
     }
   }
