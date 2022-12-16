@@ -39,17 +39,17 @@ class Matrix {
       }
     }
   }
-  Matrix<N, M, T> operator*(const T elem) {
+  Matrix<N, M, T> operator*(const T kElem) {
     Matrix new_mtx(0);
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
-        new_mtx[i][j] = mat[i][j] * elem;
+        new_mtx[i][j] = mat[i][j] * kElem;
       }
     }
     return new_mtx;
   }
-  Matrix<N, M, K, T> operator*(const Matrix<M, K, T>& rhs) {
-    Matrix mul;
+  Matrix<N, K, T> operator*(const Matrix<M, K, T>& rhs) {
+    Matrix mul(0);
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
         for (size_t l = 0; l < K; ++l) {
@@ -85,7 +85,7 @@ class Matrix {
     return *this;
   }
   Matrix<N, M, T> operator+(const Matrix<N, M, T>& rhs) {
-    Matrix sum(lhs);
+    Matrix sum(*this);
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
         sum[i][j] += rhs[i][j];
