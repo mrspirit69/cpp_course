@@ -39,16 +39,16 @@ class Matrix {
       }
     }
   }
-  Matrix<N, M, T> operator*(const Matrix<N, M, T> mtx, const T elem) {
+  Matrix<N, M, T> operator*(const T elem) {
     Matrix new_mtx(0);
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
-        new_mtx[i][j] = mtx[i][j] * elem;
+        new_mtx[i][j] = mat[i][j] * elem;
       }
     }
     return new_mtx;
   }
-  Matrix<N, K, M, T> operator*(const Matrix<N, K, T>& lhs, const Matrix<K, M, T>& rhs) {
+  Matrix<N, M, K, T> operator*(const Matrix<M, K, T>& rhs) {
     Matrix mul;
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
@@ -67,11 +67,11 @@ class Matrix {
     }
     return *this;
   }
-  Matrix<N, M, T> operator-(const Matrix<N, M, T>& lhs, const Matrix<N, M, T>& rhs) {
-    Matrix dif(lhs);
+  Matrix<N, M, T> operator-(const Matrix<N, M, T>& rhs) {
+    Matrix dif(*this);
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
-        dif[i][j] += rhs[i][j];
+        dif[i][j] -= rhs[i][j];
       }
     }
     return dif;
@@ -84,7 +84,7 @@ class Matrix {
     }
     return *this;
   }
-  Matrix<N, M, T> operator+(const Matrix<N, M, T>& lhs, const Matrix<N, M, T>& rhs) {
+  Matrix<N, M, T> operator+(const Matrix<N, M, T>& rhs) {
     Matrix sum(lhs);
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
