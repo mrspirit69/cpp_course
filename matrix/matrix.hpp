@@ -39,7 +39,7 @@ class Matrix {
       }
     }
   }
-  Matrix<T> operator+=(const Matrix<T>& rhs) {
+  Matrix operator+=(const Matrix<T>& rhs) {
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
         mat[i][j] += rhs.mat[i][j];
@@ -47,7 +47,7 @@ class Matrix {
     }
     return *this;
   }
-  Matrix<T> operator-=(const Matrix<T>& rhs) {
+  Matrix operator-=(const Matrix<T>& rhs) {
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
         mat[i][j] -= rhs.mat[i][j];
@@ -61,7 +61,7 @@ class Matrix {
   const T& operator()(const unsigned& row, const unsigned& col) const {
     return mat[row][col];
   }
-  Matrix<T> Transposed() {
+  Matrix Transposed() {
     Matrix mtx;
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
@@ -70,7 +70,7 @@ class Matrix {
     }
     return mtx;
   }
-  Matrix<T> Trace() {
+  Matrix Trace() {
     if (N == M) {
       T sum = 0;
       for (size_t i = 0; i < N; ++i) {
