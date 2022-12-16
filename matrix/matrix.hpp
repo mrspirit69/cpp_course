@@ -9,7 +9,7 @@ class Matrix {
   Matrix() : rows(N), cols(M) {
     mat.resize(N);
     for (size_t i = 0; i < N; ++i) {
-      mat[l].resize(M);
+      mat[i].resize(M);
     }
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
@@ -28,10 +28,10 @@ class Matrix {
       }
     }
   }
-  Matrix(const T elem) {
+  Matrix(T elem) {
     mat.resize(N);
     for (size_t i = 0; i < N; ++i) {
-      mat[l].resize(M);
+      mat[i].resize(M);
     }
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
@@ -83,8 +83,7 @@ class Matrix {
   size_t rows;
   size_t cols;
 };
-template<size_t N, size_t M, typename T = int64_t>
-Matrix<N, M, T> operator==(const Matrix)
+
 template<size_t N, size_t M, typename T = int64_t>
 Matrix<N, M, T> operator+(const Matrix<N, M, T>& lhs, const Matrix<N, M, T>& rhs) {
   Matrix sum(lhs);
