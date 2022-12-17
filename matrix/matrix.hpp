@@ -19,7 +19,7 @@ class Matrix {
       }
     }
   }
-  Matrix(const std::vector<std::vector<T> > kVMat) {
+  Matrix(const std::vector<std::vector<T>> kVMat) {
     mat_.resize(N);
     for (size_t i = 0; i < N; ++i) {
       mat_[i].resize(M);
@@ -111,6 +111,7 @@ class Matrix {
     }
     return mtx;
   }
+  
  private:
   std::vector<std::vector<T>> mat_;
   size_t rows_;
