@@ -91,12 +91,8 @@ class Matrix {
   const T& operator()(const unsigned& row, const unsigned& col) const {
     return mat[row][col];
   }
-  T& operator[](const unsigned int kIndex) {
-    return mat[kIndex];
-  }
-  const T& operator[](const unsigned int kIndex) const {
-    return mat[kIndex];
-  }
+  T& operator[](const unsigned int kIndex) { return mat[kIndex]; }
+  const T& operator[](const unsigned int kIndex) const { return mat[kIndex]; }
   Matrix<N, M, T> Transposed() {
     Matrix mtx;
     for (size_t i = 0; i < N; ++i) {
@@ -210,12 +206,8 @@ class Matrix<N, N, T> {
   const T& operator()(const unsigned& row, const unsigned& col) const {
     return mat[row][col];
   }
-  T& operator[](const unsigned int kIndex) {
-    return mat[kIndex];
-  }
-  const T& operator[](const unsigned int kIndex) const {
-    return mat[kIndex];
-  }
+  T& operator[](const unsigned int kIndex) { return mat[kIndex]; }
+  const T& operator[](const unsigned int kIndex) const { return mat[kIndex]; }
   Matrix<N, N, T> Transposed() {
     Matrix mtx;
     for (size_t i = 0; i < N; ++i) {
