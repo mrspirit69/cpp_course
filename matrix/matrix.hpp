@@ -26,7 +26,7 @@ class Matrix {
     }
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
-        mat[i][j] = v_mat[i][j];
+        mat_[i][j] = kVMat[i][j];
       }
     }
   }
@@ -45,7 +45,7 @@ class Matrix {
     Matrix<N, M, T> new_mtx;
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
-        new_mtx(i, j) = mat[i][j] * kElem;
+        new_mtx(i, j) = mat_[i][j] * kElem;
       }
     }
     return new_mtx;
@@ -53,7 +53,7 @@ class Matrix {
   Matrix<N, M, T> operator+=(const Matrix<N, M, T>& rhs) {
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
-        mat[i][j] += rhs.mat[i][j];
+        mat[i][j] += rhs(i, j);
       }
     }
     return *this;
@@ -62,7 +62,7 @@ class Matrix {
     Matrix dif(*this);
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
-        dif[i][j] -= rhs[i][j];
+        dif(i, j) -= rhs(i, j);
       }
     }
     return dif;
@@ -70,7 +70,7 @@ class Matrix {
   Matrix<N, M, T> operator-=(const Matrix<N, M, T>& rhs) {
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
-        mat[i][j] -= rhs.mat[i][j];
+        mat_[i][j] -= rhs(i, j);
       }
     }
     return *this;
@@ -95,24 +95,24 @@ class Matrix {
     return true;
   }
   T& operator()(const unsigned& row, const unsigned& col) {
-    return mat[row][col];
+    return mat_[row][col];
   }
   const T& operator()(const unsigned& row, const unsigned& col) const {
-    return mat[row][col];
+    return mat_[row][col];
   }
-  T& operator[](const unsigned int kIndex) { return mat[kIndex]; }
-  const T& operator[](const unsigned int kIndex) const { return mat[kIndex]; }
+  T& operator[](const unsigned int kIndex) { return mat_[kIndex]; }
+  const T& operator[](const unsigned int kIndex) const { return mat_[kIndex]; }
   Matrix<N, M, T> Transposed() {
     Matrix mtx;
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
-        mtx[i][j] = mat[j][i];
+        mtx[i][j] = mat_[j][i];
       }
     }
     return mtx;
   }
  private:
-  std::vector<std::vector<T>> mat;
+  std::vector<std::vector<T>> mat_;
   size_t rows_;
   size_t cols_;
 };
@@ -133,8 +133,8 @@ template <size_t N, typename T>
 class Matrix<N, N, T> {
  public:
   Matrix() {
-    rows_ = N;
-    cols_ = N;
+    rows = N;
+    cols = N;
     mat.resize(N);
     for (size_t i = 0; i < N; ++i) {
       mat[i].resize(N);
@@ -168,10 +168,10 @@ class Matrix<N, N, T> {
     }
   }
   Matrix<N, N, T> operator*(const T kElem) {
-    Matrix new_mtx(0);
+    Matrix<N, N, T> new_mtx;
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < N; ++j) {
-        new_mtx[i][j] = mat[i][j] * kElem;
+        new_mtx(i, j) = mat[i][j] * kElem;
       }
     }
     return new_mtx;
@@ -179,7 +179,7 @@ class Matrix<N, N, T> {
   Matrix<N, N, T> operator+=(const Matrix<N, N, T>& rhs) {
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < N; ++j) {
-        mat[i][j] += rhs.mat[i][j];
+        mat[i][j] += rhs(i, j);
       }
     }
     return *this;
@@ -188,7 +188,7 @@ class Matrix<N, N, T> {
     Matrix dif(*this);
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < N; ++j) {
-        dif[i][j] -= rhs[i][j];
+        dif(i, j) -= rhs(i, j);
       }
     }
     return dif;
@@ -196,7 +196,7 @@ class Matrix<N, N, T> {
   Matrix<N, N, T> operator-=(const Matrix<N, N, T>& rhs) {
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < N; ++j) {
-        mat[i][j] -= rhs.mat[i][j];
+        mat[i][j] -= rhs(i, j);
       }
     }
     return *this;
@@ -205,7 +205,7 @@ class Matrix<N, N, T> {
     Matrix sum(*this);
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < N; ++j) {
-        sum[i][j] += rhs[i][j];
+        sum(i, j) += rhs(i, j);
       }
     }
     return sum;
@@ -213,7 +213,7 @@ class Matrix<N, N, T> {
   Matrix<N, N, T> operator==(const Matrix<N, N, T>& rhs) {
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < N; ++j) {
-        if (mat[i][j] != rhs[i][j]) {
+        if (mat[i][j] != rhs(i, j)) {
           return false;
         }
       }
@@ -232,14 +232,14 @@ class Matrix<N, N, T> {
     Matrix mtx;
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < N; ++j) {
-        mtx[i][j] = mat[j][i];
+        mtx(i, j) = mat[j][i];
       }
     }
     return mtx;
   }
   std::vector<std::vector<T>> mat;
-  size_t rows_;
-  size_t cols_;
+  size_t rows;
+  size_t cols;
   T Trace() {
     T sum = 0;
     for (size_t i = 0; i < N; ++i) {
