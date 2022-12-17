@@ -4,7 +4,7 @@
 #include <cmath>
 #include <vector>
 
-template <size_t N, size_t M, typename T = int64_t>
+template <size_t N, size_t M, typename T>
 class Matrix {
  public:
   Matrix() {
@@ -106,7 +106,7 @@ class Matrix {
   size_t rows;
   size_t cols;
 };
-template <size_t N, size_t M, size_t K, typename T = int64_t>
+template <size_t N, size_t M, size_t K, typename T>
 Matrix<N, K, T> operator*(const Matrix<N, M, T> kLhs,
                           const Matrix<M, K, T>& rhs) {
   Matrix<N, K, T> mul;
