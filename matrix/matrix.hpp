@@ -106,7 +106,7 @@ class Matrix {
     Matrix mtx;
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
-        mtx[i][j] = mat_[j][i];
+        mtx(i, j) = mat_[j][i];
       }
     }
     return mtx;
@@ -124,7 +124,7 @@ Matrix<N, K, T> operator*(const Matrix<N, M, T> kLhs,
   for (size_t i = 0; i < N; ++i) {
     for (size_t j = 0; j < K; ++j) {
       for (size_t iterator = 0; iterator < M; ++iterator) {
-        mul[i][j] += kLhs[i][iterator] * rhs[iterator][j];
+        mul(i, j) += kLhs(i, iterator) * rhs(iterator, j);
       }
     }
   }
