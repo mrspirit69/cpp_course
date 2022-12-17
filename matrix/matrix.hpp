@@ -242,5 +242,6 @@ class Matrix<N, N, T> {
     for (size_t i = 0; i < N; ++i) {
       sum += mat[i][i];
     }
+    return sum;
   }
 };
