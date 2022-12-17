@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <vector>
 
-template<size_t N, size_t M, typename T = int64_t>
+template <size_t N, size_t M, typename T = int64_t>
 class Matrix {
  public:
   Matrix() {
@@ -110,7 +110,7 @@ class Matrix {
   size_t rows;
   size_t cols;
 };
-template<size_t N, size_t M, size_t K, typename T = int64_t>
+template <size_t N, size_t M, size_t K, typename T = int64_t>
 Matrix<N, K, T> operator*(const Matrix<N, M, T> kLhs, const Matrix<M, K, T>& rhs) {
   Matrix<N, K, T> mul;
   for (size_t i = 0; i < N; ++i) {
