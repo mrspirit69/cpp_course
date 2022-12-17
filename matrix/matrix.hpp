@@ -41,7 +41,7 @@ class Matrix {
     }
   }
   Matrix<N, M, T> operator*(const T kElem) {
-    Matrix new_mtx;
+    Matrix<N, M, T> new_mtx;
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
         new_mtx[i][j] = mat[i][j] * kElem;
