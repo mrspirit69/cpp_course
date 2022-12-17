@@ -5,7 +5,7 @@
 #include <vector>
 
 template <size_t N, size_t M, typename T = int64_t>
-class Matrix<N, M, T> {
+class Matrix {
  public:
   Matrix() {
     rows = N;
@@ -117,7 +117,7 @@ Matrix<N, K, T> operator*(const Matrix<N, M, T> kLhs,
   }
   return mul;
 }
-template <size_t N,typename T = int64_t>
+template <size_t N, typename T = int64_t>
 class Matrix<N, N, T> {
  public:
   Matrix() {
@@ -175,7 +175,7 @@ class Matrix<N, N, T> {
   Matrix<N, N, T> operator-(const Matrix<N, N, T>& rhs) {
     Matrix dif(*this);
     for (size_t i = 0; i < N; ++i) {
-      for (size_t j = 0; j < M; ++j) {
+      for (size_t j = 0; j < N; ++j) {
         dif[i][j] -= rhs[i][j];
       }
     }
