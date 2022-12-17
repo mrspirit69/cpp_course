@@ -1,4 +1,4 @@
-#include "BigInt.hpp"
+#include "big_integer.hpp"
 
 BigInt::BigInt() {
   this->is_negative_ = false;
@@ -36,34 +36,37 @@ void BigInt::RemoveLeadingZeros() {
   if (this->digits_.size() == 1 && this->digits_[0] == 0) this->is_negative_ = false;
 }
 
-std::ostream& operator <<(std::ostream& os, const BigInt& bi) {
-  if (bi.digits_.empty()) os << 0;
-  else {
-    if (bi.is_negative_) os << '-';
-    os << bi.digits_.back();
-    char old_fill = os.fill('0');
-    for (long long i = static_cast<long long>(bi.digits_.size()) - 2; i >= 0; --i) os << std::setw(kMagicNumb) << bi.digits_[i];
-    os.fill(old_fill);
+std::ostream& operator <<(std::ostream& out, const BigInt& bi) {
+  if (bi.digits_.empty()) {
+    out << 0;
+  } else {
+    if (bi.is_negative_) {
+      out << '-';
+    }
+    out << bi.digits_.back();
+    char old_fill = out.fill('0');
+    for (long long i = static_cast<long long>(bi.digits_.size()) - 2; i >= 0; --i) {
+      out << std::setw(kMagicNumb) << bi.digits_[i];
+    }
+    out.fill(old_fill);
   }
-
-  return os;
+  return out;
 }
 
 bool operator ==(const BigInt& left, const BigInt& right) {
   if (left.is_negative_ != right.is_negative_) return false;
   if (left.digits_.empty()) {
-    if (right.digits_.empty() || (right.digits_.size() == 1 && right.digits_[0] == 0)) return true;
-    else return false;
+    return (right.digits_.empty() || (right.digits_.size() == 1 && right.digits_[0] == 0));
   }
 
   if (right.digits_.empty()) {
-    if (left.digits_.size() == 1 && left.digits_[0] == 0) return true;
-    else return false;
+    return (left.digits_.size() == 1 && left.digits_[0] == 0);
   }
 
   if (left.digits_.size() != right.digits_.size()) return false;
-  for (size_t i = 0; i < left.digits_.size(); ++i) if (left.digits_[i] != right.digits_[i]) return false;
-
+  for (size_t i = 0; i < left.digits_.size(); ++i) {
+    if (left.digits_[i] != right.digits_[i]) { return false; }
+  }
   return true;
 }
 
@@ -145,37 +148,6 @@ BigInt::operator std::string() const {
   return ss.str();
 }
 
-// преобразует signed int к BigInt
-BigInt::BigInt(signed int i) {
-  if (i < 0) this->is_negative_ = true;
-  else this->is_negative_ = false;
-  this->digits_.push_back(std::abs(i) % BigInt::kBase);
-  i /= BigInt::kBase;
-  if (i != 0) this->digits_.push_back(std::abs(i));
-}
-
-// преобразует unsigned int к BigInt
-BigInt::BigInt(unsigned int i) {
-  this->digits_.push_back(i % BigInt::kBase);
-  i /= BigInt::kBase;
-  if (i != 0) this->digits_.push_back(i);
-}
-
-// преобразует signed long к BigInt
-BigInt::BigInt(signed long l) {
-  if (l < 0) this->is_negative_ = true;
-  else this->is_negative_ = false;
-  this->digits_.push_back(std::abs(l) % BigInt::kBase);
-  l /= BigInt::kBase;
-  if (l != 0) this->digits_.push_back(std::abs(l));
-}
-
-BigInt::BigInt(unsigned long l) {
-  this->digits_.push_back(l % BigInt::kBase);
-  l /= BigInt::kBase;
-  if (l != 0) this->digits_.push_back(l);
-}
-
 BigInt::BigInt(signed long long l) {
   if (l < 0) { this->is_negative_ = true; l = -l; }
   else this->is_negative_ = false;
@@ -185,13 +157,6 @@ BigInt::BigInt(signed long long l) {
   } while (l != 0);
 }
 
-BigInt::BigInt(unsigned long long l) {
-  this->is_negative_ = false;
-  do {
-    this->digits_.push_back(l % BigInt::kBase);
-    l /= BigInt::kBase;
-  } while (l != 0);
-}
 
 const BigInt BigInt::operator ++(int) {
   *this += 1;
@@ -260,27 +225,27 @@ void BigInt::ShiftRight() {
 
 const BigInt operator /(const BigInt& left, const BigInt& right) {
   if (right == 0) throw BigInt::divide_by_zero();
-  BigInt b = right;
-  b.is_negative_ = false;
+  BigInt big = right;
+  big.is_negative_ = false;
   BigInt result, current;
   result.digits_.resize(left.digits_.size());
   for (long long i = static_cast<long long>(left.digits_.size()) - 1; i >= 0; --i) {
     current.ShiftRight();
     current.digits_[0] = left.digits_[i];
     current.RemoveLeadingZeros();
-    int x = 0, l = 0, r = BigInt::kBase;
-    while (l <= r) {
-      int m = (l + r) / 2;
-      BigInt t = b * m;
+    int find = 0, lend = 0, rend = BigInt::kBase;
+    while (lend <= rend) {
+      int mid = (lend + rend) / 2;
+      BigInt ost = big * mid;
       if (t <= current) {
-        x = m;
-        l = m + 1;
+        find = mid;
+        lend = mid + 1;
       }
-      else r = m - 1;
+      else rend = mid - 1;
     }
 
-    result.digits_[i] = x;
-    current = current - b * x;
+    result.digits_[i] = find;
+    current = current - big * find;
   }
 
   result.is_negative_ = left.is_negative_ != right.is_negative_;
