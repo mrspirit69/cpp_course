@@ -8,7 +8,7 @@
 template <size_t N, size_t M, typename T = int64_t>
 class Matrix {
  public:
-  Matrix() : rows(N), cols(M) {
+  Matrix() : rows_(N), cols_(M) {
     mat.resize(N);
     for (size_t i = 0; i < N; ++i) {
       mat[i].resize(M);
@@ -19,7 +19,7 @@ class Matrix {
       }
     }
   }
-  Matrix(const std::vector<std::vector<T> > v_mat) {
+  Matrix(const std::vector<std::vector<T> > kVMat) {
     mat.resize(N);
     for (size_t i = 0; i < N; ++i) {
       mat[i].resize(M);
@@ -113,8 +113,8 @@ class Matrix {
   }
  private:
   std::vector<std::vector<T>> mat;
-  size_t rows;
-  size_t cols;
+  size_t rows_;
+  size_t cols_;
 };
 template <size_t N, size_t M, size_t K, typename T = int64_t>
 Matrix<N, K, T> operator*(const Matrix<N, M, T> kLhs,
@@ -133,8 +133,8 @@ template <size_t N, typename T>
 class Matrix<N, N, T> {
  public:
   Matrix() {
-    rows = N;
-    cols = N;
+    rows_ = N;
+    cols_ = N;
     mat.resize(N);
     for (size_t i = 0; i < N; ++i) {
       mat[i].resize(N);
@@ -238,8 +238,8 @@ class Matrix<N, N, T> {
     return mtx;
   }
   std::vector<std::vector<T>> mat;
-  size_t rows;
-  size_t cols;
+  size_t rows_;
+  size_t cols_;
   T Trace() {
     T sum = 0;
     for (size_t i = 0; i < N; ++i) {
