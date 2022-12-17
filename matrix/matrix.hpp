@@ -135,35 +135,35 @@ class Matrix<N, N, T> {
   Matrix() {
     rows = N;
     cols = N;
-    mat_.resize(N);
+    mat.resize(N);
     for (size_t i = 0; i < N; ++i) {
-      mat_[i].resize(N);
+      mat[i].resize(N);
     }
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < N; ++j) {
-        mat_[i][j] = T();
+        mat[i][j] = T();
       }
     }
   }
   Matrix(const std::vector<std::vector<T>>& v_mat) {
-    mat_.resize(N);
+    mat.resize(N);
     for (size_t i = 0; i < N; ++i) {
-      mat_[i].resize(N);
+      mat[i].resize(N);
     }
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < N; ++j) {
-        mat_[i][j] = v_mat[i][j];
+        mat[i][j] = v_mat[i][j];
       }
     }
   }
   Matrix(T elem) {
-    mat_.resize(N);
+    mat.resize(N);
     for (size_t i = 0; i < N; ++i) {
-      mat_[i].resize(N);
+      mat[i].resize(N);
     }
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < N; ++j) {
-        mat_[i][j] = elem;
+        mat[i][j] = elem;
       }
     }
   }
@@ -171,7 +171,7 @@ class Matrix<N, N, T> {
     Matrix<N, N, T> new_mtx;
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < N; ++j) {
-        new_mtx(i, j) = mat_[i][j] * kElem;
+        new_mtx(i, j) = mat[i][j] * kElem;
       }
     }
     return new_mtx;
@@ -179,7 +179,7 @@ class Matrix<N, N, T> {
   Matrix<N, N, T> operator+=(const Matrix<N, N, T>& rhs) {
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < N; ++j) {
-        mat_[i][j] += rhs(i, j);
+        mat[i][j] += rhs(i, j);
       }
     }
     return *this;
@@ -196,7 +196,7 @@ class Matrix<N, N, T> {
   Matrix<N, N, T> operator-=(const Matrix<N, N, T>& rhs) {
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < N; ++j) {
-        mat_[i][j] -= rhs(i, j);
+        mat[i][j] -= rhs(i, j);
       }
     }
     return *this;
@@ -221,23 +221,23 @@ class Matrix<N, N, T> {
     return true;
   }
   T& operator()(const unsigned& row, const unsigned& col) {
-    return mat_[row][col];
+    return mat[row][col];
   }
   const T& operator()(const unsigned& row, const unsigned& col) const {
-    return mat_[row][col];
+    return mat[row][col];
   }
-  T& operator[](const unsigned int kIndex) { return mat_[kIndex]; }
-  const T& operator[](const unsigned int kIndex) const { return mat_[kIndex]; }
+  T& operator[](const unsigned int kIndex) { return mat[kIndex]; }
+  const T& operator[](const unsigned int kIndex) const { return mat[kIndex]; }
   Matrix<N, N, T> Transposed() {
     Matrix mtx;
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < N; ++j) {
-        mtx(i, j) = mat_[j][i];
+        mtx(i, j) = mat[j][i];
       }
     }
     return mtx;
   }
-  std::vector<std::vector<T>> mat_;
+  std::vector<std::vector<T>> mat;
   size_t rows;
   size_t cols;
   T Trace() {
