@@ -61,7 +61,7 @@ bool operator==(const BigInt& left, const BigInt& right) {
 
 BigInt BigInt::operator-() const {
   BigInt copy(*this);
-  BigInt minus = '-1';
+  BigInt minus = "-1";
   return copy * minus;
 }
 
