@@ -101,13 +101,17 @@ class Matrix {
     return mat_[row][col];
   }
   Matrix<N, M, T> Transposed() {
-    Matrix<M, N, T> mtx;
+    std::vector<std::vector<T>> vec;
+    vec.resize(M);
+    for (size_t i = 0; i < M; ++i) {
+      vec[i].resize(N);
+    }
     for (size_t i = 0; i < M; ++i) {
       for (size_t j = 0; j < N; ++j) {
-        mtx(i, j) = mat_[j][i];
+        vec[i][j] = mat_[j][i];
       }
     }
-    return mtx;
+    return vec;
   }
 
  private:
