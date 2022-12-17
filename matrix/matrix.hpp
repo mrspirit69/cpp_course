@@ -100,18 +100,14 @@ class Matrix {
   const T& operator()(const unsigned& row, const unsigned& col) const {
     return mat_[row][col];
   }
-  Matrix<N, M, T> Transposed() {
-    std::vector<std::vector<T>> vec;
-    vec.resize(M);
-    for (size_t i = 0; i < M; ++i) {
-      vec[i].resize(N);
-    }
+  Matrix<M, N, T> Transposed() {
+    Matrix<M, N, T> mtx;
     for (size_t i = 0; i < M; ++i) {
       for (size_t j = 0; j < N; ++j) {
-        vec[i][j] = mat_[j][i];
+        mtx(i, j) = mat_[j][i];
       }
     }
-    return vec;
+    return mtx;
   }
 
  private:
