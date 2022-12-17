@@ -5,7 +5,7 @@
 #include <vector>
 
 template <size_t N, size_t M, typename T>
-class Matrix {
+class Matrix<N, M, T> {
  public:
   Matrix() {
     rows = N;
