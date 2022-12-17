@@ -1,6 +1,7 @@
 #pragma once
 
 #include <algorithm>
+#include <cmath>
 #include <vector>
 
 template <size_t N, size_t M, typename T = int64_t>
@@ -99,13 +100,6 @@ class Matrix {
     }
     return mtx;
   }
-  Matrix<N, N, T> Trace() {
-    T sum = 0;
-    for (size_t i = 0; i < N; ++i) {
-      sum += mat[i][i];
-    }
-    return sum;
-  }
   std::vector<std::vector<T>> mat;
   size_t rows;
   size_t cols;
@@ -122,4 +116,12 @@ Matrix<N, K, T> operator*(const Matrix<N, M, T> kLhs,
     }
   }
   return mul;
+}
+template <size_t N, N, typename T = int64_t>
+T Trace() {
+  T sum = 0;
+  for (size_t i = 0; i < N; ++i) {
+    sum += mat[i][i];
+  }
+  return sum;
 }
