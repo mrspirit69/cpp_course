@@ -117,7 +117,7 @@ Matrix<N, K, T> operator*(const Matrix<N, M, T> kLhs,
   }
   return mul;
 }
-template <size_t N, typename T = int64_t>
+template <size_t N, typename T>
 class Matrix<N, N, T> {
  public:
   Matrix() {
