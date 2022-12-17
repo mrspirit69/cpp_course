@@ -83,6 +83,16 @@ class Matrix {
     }
     return sum;
   }
+  Matrix<N, M, T> operator==(const Matrix<N, M, T>& rhs) {
+    for (size_t i = 0; i < N; ++i) {
+      for (size_t j = 0; j < M; ++j) {
+        if (mat[i][j] != rhs[i][j]) {
+          return false;
+        }
+      }
+    }
+    return true;
+  }
   T& operator()(const unsigned& row, const unsigned& col) {
     return mat[row][col];
   }
@@ -197,6 +207,16 @@ class Matrix<N, N, T> {
       }
     }
     return sum;
+  }
+  Matrix<N, N, T> operator==(const Matrix<N, N, T>& rhs) {
+    for (size_t i = 0; i < N; ++i) {
+      for (size_t j = 0; j < N; ++j) {
+        if (mat[i][j] != rhs[i][j]) {
+          return false;
+        }
+      }
+    }
+    return true;
   }
   T& operator()(const unsigned& row, const unsigned& col) {
     return mat[row][col];
