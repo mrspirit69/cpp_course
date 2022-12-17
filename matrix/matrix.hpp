@@ -136,7 +136,7 @@ class Matrix<N, N, T> {
   Matrix(const std::vector<std::vector<T>>& v_mat) {
     mat.resize(N);
     for (size_t i = 0; i < N; ++i) {
-      mat[i].resize(M);
+      mat[i].resize(N);
     }
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < N; ++j) {
@@ -155,7 +155,7 @@ class Matrix<N, N, T> {
       }
     }
   }
-  Matrix<N, M, T> operator*(const T kElem) {
+  Matrix<N, N, T> operator*(const T kElem) {
     Matrix new_mtx(0);
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < N; ++j) {
@@ -192,7 +192,7 @@ class Matrix<N, N, T> {
   Matrix<N, N, T> operator+(const Matrix<N, N, T>& rhs) {
     Matrix sum(*this);
     for (size_t i = 0; i < N; ++i) {
-      for (size_t j = 0; j < M; ++j) {
+      for (size_t j = 0; j < N; ++j) {
         sum[i][j] += rhs[i][j];
       }
     }
@@ -207,7 +207,7 @@ class Matrix<N, N, T> {
   Matrix<N, N, T> Transposed() {
     Matrix mtx;
     for (size_t i = 0; i < N; ++i) {
-      for (size_t j = 0; j < M; ++j) {
+      for (size_t j = 0; j < N; ++j) {
         mtx[i][j] = mat[j][i];
       }
     }
