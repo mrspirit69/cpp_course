@@ -111,7 +111,7 @@ class Matrix {
     }
     return mtx;
   }
-  
+
  private:
   std::vector<std::vector<T>> mat_;
   size_t rows_;
