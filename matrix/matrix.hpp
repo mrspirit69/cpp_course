@@ -100,7 +100,7 @@ class Matrix {
   const T& operator()(const unsigned& row, const unsigned& col) const {
     return mat_[row][col];
   }
-  Matrix<M, N, T> Transposed() {
+  Matrix<N, M, T> Transposed() {
     Matrix mtx;
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
