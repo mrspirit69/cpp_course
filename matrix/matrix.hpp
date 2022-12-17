@@ -213,7 +213,7 @@ class Matrix<N, N, T> {
   Matrix<N, N, T> operator==(const Matrix<N, N, T>& rhs) {
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < N; ++j) {
-        if (mat_[i][j] != rhs(i, j)) {
+        if (mat[i][j] != rhs(i, j)) {
           return false;
         }
       }
@@ -243,7 +243,7 @@ class Matrix<N, N, T> {
   T Trace() {
     T sum = 0;
     for (size_t i = 0; i < N; ++i) {
-      sum += mat_[i][i];
+      sum += mat[i][i];
     }
   }
 };
