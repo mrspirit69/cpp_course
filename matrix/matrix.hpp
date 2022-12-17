@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <iostream>
 #include <vector>
 
 template <size_t N, size_t M, typename T = int64_t>
@@ -18,7 +19,7 @@ class Matrix {
       }
     }
   }
-  Matrix(const std::vector<std::vector<T>>& v_mat) {
+  Matrix(const std::vector<std::vector<T> > v_mat) {
     mat.resize(N);
     for (size_t i = 0; i < N; ++i) {
       mat[i].resize(M);
@@ -44,7 +45,7 @@ class Matrix {
     Matrix<N, M, T> new_mtx;
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
-        new_mtx[i][j] = mat[i][j] * kElem;
+        new_mtx(i, j) = mat[i][j] * kElem;
       }
     }
     return new_mtx;
@@ -110,6 +111,7 @@ class Matrix {
     }
     return mtx;
   }
+ private:
   std::vector<std::vector<T>> mat;
   size_t rows;
   size_t cols;
