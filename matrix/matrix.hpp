@@ -105,10 +105,10 @@ class Matrix {
 };
 template<size_t N, size_t M, size_t K, typename T = int64_t>
 Matrix<N, K, T> operator*(const Matrix<N, M, T> kLhs, const Matrix<M, K, T>& rhs) {
-  Matrix mul;
+  Matrix<N, K, T> mul;
   for (size_t i = 0; i < N; ++i) {
-    for (size_t j = 0; j < M; ++j) {
-      for (size_t iterator = 0; iterator < K; ++iterator) {
+    for (size_t j = 0; j < K; ++j) {
+      for (size_t iterator = 0; iterator < M; ++iterator) {
         mul[i][j] += kLhs[i][iterator] * rhs[iterator][j];
       }
     }
