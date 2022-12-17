@@ -17,7 +17,6 @@ class BigInt {
   void ShiftRight();
 
  public:
-
   BigInt();
   BigInt(std::string);
   BigInt(int64_t);
