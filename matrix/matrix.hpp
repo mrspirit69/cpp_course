@@ -115,7 +115,7 @@ Matrix<N, K, T> operator*(const Matrix<N, M, T> kLhs, const Matrix<M, K, T>& rhs
   }
   return mul;
 }
-template<size_t N, size_t N, typename T = int64_t>
+template<size_t N, N, typename T = int64_t>
   Matrix<N, N, T> Trace() {
       T sum = 0;
       for (size_t i = 0; i < N; ++i) {
