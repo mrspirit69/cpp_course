@@ -41,7 +41,7 @@ bool operator==(const BigInt& left, const BigInt& right) {
   }
   if (left.digits_.empty()) {
     return (right.digits_.empty() ||
-               (right.digits_.size() == 1 && right.digits_[0] == 0));
+            (right.digits_.size() == 1 && right.digits_[0] == 0));
   }
 
   if (right.digits_.empty()) {
