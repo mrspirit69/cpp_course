@@ -20,7 +20,7 @@ class BigInt {
 
   BigInt();
   BigInt(std::string);
-  BigInt(signed long long);
+  BigInt(int64_t);
 
   friend std::ostream& operator<<(std::ostream&, const BigInt&);
   friend std::istream& operator>>(std::istream&, BigInt&);
