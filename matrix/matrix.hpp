@@ -101,7 +101,7 @@ class Matrix {
     return mat_[row][col];
   }
   Matrix<N, M, T> Transposed() {
-    Matrix mtx;
+    Matrix<M, N, T> mtx;
     for (size_t i = 0; i < N; ++i) {
       for (size_t j = 0; j < M; ++j) {
         mtx(i, j) = mat_[j][i];
