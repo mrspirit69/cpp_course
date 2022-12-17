@@ -5,11 +5,9 @@
 #include <vector>
 
 template <size_t N, size_t M, typename T>
-class Matrix<N, M, T> {
+class Matrix {
  public:
-  Matrix() {
-    rows = N;
-    cols = M;
+  Matrix() : rows(N), cols(M) {
     mat.resize(N);
     for (size_t i = 0; i < N; ++i) {
       mat[i].resize(M);
