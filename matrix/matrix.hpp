@@ -216,10 +216,10 @@ class Matrix<N, N, T> {
   std::vector<std::vector<T>> mat;
   size_t rows;
   size_t cols;
-T Trace() {
-  T sum = 0;
-  for (size_t i = 0; i < N; ++i) {
-    sum += mat[i][i];
+  T Trace() {
+    T sum = 0;
+    for (size_t i = 0; i < N; ++i) {
+      sum += mat[i][i];
+    }
   }
-}
 };
