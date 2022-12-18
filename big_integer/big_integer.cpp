@@ -27,7 +27,7 @@ BigInt::BigInt(int64_t num) {
     }
   }
   for (size_t i = 0; i < digits.size() / 2; ++i) {
-    swap(digits[i], digits[digits.size() - i]);
+    std::swap(digits[i], digits[digits.size() - i]);
   }
 }
 
