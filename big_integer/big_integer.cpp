@@ -57,20 +57,20 @@ bool operator==(const BigInt& left, const BigInt& right) {
   if (left.is_negative != right.is_negative) {
     return false;
   }
-  if (left.digits.empty()) {
-    return (right.digits.empty() ||
-            (right.digits.size() == 1 && right.digits[0] == 0));
+  if (left.digits_.empty()) {
+    return (right.digits_.empty() ||
+        (right.digits_.size() == 1 && right.digits_[0] == 0));
   }
 
-  if (right.digits.empty()) {
-    return (left.digits.size() == 1 && left.digits[0] == 0);
+  if (right.digits_.empty()) {
+    return (left.digits_.size() == 1 && left.digits_[0] == 0);
   }
 
-  if (left.digits.size() != right.digits.size()) {
+  if (left.digits_.size() != right.digits_.size()) {
     return false;
   }
-  for (size_t i = 0; i < left.digits.size(); ++i) {
-    if (left.digits[i] != right.digits[i]) {
+  for (size_t i = 0; i < left.digits_.size(); ++i) {
+    if (left.digits_[i] != right.digits_[i]) {
       return false;
     }
   }
@@ -84,9 +84,8 @@ BigInt& BigInt::operator-() {
   return *this;
 }
 
-bool operator<(const BigInt& val1, const BigInt& val2) {
-  BigInt left = val1;
-  BigInt right = val2;
+
+bool operator<(const BigInt& left, const BigInt& right) {
   if (left == right) {
     return false;
   }
@@ -99,12 +98,12 @@ bool operator<(const BigInt& val1, const BigInt& val2) {
   if (right.is_negative) {
     return false;
   }
-  if (left.digits.size() != right.digits.size()) {
-    return left.digits.size() < right.digits.size();
+  if (left.digits_.size() != right.digits_.size()) {
+    return left.digits_.size() < right.digits_.size();
   }
-  for (long long i = left.digits.size() - 1; i >= 0; --i) {
-    if (left.digits[i] != right.digits[i]) {
-      return left.digits[i] < right.digits[i];
+  for (long long i = left.digits_.size() - 1; i >= 0; --i) {
+    if (left.digits_[i] != right.digits_[i]) {
+      return left.digits_[i] < right.digits_[i];
     }
   }
   return false;
@@ -125,6 +124,7 @@ bool operator>(const BigInt& left, const BigInt& right) {
 bool operator>=(const BigInt& left, const BigInt& right) {
   return !(left < right);
 }
+
 
 BigInt operator+(BigInt left, const BigInt& val) {
   BigInt right = val;
