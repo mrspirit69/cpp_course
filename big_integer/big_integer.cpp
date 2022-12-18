@@ -85,7 +85,9 @@ BigInt& BigInt::operator-() {
 }
 
 
-bool operator<(const BigInt& left, const BigInt& right) {
+bool operator<(const BigInt& val1, const BigInt& val2) {
+  BigInt left = val1;
+  BigInt right = val2;
   if (left == right) {
     return false;
   }
