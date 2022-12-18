@@ -33,11 +33,14 @@ BigInt::BigInt(int64_t num) {
 
 BigInt::BigInt(std::string str) {
   size_t pos = 0;
-  if (str[0] == '-' && (str[1] == '0' || str.size() != 2)) {
+  if (str[0] == '-' && (str[1] != '0' || str.size() != 2)) {
     is_negative = true;
     ++pos;
   } else {
     is_negative = false;
+    if (str[1] == '0' && str.size() == 2) {
+      ++pos;
+    }
   }
   for (size_t i = pos; i < str.size(); ++i) {
     digits.push_back(str[i] - '0');
