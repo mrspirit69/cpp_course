@@ -4,11 +4,11 @@ BigInt::BigInt() { this->is_negative = false; }
 
 BigInt::BigInt(int64_t num) {
   if (num == 0) {
-    num.is_negative = false;
+    is_negative = false;
     digits.push_back(0);
   }
   if (num < 0) {
-    num.is_negative = true;
+    is_negative = true;
     ++num;
     num = -num;
   }
@@ -17,7 +17,7 @@ BigInt::BigInt(int64_t num) {
     num /= kMagicTen;
   }
   int count = 0;
-  if (num.is_negative) {
+  if (is_negative) {
     while (digits[count] == kMagicNine && count < digits.size()) {
       digits[count] = 0;
       ++count;
@@ -32,10 +32,10 @@ BigInt::BigInt(int64_t num) {
 BigInt::BigInt(std::string str) {
   size_t pos = 0;
   if (str[0] == '-' && (str[1] == '0' || str.size() != 2)) {
-    str.is_negative = true;
+    is_negative = true;
     ++pos;
   } else {
-    str.is_negative = false;
+    is_negative = false;
   }
   for (size_t i = pos; i < str.size(); ++i) {
     digits.push_back(str[i] - '0');
@@ -75,7 +75,7 @@ bool operator==(const BigInt& left, const BigInt& right) {
   return true;
 }
 
-BigInt& BigInt::operator-() {
+BigInt& BigInt::operator-() const {
   if (*this != 0) {
     this->is_negative = this->is_negative ^ true;
   }

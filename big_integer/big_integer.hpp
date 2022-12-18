@@ -13,7 +13,7 @@ class BigInt {
   friend std::ostream& operator<<(std::ostream&, const BigInt&);
   friend std::istream& operator>>(std::istream&, BigInt&);
   operator std::string() const;
-  BigInt& operator-();
+  BigInt& operator-() const;
   BigInt operator++();
   BigInt operator++(int);
   BigInt operator--();
