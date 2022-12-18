@@ -144,8 +144,7 @@ BigInt operator+(BigInt left, const BigInt& val) {
     if (i == left.digits.size()) {
       left.digits.push_back(0);
     }
-    left.digits[i] +=
-        carry + (i < right.digits.size() ? right.digits[i] : 0);
+    left.digits[i] += carry + (i < right.digits.size() ? right.digits[i] : 0);
     carry = static_cast<int>(left.digits[i] >= BigInt::kBase);
     if (carry != 0) {
       left.digits[i] -= BigInt::kBase;
@@ -192,8 +191,7 @@ BigInt operator-(BigInt left, const BigInt& val) {
   }
   int carry = 0;
   for (size_t i = 0; i < right.digits.size() || carry != 0; ++i) {
-    left.digits[i] -=
-        carry + (i < right.digits.size() ? right.digits[i] : 0);
+    left.digits[i] -= carry + (i < right.digits.size() ? right.digits[i] : 0);
     carry = static_cast<int>(left.digits[i] < 0);
     if (carry != 0) {
       left.digits[i] += BigInt::kBase;
