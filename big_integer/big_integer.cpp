@@ -54,27 +54,7 @@ void BigInt::RemoveLeadingZeroes() {
 }
 
 bool operator==(const BigInt& left, const BigInt& right) {
-  if (left.is_negative != right.is_negative) {
-    return false;
-  }
-  if (left.digits.empty()) {
-    return (right.digits.empty() ||
-            (right.digits.size() == 1 && right.digits[0] == 0));
-  }
-
-  if (right.digits.empty()) {
-    return (left.digits.size() == 1 && left.digits[0] == 0);
-  }
-
-  if (left.digits.size() != right.digits.size()) {
-    return false;
-  }
-  for (size_t i = 0; i < left.digits.size(); ++i) {
-    if (left.digits[i] != right.digits[i]) {
-      return false;
-    }
-  }
-  return true;
+  return !((left < right) || (left > right));
 }
 
 BigInt& BigInt::operator-() {
@@ -84,30 +64,21 @@ BigInt& BigInt::operator-() {
   return *this;
 }
 
-bool operator<(const BigInt& val1, const BigInt& val2) {
-  BigInt left = val1;
-  BigInt right = val2;
-  if (left == right) {
-    return false;
+bool operator<(const BigInt& left, const BigInt& right) {
+  if (left.is_negative != right.is_negative) {
+    return right.is_negative > left.is_negative;
   }
-  if (left.is_negative) {
-    if (right.is_negative) {
-      return ((-right) < (-left));
-    }
-    return true;
+  if (left.digits.size() < right.digits.size()) {
+    return true ^ left.is_negative;
   }
-  if (right.is_negative) {
-    return false;
+  if (left.digits.size() > right.digits.size()) {
+    return false ^ left.is_negative;
   }
-  if (left.digits.size() != right.digits.size()) {
-    return left.digits.size() < right.digits.size();
-  }
-  for (long long i = left.digits.size() - 1; i >= 0; --i) {
+  for (size_t i = 0; i < left.digits.size(); ++i) {
     if (left.digits[i] != right.digits[i]) {
-      return left.digits[i] < right.digits[i];
+      return (left.digits[i] > right.digits[i]) ^ left.is_negative;
     }
   }
-  return false;
 }
 
 bool operator!=(const BigInt& left, const BigInt& right) {
@@ -119,7 +90,7 @@ bool operator<=(const BigInt& left, const BigInt& right) {
 }
 
 bool operator>(const BigInt& left, const BigInt& right) {
-  return !(left <= right);
+  return (right < left);
 }
 
 bool operator>=(const BigInt& left, const BigInt& right) {
