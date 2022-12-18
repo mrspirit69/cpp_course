@@ -59,7 +59,7 @@ bool operator==(const BigInt& left, const BigInt& right) {
 
 BigInt& BigInt::operator-() {
   if (*this != 0) {
-    this->is_negative = this->is_negative ^ true;
+    this->is_negative = (this->is_negative != true);
   }
   return *this;
 }
@@ -70,14 +70,14 @@ bool operator<(const BigInt& left, const BigInt& right) {
             static_cast<int>(left.is_negative));
   }
   if (left.digits.size() < right.digits.size()) {
-    return true ^ left.is_negative;
+    return true != left.is_negative;
   }
   if (left.digits.size() > right.digits.size()) {
-    return false ^ left.is_negative;
+    return false != left.is_negative;
   }
   for (size_t i = 0; i < left.digits.size(); ++i) {
     if (left.digits[i] != right.digits[i]) {
-      return (left.digits[i] > right.digits[i]) ^ left.is_negative;
+      return (left.digits[i] > right.digits[i]) != left.is_negative;
     }
   }
   return false;
