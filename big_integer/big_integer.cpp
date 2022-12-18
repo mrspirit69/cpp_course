@@ -59,7 +59,7 @@ bool operator==(const BigInt& left, const BigInt& right) {
   }
   if (left.digits.empty()) {
     return (right.digits.empty() ||
-        (right.digits.size() == 1 && right.digits[0] == 0));
+            (right.digits.size() == 1 && right.digits[0] == 0));
   }
 
   if (right.digits.empty()) {
@@ -213,9 +213,9 @@ BigInt operator*(const BigInt& left, const BigInt& right) {
     int carry = 0;
     for (size_t j = 0; j < right.digits.size() || carry != 0; ++j) {
       long long cur = result.digits[i + j] +
-          left.digits[i] * 1LL *
-              (j < right.digits.size() ? right.digits[j] : 0) +
-          carry;
+                      left.digits[i] * 1LL *
+                          (j < right.digits.size() ? right.digits[j] : 0) +
+                      carry;
       result.digits[i + j] = static_cast<int>(cur % BigInt::kBase);
       carry = static_cast<int>(cur / BigInt::kBase);
     }
