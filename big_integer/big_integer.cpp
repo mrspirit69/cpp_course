@@ -76,7 +76,7 @@ bool operator<(const BigInt& left, const BigInt& right) {
   }
   for (size_t i = 0; i < left.digits.size(); ++i) {
     if (left.digits[i] != right.digits[i]) {
-      return (left.digits[i] > right.digits[i]) != left.is_negative;
+      return (left.digits[i] > right.digits[i]) == left.is_negative;
     }
   }
   return false;
@@ -292,12 +292,4 @@ std::istream& operator>>(std::istream& input, BigInt& big) {
   big = big_tmp;
 
   return input;
-}
-
-int main() {
-  BigInt a(1);
-  BigInt b(5);
-  if(a<b)
-    std::cout<<12324;
-
 }
