@@ -41,9 +41,9 @@ class BigInt {
 
   static const int kMagicTen = 10;
 
-  std::vector<int> digits_;
+  std::vector<int> digits;
 
-  bool is_negative_;
+  bool is_negative;
 
   void RemoveLeadingZeroes();
   void ShiftRight();

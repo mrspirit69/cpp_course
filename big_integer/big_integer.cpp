@@ -1,74 +1,74 @@
 #include "big_integer.hpp"
 
-BigInt::BigInt() { this->is_negative_ = false; }
+BigInt::BigInt() { this->is_negative = false; }
 
 BigInt::BigInt(int64_t num) {
   if (num == 0) {
-    num.is_negative_ = false;
-    digits_.push_back(0);
+    num.is_negative = false;
+    digits.push_back(0);
   }
   if (num < 0) {
-    num.is_negative_ = true;
+    num.is_negative = true;
     ++num;
     num = -num;
   }
   while (num > 0) {
-    digits_.push_back(num % kMagicTen);
+    digits.push_back(num % kMagicTen);
     num /= kMagicTen;
   }
   int count = 0;
-  if (num.is_negative_) {
-    while (digits_[count] == kMagicNine && count < digits_.size()) {
-      digits_[count] = 0;
+  if (num.is_negative) {
+    while (digits[count] == kMagicNine && count < digits.size()) {
+      digits[count] = 0;
       ++count;
     }
-    if (count == digits_.size()) {
-      digits_.push_back(1);
+    if (count == digits.size()) {
+      digits.push_back(1);
     }
   }
-  reverse(digits_.begin(), digits_.end());
+  reverse(digits.begin(), digits.end());
 }
 
 BigInt::BigInt(std::string str) {
   size_t pos = 0;
   if (str[0] == '-' && (str[1] == '0' || str.size() != 2)) {
-    str.is_negative_ = true;
+    str.is_negative = true;
     ++pos;
   } else {
-    str.is_negative_ = false;
+    str.is_negative = false;
   }
   for (size_t i = pos; i < str.size(); ++i) {
-    digits_.push_back(str[i] - '0');
+    digits.push_back(str[i] - '0');
   }
 }
 
 void BigInt::RemoveLeadingZeroes() {
-  while (this->digits_.size() > 1 && this->digits_.back() == 0) {
-    this->digits_.pop_back();
+  while (this->digits.size() > 1 && this->digits.back() == 0) {
+    this->digits.pop_back();
   }
-  if (this->digits_.size() == 1 && this->digits_[0] == 0) {
-    this->is_negative_ = false;
+  if (this->digits.size() == 1 && this->digits[0] == 0) {
+    this->is_negative = false;
   }
 }
 
 bool operator==(const BigInt& left, const BigInt& right) {
-  if (left.is_negative_ != right.is_negative_) {
+  if (left.is_negative != right.is_negative) {
     return false;
   }
-  if (left.digits_.empty()) {
-    return (right.digits_.empty() ||
-        (right.digits_.size() == 1 && right.digits_[0] == 0));
+  if (left.digits.empty()) {
+    return (right.digits.empty() ||
+        (right.digits.size() == 1 && right.digits[0] == 0));
   }
 
-  if (right.digits_.empty()) {
-    return (left.digits_.size() == 1 && left.digits_[0] == 0);
+  if (right.digits.empty()) {
+    return (left.digits.size() == 1 && left.digits[0] == 0);
   }
 
-  if (left.digits_.size() != right.digits_.size()) {
+  if (left.digits.size() != right.digits.size()) {
     return false;
   }
-  for (size_t i = 0; i < left.digits_.size(); ++i) {
-    if (left.digits_[i] != right.digits_[i]) {
+  for (size_t i = 0; i < left.digits.size(); ++i) {
+    if (left.digits[i] != right.digits[i]) {
       return false;
     }
   }
@@ -77,7 +77,7 @@ bool operator==(const BigInt& left, const BigInt& right) {
 
 BigInt& BigInt::operator-() {
   if (*this != 0) {
-    this->is_negative_ = this->is_negative_ ^ true;
+    this->is_negative = this->is_negative ^ true;
   }
   return *this;
 }
@@ -86,21 +86,21 @@ bool operator<(const BigInt& left, const BigInt& right) {
   if (left == right) {
     return false;
   }
-  if (left.is_negative_) {
-    if (right.is_negative_) {
+  if (left.is_negative) {
+    if (right.is_negative) {
       return ((-right) < (-left));
     }
     return true;
   }
-  if (right.is_negative_) {
+  if (right.is_negative) {
     return false;
   }
-  if (left.digits_.size() != right.digits_.size()) {
-    return left.digits_.size() < right.digits_.size();
+  if (left.digits.size() != right.digits.size()) {
+    return left.digits.size() < right.digits.size();
   }
-  for (long long i = left.digits_.size() - 1; i >= 0; --i) {
-    if (left.digits_[i] != right.digits_[i]) {
-      return left.digits_[i] < right.digits_[i];
+  for (long long i = left.digits.size() - 1; i >= 0; --i) {
+    if (left.digits[i] != right.digits[i]) {
+      return left.digits[i] < right.digits[i];
     }
   }
   return false;
@@ -123,27 +123,27 @@ bool operator>=(const BigInt& left, const BigInt& right) {
 }
 
 BigInt operator+(BigInt left, const BigInt& right) {
-  if (left.is_negative_) {
-    if (right.is_negative_) {
+  if (left.is_negative) {
+    if (right.is_negative) {
       return -(-left + (-right));
     }
     return right - (-left);
   }
-  if (right.is_negative_) {
+  if (right.is_negative) {
     return left - (-right);
   }
   int carry = 0;
   for (size_t i = 0;
-       i < std::max(left.digits_.size(), right.digits_.size()) || carry != 0;
+       i < std::max(left.digits.size(), right.digits.size()) || carry != 0;
        ++i) {
-    if (i == left.digits_.size()) {
-      left.digits_.push_back(0);
+    if (i == left.digits.size()) {
+      left.digits.push_back(0);
     }
-    left.digits_[i] +=
-        carry + (i < right.digits_.size() ? right.digits_[i] : 0);
-    carry = static_cast<int>(left.digits_[i] >= BigInt::kBase);
+    left.digits[i] +=
+        carry + (i < right.digits.size() ? right.digits[i] : 0);
+    carry = static_cast<int>(left.digits[i] >= BigInt::kBase);
     if (carry != 0) {
-      left.digits_[i] -= BigInt::kBase;
+      left.digits[i] -= BigInt::kBase;
     }
   }
 
@@ -175,22 +175,22 @@ BigInt BigInt::operator--(int) {
 }
 
 BigInt operator-(BigInt left, const BigInt& right) {
-  if (right.is_negative_) {
+  if (right.is_negative) {
     return left + (-right);
   }
-  if (left.is_negative_) {
+  if (left.is_negative) {
     return -(-left + right);
   }
   if (left < right) {
     return -(right - left);
   }
   int carry = 0;
-  for (size_t i = 0; i < right.digits_.size() || carry != 0; ++i) {
-    left.digits_[i] -=
-        carry + (i < right.digits_.size() ? right.digits_[i] : 0);
-    carry = static_cast<int>(left.digits_[i] < 0);
+  for (size_t i = 0; i < right.digits.size() || carry != 0; ++i) {
+    left.digits[i] -=
+        carry + (i < right.digits.size() ? right.digits[i] : 0);
+    carry = static_cast<int>(left.digits[i] < 0);
     if (carry != 0) {
-      left.digits_[i] += BigInt::kBase;
+      left.digits[i] += BigInt::kBase;
     }
   }
 
@@ -204,20 +204,20 @@ BigInt& BigInt::operator-=(const BigInt& value) {
 
 BigInt operator*(const BigInt& left, const BigInt& right) {
   BigInt result;
-  result.digits_.resize(left.digits_.size() + right.digits_.size());
-  for (size_t i = 0; i < left.digits_.size(); ++i) {
+  result.digits.resize(left.digits.size() + right.digits.size());
+  for (size_t i = 0; i < left.digits.size(); ++i) {
     int carry = 0;
-    for (size_t j = 0; j < right.digits_.size() || carry != 0; ++j) {
-      long long cur = result.digits_[i + j] +
-          left.digits_[i] * 1LL *
-              (j < right.digits_.size() ? right.digits_[j] : 0) +
+    for (size_t j = 0; j < right.digits.size() || carry != 0; ++j) {
+      long long cur = result.digits[i + j] +
+          left.digits[i] * 1LL *
+              (j < right.digits.size() ? right.digits[j] : 0) +
           carry;
-      result.digits_[i + j] = static_cast<int>(cur % BigInt::kBase);
+      result.digits[i + j] = static_cast<int>(cur % BigInt::kBase);
       carry = static_cast<int>(cur / BigInt::kBase);
     }
   }
 
-  result.is_negative_ = left.is_negative_ != right.is_negative_;
+  result.is_negative = left.is_negative != right.is_negative;
   result.RemoveLeadingZeroes();
   return result;
 }
@@ -227,26 +227,26 @@ BigInt& BigInt::operator*=(const BigInt& value) {
 }
 
 void BigInt::ShiftRight() {
-  if (this->digits_.empty()) {
-    this->digits_.push_back(0);
+  if (this->digits.empty()) {
+    this->digits.push_back(0);
     return;
   }
-  this->digits_.push_back(this->digits_[this->digits_.size() - 1]);
-  for (size_t i = this->digits_.size() - 2; i > 0; --i) {
-    this->digits_[i] = this->digits_[i - 1];
+  this->digits.push_back(this->digits[this->digits.size() - 1]);
+  for (size_t i = this->digits.size() - 2; i > 0; --i) {
+    this->digits[i] = this->digits[i - 1];
   }
-  this->digits_[0] = 0;
+  this->digits[0] = 0;
 }
 
 BigInt operator/(const BigInt& left, const BigInt& right) {
   BigInt result;
   BigInt current;
   BigInt val = right;
-  val.is_negative_ = false;
-  result.digits_.resize(left.digits_.size());
-  for (int i = static_cast<long long>(left.digits_.size()) - 1; i >= 0; --i) {
+  val.is_negative = false;
+  result.digits.resize(left.digits.size());
+  for (int i = static_cast<long long>(left.digits.size()) - 1; i >= 0; --i) {
     current.ShiftRight();
-    current.digits_[0] = left.digits_[i];
+    current.digits[0] = left.digits[i];
     current.RemoveLeadingZeroes();
     int del = 0;
     int lend = 0;
@@ -261,10 +261,10 @@ BigInt operator/(const BigInt& left, const BigInt& right) {
         rend = mid - 1;
       }
     }
-    result.digits_[i] = del;
+    result.digits[i] = del;
     current = current - val * del;
   }
-  result.is_negative_ = (left.is_negative_ != right.is_negative_);
+  result.is_negative = (left.is_negative != right.is_negative);
   result.RemoveLeadingZeroes();
   return result;
 }
@@ -275,7 +275,7 @@ BigInt& BigInt::operator/=(const BigInt& value) {
 
 BigInt operator%(const BigInt& left, const BigInt& right) {
   BigInt result = left - (left / right) * right;
-  if (result.is_negative_) {
+  if (result.is_negative) {
     result += right;
   }
   return result;
@@ -288,19 +288,19 @@ BigInt& BigInt::operator%=(const BigInt& value) {
 std::ostream& operator<<(std::ostream& output, const BigInt& big) {
   BigInt tmp(big);
   tmp.RemoveLeadingZeroes();
-  if (tmp.digits_.empty()) {
+  if (tmp.digits.empty()) {
     output << 0;
   } else {
-    if (tmp.digits_.size() == 1 && tmp.digits_[0] == 0) {
+    if (tmp.digits.size() == 1 && tmp.digits[0] == 0) {
       output << 0;
     } else {
-      if (tmp.is_negative_) {
+      if (tmp.is_negative) {
         output << '-';
       }
-      output << tmp.digits_.back();
+      output << tmp.digits.back();
       char old_fill = output.fill('0');
-      for (int i = static_cast<int>(tmp.digits_.size()) - 2; i >= 0; --i) {
-        output << std::setw(BigInt::kMagicNine) << tmp.digits_[i];
+      for (int i = static_cast<int>(tmp.digits.size()) - 2; i >= 0; --i) {
+        output << std::setw(BigInt::kMagicNine) << tmp.digits[i];
       }
       output.fill(old_fill);
     }
