@@ -3,14 +3,14 @@
 BigInt::BigInt() { this->is_negative = false; }
 
 BigInt::BigInt(int64_t num) {
-  if (num == 0) {
-    is_negative = false;
-    digits.push_back(0);
-  }
+  is_negative = false;
   if (num < 0) {
     is_negative = true;
     ++num;
     num = -num;
+  }
+  if (num == 0) {
+    digits.push_back(0);
   }
   while (num > 0) {
     digits.push_back(num % kMagicTen);
@@ -292,4 +292,12 @@ std::istream& operator>>(std::istream& input, BigInt& big) {
   big = big_tmp;
 
   return input;
+}
+
+int main() {
+  BigInt a(1);
+  BigInt b(5);
+  if(a<b)
+    std::cout<<12324;
+
 }
