@@ -80,6 +80,7 @@ bool operator<(const BigInt& left, const BigInt& right) {
       return (left.digits[i] > right.digits[i]) ^ left.is_negative;
     }
   }
+  return false;
 }
 
 bool operator!=(const BigInt& left, const BigInt& right) {
