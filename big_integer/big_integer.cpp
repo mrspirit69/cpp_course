@@ -59,7 +59,7 @@ bool operator==(const BigInt& left, const BigInt& right) {
   }
   if (left.digits.empty()) {
     return (right.digits.empty() ||
-        (right.digits.size() == 1 && right.digits[0] == 0));
+            (right.digits.size() == 1 && right.digits[0] == 0));
   }
 
   if (right.digits.empty()) {
@@ -83,7 +83,6 @@ BigInt& BigInt::operator-() {
   }
   return *this;
 }
-
 
 bool operator<(const BigInt& val1, const BigInt& val2) {
   BigInt left = val1;
@@ -126,7 +125,6 @@ bool operator>(const BigInt& left, const BigInt& right) {
 bool operator>=(const BigInt& left, const BigInt& right) {
   return !(left < right);
 }
-
 
 BigInt operator+(BigInt left, const BigInt& val) {
   BigInt right = val;
