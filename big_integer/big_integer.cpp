@@ -75,7 +75,7 @@ bool operator==(const BigInt& left, const BigInt& right) {
   return true;
 }
 
-BigInt& BigInt::operator-() const {
+BigInt& BigInt::operator-() {
   if (*this != 0) {
     this->is_negative = this->is_negative ^ true;
   }
