@@ -5,17 +5,6 @@
 #include <vector>
 
 class BigInt {
-  static const int kBase = 1000000000;
-
-  static const int kMagicNumb = 9;
-
-  std::vector<int> digits_;
-
-  bool is_negative_;
-
-  void RemoveLeadingZeroes();
-  void ShiftRight();
-
  public:
   BigInt();
   BigInt(std::string);
@@ -24,8 +13,7 @@ class BigInt {
   friend std::ostream& operator<<(std::ostream&, const BigInt&);
   friend std::istream& operator>>(std::istream&, BigInt&);
   operator std::string() const;
-  BigInt operator+() const;
-  BigInt operator-() const;
+  BigInt& operator-();
   BigInt operator++();
   BigInt operator++(int);
   BigInt operator--();
@@ -46,4 +34,17 @@ class BigInt {
   BigInt& operator/=(const BigInt&);
   friend BigInt operator%(const BigInt&, const BigInt&);
   BigInt& operator%=(const BigInt&);
+
+  static const int kBase = 1000000000;
+
+  static const int kMagicNine = 9;
+
+  static const int kMagicTen = 10;
+
+  std::vector<int> digits_;
+
+  bool is_negative_;
+
+  void RemoveLeadingZeroes();
+  void ShiftRight();
 };
