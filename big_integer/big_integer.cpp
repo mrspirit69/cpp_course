@@ -84,7 +84,9 @@ BigInt& BigInt::operator-() {
   return *this;
 }
 
-bool operator<(const BigInt& left, const BigInt& right) {
+bool operator<(const BigInt& val1, const BigInt& val2) {
+  BigInt left = val1;
+  BigInt right = val2;
   if (left == right) {
     return false;
   }
@@ -124,7 +126,8 @@ bool operator>=(const BigInt& left, const BigInt& right) {
   return !(left < right);
 }
 
-BigInt operator+(BigInt left, const BigInt& right) {
+BigInt operator+(BigInt left, const BigInt& val) {
+  BigInt right = val;
   if (left.is_negative) {
     if (right.is_negative) {
       return -(-left + (-right));
@@ -176,7 +179,8 @@ BigInt BigInt::operator--(int) {
   return *this + 1;
 }
 
-BigInt operator-(BigInt left, const BigInt& right) {
+BigInt operator-(BigInt left, const BigInt& val) {
+  BigInt right = val;
   if (right.is_negative) {
     return left + (-right);
   }
