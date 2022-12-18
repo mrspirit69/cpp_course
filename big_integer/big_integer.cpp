@@ -66,7 +66,7 @@ BigInt& BigInt::operator-() {
 
 bool operator<(const BigInt& left, const BigInt& right) {
   if (left.is_negative != right.is_negative) {
-    return (true ^ left.is_negative);
+    return left.is_negative ^ true;
   }
   if (left.digits.size() < right.digits.size()) {
     return !left.is_negative;
