@@ -24,9 +24,8 @@ BigInt::BigInt(int64_t num) {
     }
     if (count == digits.size()) {
       digits.push_back(1);
-    }
-    if (count == 0) {
-      ++digits[digits.size()];
+    } else {
+      ++digits[count];
     }
   }
   for (size_t i = 0; i < digits.size() / 2; ++i) {
