@@ -6,7 +6,6 @@ BigInt::BigInt() {
 }
 
 BigInt::BigInt(int64_t num) {
-  is_negative = false;
   if (num < 0) {
     is_negative = true;
     ++num;
@@ -22,19 +21,18 @@ BigInt::BigInt(int64_t num) {
   size_t count = 0;
   if (is_negative) {
     while (digits[count] == kMagicNine && count < digits.size()) {
-      digits[count] = 0;
-      ++count;
+      digits[count++] = 0;
       if (count == digits.size()) {
         digits.push_back(1);
         break;
       }
     }
-    if (count < digits.size() {
+    if (count < digits.size()) {
       ++digits[count];
     }
   }
   for (size_t i = 0; i < digits.size() / 2; ++i) {
-    std::swap(digits[i], didgits[digits.size() - 1 - i]);
+    std::swap(digits[i], digits[digits.size() - 1 - i]);
   }
 }
 
