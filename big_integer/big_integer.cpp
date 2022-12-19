@@ -266,7 +266,7 @@ std::ostream& operator<<(std::ostream& output, const BigInt& big) {
   if (big.is_negative) {
     output << "-";
   }
-  for (size_t i = 0; i < big.digits.size(); ++i) {
+  for (int i = big.digits.size() - 1; i >= 0; --i) {
     output << big.digits[i];
   }
   return output;
