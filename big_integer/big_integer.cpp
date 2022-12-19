@@ -40,7 +40,7 @@ BigInt::BigInt(std::string str) {
     ++pos;
   } else {
     is_negative = false;
-    if (str[1] == '0' && str.size() == 2) {
+    if (str.size() == 2 && str[1] == '0') {
       ++pos;
     }
   }
@@ -79,7 +79,7 @@ bool operator<(const BigInt& left, const BigInt& right) {
   if (left.digits.size() > right.digits.size()) {
     return left.is_negative;
   }
-  for (int i = left.digits.size() - 1; i >= 0; --i) {
+  for (size_t i = 0; i < min(left.digits.size(), right.digits.size()); ++i) {
     if (left.digits[i] != right.digits[i]) {
       return (left.digits[i] > right.digits[i]) == left.is_negative;
     }
