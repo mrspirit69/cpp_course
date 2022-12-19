@@ -270,6 +270,7 @@ std::ostream& operator<<(std::ostream& output, const BigInt& big) {
   for (size_t i = 0; i < big.digits.size(); ++i) {
     output << big.digits[i];
   }
+  return output;
 }
 
 std::istream& operator>>(std::istream& input, BigInt& big) {
