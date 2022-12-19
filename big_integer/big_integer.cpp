@@ -1,6 +1,9 @@
 #include "big_integer.hpp"
 
-BigInt::BigInt() { this->is_negative = false; }
+BigInt::BigInt() {
+  this->is_negative = false;
+  digits.resize(0);
+}
 
 BigInt::BigInt(int64_t num) {
   is_negative = false;
