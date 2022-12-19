@@ -34,7 +34,7 @@ BigInt::BigInt(int64_t num) {
 }
 
 BigInt::BigInt(std::string str) {
-  size_t pos = 0;
+  int pos = 0;
   if (str[0] == '-') {
     is_negative = true;
     if (str[1] == '0') {
