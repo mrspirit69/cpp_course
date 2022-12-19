@@ -25,14 +25,12 @@ BigInt::BigInt(int64_t num) {
     if (count == digits.size()) {
       digits.push_back(1);
     }
-  }
-  for (size_t i = 0; i < digits.size() / 2; ++i) {
-    if (i != digits.size() - 1 - i) {
-      std::swap(digits[i], digits[digits.size() - 1 - i]);
+    if (count == 0) {
+      ++digits[digits.size()];
     }
   }
-  if (count == 0) {
-    ++digits[0];
+  for (size_t i = 0; i < digits.size() / 2; ++i) {
+    std::swap(digits[i], digits[digits.size() - 1 - i]);
   }
 }
 
