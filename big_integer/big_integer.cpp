@@ -176,7 +176,7 @@ BigInt& BigInt::operator-=(const BigInt& value) {
     *this += -dif;
   }
   RemoveLeadingZeroes();
-  return *this
+  return *this;
 }
 
 BigInt operator*(const BigInt& left, const BigInt& right) {
