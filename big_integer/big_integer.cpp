@@ -18,7 +18,7 @@ BigInt::BigInt(int64_t num) {
   }
   size_t count = 0;
   if (is_negative) {
-    while (digits[count] == kMagicNine && count < digits.size()) {
+    while ((digits[count] == kMagicNine) && (count < digits.size())) {
       digits[count] = 0;
       ++count;
     }
@@ -27,6 +27,9 @@ BigInt::BigInt(int64_t num) {
     } else {
       ++digits[count];
     }
+  }
+  for (size_t i = 0; i < digits.size() / 2; ++i) {
+    std::swap(digits[i], digits[digits.size() - 1 - i]);
   }
 }
 
