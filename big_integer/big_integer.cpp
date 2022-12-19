@@ -7,7 +7,7 @@ BigInt::BigInt(int64_t num) {
   if (num < 0) {
     is_negative = true;
     ++num;
-    num *= (-1);
+    num = -num;
   }
   if (num == 0) {
     digits.push_back(0);
@@ -16,8 +16,8 @@ BigInt::BigInt(int64_t num) {
     digits.push_back(num % kMagicTen);
     num /= kMagicTen;
   }
-  size_t count = 0;
   if (is_negative) {
+    size_t count = 0;
     while ((digits[count] == kMagicNine) && (count < digits.size())) {
       digits[count] = 0;
       ++count;
