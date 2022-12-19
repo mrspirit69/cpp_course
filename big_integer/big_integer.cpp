@@ -7,7 +7,7 @@ BigInt::BigInt(int64_t num) {
   if (num < 0) {
     is_negative = true;
     ++num;
-    num = -num;
+    num *= (-1);
   }
   if (num == 0) {
     digits.push_back(0);
