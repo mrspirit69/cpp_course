@@ -37,7 +37,7 @@ BigInt::BigInt(std::string str) {
   size_t pos = 0;
   if (str[0] == '-') {
     is_negative = true;
-    if (str[1] == 0) {
+    if (str[1] == '0') {
       is_negative = false;
     }
     ++pos;
