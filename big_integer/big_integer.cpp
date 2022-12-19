@@ -31,9 +31,6 @@ BigInt::BigInt(int64_t num) {
       ++digits[count];
     }
   }
-  for (size_t i = 0; i < digits.size() / 2; ++i) {
-    std::swap(digits[i], digits[digits.size() - 1 - i]);
-  }
 }
 
 BigInt::BigInt(std::string str) {
@@ -47,7 +44,7 @@ BigInt::BigInt(std::string str) {
   } else {
     is_negative = false;
   }
-  for (size_t i = pos; i < str.size(); ++i) {
+  for (int i = str.size() - 1; i >= pos; --i) {
     digits.push_back(str[i] - '0');
   }
 }
@@ -82,7 +79,7 @@ bool operator<(const BigInt& left, const BigInt& right) {
   if (left.digits.size() > right.digits.size()) {
     return left.is_negative;
   }
-  for (size_t i = 0; i < left.digits.size(); ++i) {
+  for (int i = left.digits.size() - 1; i >= 0; --i) {
     if (left.digits[i] != right.digits[i]) {
       return (left.digits[i] > right.digits[i]) == left.is_negative;
     }
@@ -107,35 +104,36 @@ bool operator>=(const BigInt& left, const BigInt& right) {
 }
 
 BigInt operator+(BigInt left, const BigInt& val) {
-  BigInt right = val;
-  if (left.is_negative) {
-    if (right.is_negative) {
-      return -(-left + (-right));
-    }
-    return right - (-left);
-  }
-  if (right.is_negative) {
-    return left - (-right);
-  }
-  int carry = 0;
-  for (size_t i = 0;
-       i < std::max(left.digits.size(), right.digits.size()) || carry != 0;
-       ++i) {
-    if (i == left.digits.size()) {
-      left.digits.push_back(0);
-    }
-    left.digits[i] += carry + (i < right.digits.size() ? right.digits[i] : 0);
-    carry = static_cast<int>(left.digits[i] >= BigInt::kBase);
-    if (carry != 0) {
-      left.digits[i] -= BigInt::kBase;
-    }
-  }
-
-  return left;
+  BigInt sum = left;
+  sum += val;
+  return sum;
 }
 
-BigInt& BigInt::operator+=(const BigInt& value) {
-  return *this = (*this + value);
+BigInt& BigInt::operator+=(const BigInt& summand) {
+  BigInt value = summand;
+  if (this->is_negative == value.is_negative) {
+    if (this->digits.size() < value.digits.size()) {
+      for(size_t i = 0; i < value.digits.size() - this->digits.size(); ++i) {
+        this->digits.push_back('0');
+      }
+    } else {
+      for (size_t i = 0; i < this->digits.size() - value.digits.size(); ++i) {
+        value.digits.push_back('0');
+      }
+    }
+    int carry = 0;
+    for (size_t i = 0; i < this->digits.size(); ++i) {
+      this->digits[i] += value.digits[i] + carry;
+      carry = this->digits[i] / kMagicTen;
+      this->digits[i] %= kMagicTen;
+    }
+    if (carry == 1) {
+      this->digits.push_back('1');
+    }
+  } else {
+    *this -= -(value);
+  }
+  return *this;
 }
 
 BigInt BigInt::operator++() { return (*this += 1); }
@@ -153,31 +151,32 @@ BigInt BigInt::operator--(int) {
 }
 
 BigInt operator-(BigInt left, const BigInt& val) {
-  BigInt right = val;
-  if (right.is_negative) {
-    return left + (-right);
-  }
-  if (left.is_negative) {
-    return -(-left + right);
-  }
-  if (left < right) {
-    return -(right - left);
-  }
-  int carry = 0;
-  for (size_t i = 0; i < right.digits.size() || carry != 0; ++i) {
-    left.digits[i] -= carry + (i < right.digits.size() ? right.digits[i] : 0);
-    carry = static_cast<int>(left.digits[i] < 0);
-    if (carry != 0) {
-      left.digits[i] += BigInt::kBase;
-    }
-  }
-
-  left.RemoveLeadingZeroes();
-  return left;
+  BigInt dif = left;
+  dif -= val;
+  return dif;
 }
 
 BigInt& BigInt::operator-=(const BigInt& value) {
-  return *this = (*this - value);
+  BigInt dif = value;
+  if (this->is_negative == value.is_negative) {
+    if ((*this < value && !this->is_negative) || (*this > value && this->is_negative)) {
+      dif = *this;
+      *this = value;
+      this->is_negative = !this->is_negative;
+    }
+    for (size_t i = 0; i < value.digits.size(); ++i) {
+      if (this->digits[i] < value.digits[i]) {
+        --this->digits[i + 1];
+        this->digits[i] -= (value.digits[i] - 10);
+      } else {
+        this->digits[i] -= value.digits[i];
+      }
+    }
+  } else {
+    *this += -dif;
+  }
+  RemoveLeadingZeroes();
+  return *this
 }
 
 BigInt operator*(const BigInt& left, const BigInt& right) {
