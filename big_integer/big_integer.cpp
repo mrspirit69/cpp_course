@@ -167,7 +167,7 @@ BigInt& BigInt::operator-=(const BigInt& value) {
     for (size_t i = 0; i < value.digits.size(); ++i) {
       if (this->digits[i] < value.digits[i]) {
         --this->digits[i + 1];
-        this->digits[i] -= (value.digits[i] - 10);
+        this->digits[i] -= (value.digits[i] - kMagicTen);
       } else {
         this->digits[i] -= value.digits[i];
       }
