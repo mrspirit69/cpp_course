@@ -79,7 +79,7 @@ bool operator<(const BigInt& left, const BigInt& right) {
   if (left.digits.size() > right.digits.size()) {
     return left.is_negative;
   }
-  for (size_t i = 0; i < min(left.digits.size(), right.digits.size()); ++i) {
+  for (size_t i = left.digits.size() - 1; i >= 0; --i) {
     if (left.digits[i] != right.digits[i]) {
       return (left.digits[i] > right.digits[i]) == left.is_negative;
     }
