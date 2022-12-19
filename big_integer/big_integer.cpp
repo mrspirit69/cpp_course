@@ -24,12 +24,17 @@ BigInt::BigInt(int64_t num) {
     while (digits[count] == kMagicNine && count < digits.size()) {
       digits[count] = 0;
       ++count;
+      if (count == digits.size()) {
+        digits.push_back(1);
+        break;
+      }
     }
-    if (count == digits.size()) {
-      digits.push_back(1);
-    } else {
+    if (count < digits.size() {
       ++digits[count];
     }
+  }
+  for (size_t i = 0; i < digits.size() / 2; ++i) {
+    std::swap(digits[i], didgits[digits.size() - 1 - i]);
   }
 }
 
