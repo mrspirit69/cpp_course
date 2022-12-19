@@ -69,9 +69,7 @@ BigInt& BigInt::operator-() {
   return *this;
 }
 
-bool operator<(const BigInt& left, const BigInt& right) {
-  return false;
-}
+bool operator<(const BigInt& left, const BigInt& right) { return false; }
 
 bool operator!=(const BigInt& left, const BigInt& right) {
   return !(left == right);
