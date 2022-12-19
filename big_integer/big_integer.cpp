@@ -37,6 +37,9 @@ BigInt::BigInt(std::string str) {
   size_t pos = 0;
   if (str[0] == '-') {
     is_negative = true;
+    if (str[1] == '0') {
+      is_negative = true;
+    }
     ++pos;
   } else {
     is_negative = false;
@@ -67,23 +70,6 @@ BigInt& BigInt::operator-() {
 }
 
 bool operator<(const BigInt& left, const BigInt& right) {
-  if (left.is_negative != right.is_negative) {
-    return left.is_negative;
-  }
-  if (left.digits.size() < right.digits.size()) {
-    return !left.is_negative;
-  }
-  if (left.digits.size() > right.digits.size()) {
-    return left.is_negative;
-  }
-  for (size_t i = 0; i < left.digits.size(); ++i) {
-    if (left.digits[i] > right.digits[i]) {
-      return left.is_negative;
-    }
-    if (left.digits[i] < right.digits[i]) {
-      return !left.is_negative;
-    }
-  }
   return false;
 }
 
