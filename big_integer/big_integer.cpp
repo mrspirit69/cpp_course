@@ -137,12 +137,6 @@ BigInt& BigInt::operator+=(const BigInt& value) {
 
 BigInt BigInt::operator++() { return (*this += 1); }
 
-BigInt::operator std::string() const {
-  std::stringstream stroka;
-  stroka << *this;
-  return stroka.str();
-}
-
 BigInt BigInt::operator++(int) {
   *this += 1;
   return *this - 1;
