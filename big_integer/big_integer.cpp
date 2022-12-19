@@ -113,7 +113,7 @@ BigInt& BigInt::operator+=(const BigInt& summand) {
   BigInt value = summand;
   if (this->is_negative == value.is_negative) {
     if (this->digits.size() < value.digits.size()) {
-      for(size_t i = 0; i < value.digits.size() - this->digits.size(); ++i) {
+      for (size_t i = 0; i < value.digits.size() - this->digits.size(); ++i) {
         this->digits.push_back('0');
       }
     } else {
@@ -159,7 +159,8 @@ BigInt operator-(BigInt left, const BigInt& val) {
 BigInt& BigInt::operator-=(const BigInt& value) {
   BigInt dif = value;
   if (this->is_negative == value.is_negative) {
-    if ((*this < value && !this->is_negative) || (*this > value && this->is_negative)) {
+    if ((*this < value && !this->is_negative) ||
+        (*this > value && this->is_negative)) {
       dif = *this;
       *this = value;
       this->is_negative = !this->is_negative;
