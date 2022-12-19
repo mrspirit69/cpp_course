@@ -29,6 +29,9 @@ BigInt::BigInt(int64_t num) {
   for (size_t i = 0; i < digits.size() / 2; ++i) {
     std::swap(digits[i], digits[digits.size() - 1 - i]);
   }
+  if (count == 0) {
+    ++digits[0];
+  }
 }
 
 BigInt::BigInt(std::string str) {
