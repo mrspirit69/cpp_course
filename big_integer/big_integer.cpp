@@ -114,11 +114,11 @@ BigInt& BigInt::operator+=(const BigInt& summand) {
   if (this->is_negative == value.is_negative) {
     if (this->digits.size() < value.digits.size()) {
       for (size_t i = 0; i < value.digits.size() - this->digits.size(); ++i) {
-        this->digits.push_back('0');
+        this->digits.push_back(0);
       }
     } else {
       for (size_t i = 0; i < this->digits.size() - value.digits.size(); ++i) {
-        value.digits.push_back('0');
+        value.digits.push_back(0);
       }
     }
     int carry = 0;
@@ -128,7 +128,7 @@ BigInt& BigInt::operator+=(const BigInt& summand) {
       this->digits[i] %= kMagicTen;
     }
     if (carry == 1) {
-      this->digits.push_back('1');
+      this->digits.push_back(1);
     }
   } else {
     *this -= -(value);
