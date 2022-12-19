@@ -42,7 +42,7 @@ class BigInt {
 
   std::vector<int> digits;
 
-  bool is_negative;
+  bool is_negative = false;
 
   void RemoveLeadingZeroes();
   void ShiftRight();
