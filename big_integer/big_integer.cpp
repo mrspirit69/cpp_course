@@ -264,34 +264,18 @@ BigInt& BigInt::operator%=(const BigInt& value) {
 }
 
 std::ostream& operator<<(std::ostream& output, const BigInt& big) {
-  BigInt tmp(big);
-  tmp.RemoveLeadingZeroes();
-  if (tmp.digits.empty()) {
-    output << 0;
-  } else {
-    if (tmp.digits.size() == 1 && tmp.digits[0] == 0) {
-      output << 0;
-    } else {
-      if (tmp.is_negative) {
-        output << '-';
-      }
-      output << tmp.digits.back();
-      char old_fill = output.fill('0');
-      for (int i = static_cast<int>(tmp.digits.size()) - 2; i >= 0; --i) {
-        output << std::setw(BigInt::kMagicNine) << tmp.digits[i];
-      }
-      output.fill(old_fill);
-    }
+  if (big.is_negative) {
+    output << "-";
   }
-  return output;
+  for (size_t i = 0; i < big.digits.size(); ++i) {
+    output << big.digits[i];
+  }
 }
 
 std::istream& operator>>(std::istream& input, BigInt& big) {
   std::string tmp;
   input >> tmp;
-
   BigInt big_tmp(tmp);
   big = big_tmp;
-
   return input;
 }
