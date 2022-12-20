@@ -26,7 +26,7 @@ class BigInt {
   friend BigInt operator+(BigInt, const BigInt&);
   BigInt& operator+=(BigInt);
   friend BigInt operator-(BigInt, const BigInt&);
-  BigInt& operator-=(const BigInt&);
+  BigInt& operator-=(BigInt);
   friend BigInt operator*(const BigInt&, const BigInt&);
   BigInt& operator*=(const BigInt&);
   friend BigInt operator/(const BigInt&, const BigInt&);

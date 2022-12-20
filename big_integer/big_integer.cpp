@@ -155,25 +155,25 @@ BigInt operator-(BigInt left, const BigInt& val) {
   return dif;
 }
 
-BigInt& BigInt::operator-=(const BigInt& value) {
-  BigInt dif = value;
+BigInt& BigInt::operator-=(BigInt value) {
   if (this->is_negative == value.is_negative) {
     if ((*this < value && !this->is_negative) ||
         (*this > value && this->is_negative)) {
-      dif = *this;
-      *this = value;
+      BigInt dif = value;
+      value = *this;
+      *this = dif;
       this->is_negative = !this->is_negative;
     }
-    for (size_t i = 0; i < dif.digits.size(); ++i) {
-      if (this->digits[i] < dif.digits[i]) {
+    for (size_t i = 0; i < value.digits.size(); ++i) {
+      if (this->digits[i] < value.digits[i]) {
         --this->digits[i + 1];
-        this->digits[i] -= (dif.digits[i] - kMagicTen);
+        this->digits[i] -= (value.digits[i] - kMagicTen);
       } else {
-        this->digits[i] -= dif.digits[i];
+        this->digits[i] -= value.digits[i];
       }
     }
   } else {
-    *this += -dif;
+    *this += -value;
   }
   RemoveLeadingZeroes();
   return *this;
