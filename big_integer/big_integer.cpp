@@ -133,7 +133,10 @@ BigInt& BigInt::operator+=(const BigInt& summand) {
   return *this;
 }
 
-BigInt BigInt::operator++() { return (*this += 1); }
+BigInt BigInt::operator++() {
+  BigInt tmp = *this;
+  return (tmp += 1);
+}
 
 BigInt BigInt::operator++(int) {
   BigInt tmp = *this;
@@ -141,7 +144,10 @@ BigInt BigInt::operator++(int) {
   return (tmp - 1);
 }
 
-BigInt BigInt::operator--() { return (*this -= 1); }
+BigInt BigInt::operator--() {
+  BigInt tmp = *this;
+  return (tmp -= 1);
+}
 
 BigInt BigInt::operator--(int) {
   BigInt tmp = *this;
