@@ -103,7 +103,7 @@ bool operator>=(const BigInt& left, const BigInt& right) {
   return !(left < right);
 }
 
-BigInt operator+(BigInt left, const BigInt& val) {
+BigInt BigInt::operator+(BigInt left, const BigInt& val) {
   left += val;
   return left;
 }
@@ -148,7 +148,7 @@ BigInt BigInt::operator--(int) {
   return *this + 1;
 }
 
-BigInt operator-(BigInt left, const BigInt& val) {
+BigInt BigInt::operator-(BigInt left, const BigInt& val) {
   left -= val;
   return left;
 }
@@ -177,7 +177,7 @@ BigInt BigInt::operator-=(BigInt value) {
   return *this;
 }
 
-BigInt operator*(const BigInt& left, const BigInt& right) {
+BigInt BigInt::operator*(const BigInt& left, const BigInt& right) {
   BigInt result;
   result.digits.resize(left.digits.size() + right.digits.size());
   for (size_t i = 0; i < left.digits.size(); ++i) {
@@ -213,7 +213,7 @@ void BigInt::ShiftRight() {
   this->digits[0] = 0;
 }
 
-BigInt operator/(const BigInt& left, const BigInt& right) {
+BigInt BigInt::operator/(const BigInt& left, const BigInt& right) {
   BigInt result;
   BigInt current;
   BigInt val = right;
@@ -248,7 +248,7 @@ BigInt& BigInt::operator/=(const BigInt& value) {
   return *this = (*this / value);
 }
 
-BigInt operator%(const BigInt& left, const BigInt& right) {
+BigInt BigInt::operator%(const BigInt& left, const BigInt& right) {
   BigInt result = left - (left / right) * right;
   if (result.is_negative) {
     result += right;
