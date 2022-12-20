@@ -215,7 +215,8 @@ void BigInt::ShiftRight() {
   this->digits[0] = 0;
 }
 
-BigInt BigInt::operator/(const BigInt& left, const BigInt& right) {
+BigInt BigInt::operator/(const BigInt& right) {
+  BigINt left = *this;
   BigInt result;
   BigInt current;
   BigInt val = right;
@@ -250,8 +251,8 @@ BigInt& BigInt::operator/=(const BigInt& value) {
   return *this = (*this / value);
 }
 
-BigInt BigInt::operator%(const BigInt& left, const BigInt& right) {
-  BigInt result = left - (left / right) * right;
+BigInt BigInt::operator%(const BigInt& right) {
+  BigInt result = *this - (*this / right) * right;
   if (result.is_negative) {
     result += right;
   }

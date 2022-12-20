@@ -29,9 +29,9 @@ class BigInt {
   BigInt operator-=(BigInt);
   BigInt operator*(const BigInt&, const BigInt&);
   BigInt& operator*=(const BigInt&);
-  BigInt operator/(const BigInt&, const BigInt&);
+  BigInt operator/(const BigInt&);
   BigInt& operator/=(const BigInt&);
-  BigInt operator%(const BigInt&, const BigInt&);
+  BigInt operator%(const BigInt&);
   BigInt& operator%=(const BigInt&);
 
   static const int kBase = 1000000000;
