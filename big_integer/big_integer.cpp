@@ -137,14 +137,14 @@ BigInt BigInt::operator++() { return (*this += 1); }
 
 BigInt BigInt::operator++(int) {
   *this += 1;
-  return *this - 1;
+  return (*this - 1);
 }
 
-BigInt BigInt::operator--() { return *this -= 1; }
+BigInt BigInt::operator--() { return (*this -= 1); }
 
 BigInt BigInt::operator--(int) {
   *this -= 1;
-  return *this + 1;
+  return (*this + 1);
 }
 
 BigInt operator-(BigInt left, const BigInt& val) {
@@ -154,6 +154,11 @@ BigInt operator-(BigInt left, const BigInt& val) {
 
 BigInt& BigInt::operator-=(const BigInt& value) {
   BigInt dif = value;
+  if (this->digits.size() > dif.digits.size()) {
+    for (size_t i = 0; i < this->digits.size() - value.digits.size(); ++i) {
+      dif.digits.push_back(0);
+    }
+  }
   if (this->is_negative == value.is_negative) {
     if ((*this < value && !this->is_negative) ||
         (*this > value && this->is_negative)) {
