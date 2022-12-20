@@ -14,9 +14,9 @@ class BigInt {
   friend std::istream& operator>>(std::istream&, BigInt&);
   BigInt& operator-();
   BigInt operator++();
-  BigInt operator++(int64_t);
+  BigInt operator++(int);
   BigInt operator--();
-  BigInt operator--(int64_t);
+  BigInt operator--(int);
   friend bool operator==(const BigInt&, const BigInt&);
   friend bool operator<(const BigInt&, const BigInt&);
   friend bool operator!=(const BigInt&, const BigInt&);
