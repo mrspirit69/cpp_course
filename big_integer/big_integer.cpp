@@ -259,9 +259,6 @@ BigInt& BigInt::operator/=(const BigInt& value) {
 
 BigInt operator%(const BigInt& left, const BigInt& right) {
   BigInt result = left - (left / right) * right;
-  if (result.is_negative) {
-    result += right;
-  }
   return result;
 }
 
