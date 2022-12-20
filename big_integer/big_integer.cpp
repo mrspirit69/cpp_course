@@ -135,14 +135,14 @@ BigInt& BigInt::operator+=(const BigInt& summand) {
 
 BigInt BigInt::operator++() { return (*this += 1); }
 
-BigInt BigInt::operator++(int) {
+BigInt BigInt::operator++(int64_t) {
   *this += 1;
   return *this - 1;
 }
 
 BigInt BigInt::operator--() { return *this -= 1; }
 
-BigInt BigInt::operator--(int) {
+BigInt BigInt::operator--(int64_t) {
   *this -= 1;
   return *this + 1;
 }
