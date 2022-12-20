@@ -103,9 +103,7 @@ bool operator>=(const BigInt& left, const BigInt& right) {
   return !(left < right);
 }
 
-BigInt operator+(BigInt left, const BigInt& val) {
-  return left += val;
-}
+BigInt operator+(BigInt left, const BigInt& val) { return left += val; }
 
 BigInt& BigInt::operator+=(const BigInt& summand) {
   BigInt value = summand;
