@@ -108,7 +108,7 @@ BigInt operator+(BigInt left, const BigInt& val) {
   return left;
 }
 
-BigInt& BigInt::operator+=(BigInt value) {
+BigInt BigInt::operator+=(BigInt value) {
   if (this->is_negative == value.is_negative) {
     if (this->digits.size() < value.digits.size()) {
       for (size_t i = 0; i < value.digits.size() - this->digits.size(); ++i) {
@@ -153,7 +153,7 @@ BigInt operator-(BigInt left, const BigInt& val) {
   return left;
 }
 
-BigInt& BigInt::operator-=(BigInt value) {
+BigInt BigInt::operator-=(BigInt value) {
   if (this->is_negative == value.is_negative) {
     if ((*this < value && !this->is_negative) ||
         (*this > value && this->is_negative)) {
