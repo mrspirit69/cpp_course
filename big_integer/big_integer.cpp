@@ -138,7 +138,6 @@ BigInt BigInt::operator++() { return (*this += 1); }
 BigInt BigInt::operator++(int) {
   BigInt tmp = *this;
   tmp += 1;
-  *this = tmp;
   return (tmp - 1);
 }
 
@@ -147,7 +146,6 @@ BigInt BigInt::operator--() { return (*this -= 1); }
 BigInt BigInt::operator--(int) {
   BigInt tmp = *this;
   tmp -= 1;
-  *this = tmp;
   return (tmp + 1);
 }
 
