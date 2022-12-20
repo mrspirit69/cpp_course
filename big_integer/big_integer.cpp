@@ -103,13 +103,14 @@ bool operator>=(const BigInt& left, const BigInt& right) {
   return !(left < right);
 }
 
-BigInt BigInt::operator+(BigInt val) {
-  BigInt sum = *this;
+BigInt operator+(BigInt left, const BigInt& val) {
+  BigInt sum = left;
   sum += val;
   return sum;
 }
 
-BigInt BigInt::operator+=(BigInt value) {
+BigInt& BigInt::operator+=(const BigInt& summand) {
+  BigInt value = summand;
   if (this->is_negative == value.is_negative) {
     if (this->digits.size() < value.digits.size()) {
       for (size_t i = 0; i < value.digits.size() - this->digits.size(); ++i) {
@@ -149,47 +150,46 @@ BigInt BigInt::operator--(int) {
   return *this + 1;
 }
 
-BigInt BigInt::operator-(BigInt val) {
-  BigInt dif = *this;
+BigInt operator-(BigInt left, const BigInt& val) {
+  BigInt dif = left;
   dif -= val;
   return dif;
 }
 
-BigInt BigInt::operator-=(BigInt value) {
+BigInt& BigInt::operator-=(const BigInt& value) {
+  BigInt dif = value;
   if (this->is_negative == value.is_negative) {
     if ((*this < value && !this->is_negative) ||
         (*this > value && this->is_negative)) {
-      BigInt dif = value;
-      value = *this;
-      *this = dif;
+      dif = *this;
+      *this = value;
       this->is_negative = !this->is_negative;
     }
-    for (size_t i = 0; i < value.digits.size(); ++i) {
-      if (this->digits[i] < value.digits[i]) {
+    for (size_t i = 0; i < dif.digits.size(); ++i) {
+      if (this->digits[i] < dif.digits[i]) {
         --this->digits[i + 1];
-        this->digits[i] -= (value.digits[i] - kMagicTen);
+        this->digits[i] -= (dif.digits[i] - kMagicTen);
       } else {
-        this->digits[i] -= value.digits[i];
+        this->digits[i] -= dif.digits[i];
       }
     }
   } else {
-    *this += -value;
+    *this += -dif;
   }
   RemoveLeadingZeroes();
   return *this;
 }
 
-BigInt BigInt::operator*(const BigInt& right) {
-  BigInt left = *this;
+BigInt operator*(const BigInt& left, const BigInt& right) {
   BigInt result;
   result.digits.resize(left.digits.size() + right.digits.size());
   for (size_t i = 0; i < left.digits.size(); ++i) {
     int carry = 0;
     for (size_t j = 0; j < right.digits.size() || carry != 0; ++j) {
       long long cur = result.digits[i + j] +
-                      left.digits[i] * 1LL *
-                          (j < right.digits.size() ? right.digits[j] : 0) +
-                      carry;
+          left.digits[i] * 1LL *
+              (j < right.digits.size() ? right.digits[j] : 0) +
+          carry;
       result.digits[i + j] = static_cast<int>(cur % BigInt::kBase);
       carry = static_cast<int>(cur / BigInt::kBase);
     }
@@ -216,8 +216,7 @@ void BigInt::ShiftRight() {
   this->digits[0] = 0;
 }
 
-BigInt BigInt::operator/(const BigInt& right) {
-  BigInt left = *this;
+BigInt operator/(const BigInt& left, const BigInt& right) {
   BigInt result;
   BigInt current;
   BigInt val = right;
@@ -252,8 +251,8 @@ BigInt& BigInt::operator/=(const BigInt& value) {
   return *this = (*this / value);
 }
 
-BigInt BigInt::operator%(const BigInt& right) {
-  BigInt result = *this - (*this / right) * right;
+BigInt operator%(const BigInt& left, const BigInt& right) {
+  BigInt result = left - (left / right) * right;
   if (result.is_negative) {
     result += right;
   }
