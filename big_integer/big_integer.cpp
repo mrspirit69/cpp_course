@@ -104,9 +104,7 @@ bool operator>=(const BigInt& left, const BigInt& right) {
 }
 
 BigInt operator+(BigInt left, const BigInt& val) {
-  BigInt sum = left;
-  sum += val;
-  return sum;
+  return left += val;
 }
 
 BigInt& BigInt::operator+=(const BigInt& summand) {
@@ -151,9 +149,8 @@ BigInt BigInt::operator--(int) {
 }
 
 BigInt operator-(BigInt left, const BigInt& val) {
-  BigInt dif = left;
-  dif -= val;
-  return dif;
+  left -= val;
+  return left;
 }
 
 BigInt& BigInt::operator-=(const BigInt& value) {
