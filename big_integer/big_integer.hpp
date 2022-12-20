@@ -23,9 +23,9 @@ class BigInt {
   friend bool operator<=(const BigInt&, const BigInt&);
   friend bool operator>(const BigInt&, const BigInt&);
   friend bool operator>=(const BigInt&, const BigInt&);
-  BigInt operator+(BigInt, const BigInt&);
+  BigInt operator+(BigInt);
   BigInt operator+=(BigInt);
-  BigInt operator-(BigInt, const BigInt&);
+  BigInt operator-(BigInt);
   BigInt operator-=(BigInt);
   BigInt operator*(const BigInt&, const BigInt&);
   BigInt& operator*=(const BigInt&);
