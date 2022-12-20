@@ -178,27 +178,40 @@ BigInt& BigInt::operator-=(const BigInt& value) {
 }
 
 BigInt operator*(const BigInt& left, const BigInt& right) {
-  BigInt result;
-  result.digits.resize(left.digits.size() + right.digits.size());
-  for (size_t i = 0; i < left.digits.size(); ++i) {
-    int carry = 0;
-    for (size_t j = 0; j < right.digits.size() || carry != 0; ++j) {
-      long long cur = result.digits[i + j] +
-                      left.digits[i] * 1LL *
-                          (j < right.digits.size() ? right.digits[j] : 0) +
-                      carry;
-      result.digits[i + j] = static_cast<int>(cur % BigInt::kBase);
-      carry = static_cast<int>(cur / BigInt::kBase);
-    }
-  }
-
-  result.is_negative = left.is_negative != right.is_negative;
-  result.RemoveLeadingZeroes();
-  return result;
+  BigInt product = left;
+  product *= right;
+  return product;
 }
 
 BigInt& BigInt::operator*=(const BigInt& value) {
-  return *this = (*this * value);
+  if (value == 0 || *this == 0) {
+    *this = 0;
+  }
+  if (this->is_negative != value.is_negative) {
+    this->is_negative = true;
+  } else {
+    this->is_negative = false;
+  }
+  size_t sz_1 = this->digits.size();
+  size_t sz_2 = value.digits.size();
+  std::vector<int> vec(sz_1 + sz_2, 0);
+  for (size_t i = 0; i < sz_1; ++i) {
+    for (size_t j = 0; j < sz_2; ++j) {
+      v[i + j] += (this->digits[i]) * (value.digits[j]);
+    }
+  }
+  sz_1 += sz_2;
+  this->digits.resize(vec.size());
+  size_t some;
+  size_t tmp = 0;
+  for (size_t i = 0; i < sz_1; i++) {
+    some = temp + vec[i];
+    vec[i] = some % kMaigcTen;
+    tmp = some / kMagicTen;
+    this->digits[i] = vec[i];
+  }
+  RemoveLeadingZeroes();
+  return *this;
 }
 
 void BigInt::ShiftRight() {
