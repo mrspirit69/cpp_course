@@ -133,26 +133,22 @@ BigInt& BigInt::operator+=(const BigInt& summand) {
   return *this;
 }
 
-BigInt BigInt::operator++() {
-  BigInt unit = 1;
-  return (*this += unit);
-}
+BigInt BigInt::operator++() { return (*this += 1); }
 
 BigInt BigInt::operator++(int) {
-  BigInt unit = 1;
-  *this += unit;
-  return (*this - unit);
+  BigInt tmp = *this;
+  tmp += 1;
+  *this = tmp;
+  return (tmp - 1);
 }
 
-BigInt BigInt::operator--() {
-  BigInt unit = 1;
-  return (*this -= unit);
-}
+BigInt BigInt::operator--() { return (*this -= 1); }
 
 BigInt BigInt::operator--(int) {
-  BigInt unit = 1;
-  *this -= unit;
-  return (*this + unit);
+  BigInt tmp = *this;
+  tmp -= 1;
+  *this = tmp;
+  return (tmp + 1);
 }
 
 BigInt operator-(BigInt left, const BigInt& val) {
