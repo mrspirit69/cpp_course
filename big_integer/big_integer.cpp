@@ -113,7 +113,7 @@ BigInt& BigInt::operator+=(const BigInt& summand) {
         this->digits.push_back(0);
       }
     } else {
-      for (size_t i = 0; i < this->digits.size() - value.digits.size(); ++i) {
+      for (size_t i = 0; i < this->digits.size() - summand.digits.size(); ++i) {
         value.digits.push_back(0);
       }
     }
@@ -133,26 +133,18 @@ BigInt& BigInt::operator+=(const BigInt& summand) {
   return *this;
 }
 
-BigInt BigInt::operator++() {
-  BigInt tmp = *this;
-  return (tmp += 1);
-}
+BigInt BigInt::operator++() { return (*this += 1); }
 
 BigInt BigInt::operator++(int) {
-  BigInt tmp = *this;
-  tmp += 1;
-  return (tmp - 1);
+  *this += 1;
+  return *this - 1;
 }
 
-BigInt BigInt::operator--() {
-  BigInt tmp = *this;
-  return (tmp -= 1);
-}
+BigInt BigInt::operator--() { return *this -= 1; }
 
 BigInt BigInt::operator--(int) {
-  BigInt tmp = *this;
-  tmp -= 1;
-  return (tmp + 1);
+  *this -= 1;
+  return *this + 1;
 }
 
 BigInt operator-(BigInt left, const BigInt& val) {
