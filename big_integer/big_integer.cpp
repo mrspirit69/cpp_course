@@ -187,17 +187,13 @@ BigInt& BigInt::operator*=(const BigInt& value) {
   if (value == 0 || *this == 0) {
     *this = 0;
   }
-  if (this->is_negative != value.is_negative) {
-    this->is_negative = true;
-  } else {
-    this->is_negative = false;
-  }
+  this->is_negative = !(this->is_negative == value.is_negative);
   size_t sz_1 = this->digits.size();
   size_t sz_2 = value.digits.size();
   std::vector<int> vec(sz_1 + sz_2, 0);
   for (size_t i = 0; i < sz_1; ++i) {
     for (size_t j = 0; j < sz_2; ++j) {
-      v[i + j] += (this->digits[i]) * (value.digits[j]);
+      vec[i + j] += (this->digits[i]) * (value.digits[j]);
     }
   }
   sz_1 += sz_2;
@@ -205,8 +201,8 @@ BigInt& BigInt::operator*=(const BigInt& value) {
   size_t some;
   size_t tmp = 0;
   for (size_t i = 0; i < sz_1; i++) {
-    some = temp + vec[i];
-    vec[i] = some % kMaigcTen;
+    some = tmp + vec[i];
+    vec[i] = some % kMagicTen;
     tmp = some / kMagicTen;
     this->digits[i] = vec[i];
   }
