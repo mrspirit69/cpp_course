@@ -128,7 +128,7 @@ BigInt& BigInt::operator+=(const BigInt& summand) {
     }
   } else {
     value.is_negative = this->is_negative;
-    *this -= -(value);
+    *this -= value;
   }
   return *this;
 }
@@ -171,7 +171,7 @@ BigInt& BigInt::operator-=(const BigInt& value) {
     }
   } else {
     dif.is_negative = this->is_negative;
-    *this += -dif;
+    *this += dif;
   }
   RemoveLeadingZeroes();
   return *this;
