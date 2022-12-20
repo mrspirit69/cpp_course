@@ -179,7 +179,8 @@ BigInt BigInt::operator-=(BigInt value) {
   return *this;
 }
 
-BigInt BigInt::operator*(const BigInt& left, const BigInt& right) {
+BigInt BigInt::operator*(const BigInt& right) {
+  BigInt left = *this;
   BigInt result;
   result.digits.resize(left.digits.size() + right.digits.size());
   for (size_t i = 0; i < left.digits.size(); ++i) {
@@ -216,7 +217,7 @@ void BigInt::ShiftRight() {
 }
 
 BigInt BigInt::operator/(const BigInt& right) {
-  BigINt left = *this;
+  BigInt left = *this;
   BigInt result;
   BigInt current;
   BigInt val = right;
