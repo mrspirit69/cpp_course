@@ -1,5 +1,5 @@
 #pragma once
-#inlcude <iostream>
+#include <iostream>
 
 template <typename T, typename Allocator = std::allocator<T>>
 class List {
