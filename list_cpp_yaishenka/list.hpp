@@ -39,7 +39,7 @@ class List {
   List(size_t size, const T& value);
   List(const Allocator& allocator) noexcept;
   explicit List(size_t count, const Allocator& allocator);
-  List(size_t count, const T& value, const Allocator& allocator);
+  List(size_t size, const T& value, const Allocator& allocator);
   List(std::initializer_list<T> init, const Allocator& alloc = Allocator());
   List(const List& other_list);
   ~List() noexcept;
@@ -188,7 +188,7 @@ List<T, Allocator>::List(const List& other_list)
   add_elements(other_list);
 }
 
-template <typename T, typenmae Allocator>
+template <typename T, typename Allocator>
 List<T, Allocator>::List(
     std::initializer_list<T> init, const Allocator& alloc = Allocator()) {
   try {
@@ -390,7 +390,7 @@ typename List<T, Allocator>::const_reverse_iterator List<T, Allocator>::crend() 
 }
 
 template <typename T, typename Allocator>
-template <bool is_const>
+template <bool IsConst>
 class List<T, Allocator>::CommonIterator {
  private:
   BaseNode* node_;
@@ -402,105 +402,105 @@ class List<T, Allocator>::CommonIterator {
   using value_type = T;
   using iterator_category = std::bidirectional_iterator_tag;
   using difference_type = ssize_t;
-  using reference = typename std::conditional<is_const, const T&, T&>::type;
-  using pointer = typename std::conditional<is_const, const T*, T*>::type;
+  using reference = typename std::conditional<IsConst, const T&, T&>::type;
+  using pointer = typename std::conditional<IsConst, const T*, T*>::type;
 
   operator CommonIterator<true>() const noexcept;
 
-  CommonIterator<is_const> operator--(int) noexcept;
-  CommonIterator<is_const> operator++(int) noexcept;
-  CommonIterator<is_const>& operator--() noexcept;
-  CommonIterator<is_const>& operator++() noexcept;
+  CommonIterator<IsConst> operator--(int) noexcept;
+  CommonIterator<IsConst> operator++(int) noexcept;
+  CommonIterator<IsConst>& operator--() noexcept;
+  CommonIterator<IsConst>& operator++() noexcept;
 
   reference operator*() const noexcept;
   pointer operator->() const noexcept;
 
-  bool operator==(const CommonIterator<is_const>&) const noexcept;
-  bool operator!=(const CommonIterator<is_const>&) const noexcept;
+  bool operator==(const CommonIterator<IsConst>&) const noexcept;
+  bool operator!=(const CommonIterator<IsConst>&) const noexcept;
 
   BaseNode* get_node() const noexcept;
 };
 
 template <typename T, typename Allocator>
-template <bool is_const>
-List<T, Allocator>::CommonIterator<is_const>::CommonIterator() noexcept = default;
+template <bool IsConst>
+List<T, Allocator>::CommonIterator<IsConst>::CommonIterator() noexcept = default;
 
 template <typename T, typename Allocator>
-template <bool is_const>
-List<T, Allocator>::CommonIterator<is_const>::CommonIterator(BaseNode* node) noexcept
+template <bool IsConst>
+List<T, Allocator>::CommonIterator<IsConst>::CommonIterator(BaseNode* node) noexcept
     : node_(node) {}
 
 template <typename T, typename Allocator>
-template <bool is_const>
-List<T, Allocator>::CommonIterator<is_const>::operator CommonIterator<true>() const noexcept {
+template <bool IsConst>
+List<T, Allocator>::CommonIterator<IsConst>::operator CommonIterator<true>() const noexcept {
   return CommonIterator<true>(node_);
 }
 
 template <typename T, typename Allocator>
-template <bool is_const>
-typename List<T, Allocator>::template CommonIterator<is_const>&
-List<T, Allocator>::CommonIterator<is_const>::operator--() noexcept {
+template <bool IsConst>
+typename List<T, Allocator>::template CommonIterator<IsConst>&
+List<T, Allocator>::CommonIterator<IsConst>::operator--() noexcept {
   node_ = node_->prev;
   return *this;
 }
 
 template <typename T, typename Allocator>
-template <bool is_const>
-typename List<T, Allocator>::template CommonIterator<is_const>&
-List<T, Allocator>::CommonIterator<is_const>::operator++() noexcept {
+template <bool IsConst>
+typename List<T, Allocator>::template CommonIterator<IsConst>&
+List<T, Allocator>::CommonIterator<IsConst>::operator++() noexcept {
   node_ = node_->next;
   return *this;
 }
 
 template <typename T, typename Allocator>
-template <bool is_const>
-typename List<T, Allocator>::template CommonIterator<is_const>
-List<T, Allocator>::CommonIterator<is_const>::operator--(int) noexcept {
-  CommonIterator<is_const> tmp(*this);
+template <bool IsConst>
+typename List<T, Allocator>::template CommonIterator<IsConst>
+List<T, Allocator>::CommonIterator<IsConst>::operator--(int) noexcept {
+  CommonIterator<IsConst> tmp(*this);
   --(*this);
   return tmp;
 }
 
 template <typename T, typename Allocator>
-template <bool is_const>
-typename List<T, Allocator>::template CommonIterator<is_const>
-List<T, Allocator>::CommonIterator<is_const>::operator++(int) noexcept {
-  CommonIterator<is_const> tmp(*this);
+template <bool IsConst>
+typename List<T, Allocator>::template CommonIterator<IsConst>
+List<T, Allocator>::CommonIterator<IsConst>::operator++(int) noexcept {
+  CommonIterator<IsConst> tmp(*this);
   ++(*this);
   return tmp;
 }
 
 template <typename T, typename Allocator>
-template <bool is_const>
-typename List<T, Allocator>::template CommonIterator<is_const>::reference
-List<T, Allocator>::CommonIterator<is_const>::operator*() const noexcept {
+template <bool IsConst>
+typename List<T, Allocator>::template CommonIterator<IsConst>::reference
+List<T, Allocator>::CommonIterator<IsConst>::operator*() const noexcept {
   return reinterpret_cast<Node*>(node_)->value;
 }
 
 template <typename T, typename Allocator>
-template <bool is_const>
-typename List<T, Allocator>::template CommonIterator<is_const>::pointer
-List<T, Allocator>::CommonIterator<is_const>::operator->() const noexcept {
+template <bool IsConst>
+typename List<T, Allocator>::template CommonIterator<IsConst>::pointer
+List<T, Allocator>::CommonIterator<IsConst>::operator->() const noexcept {
   return &(operator*());
 };
 
 template <typename T, typename Allocator>
-template <bool is_const>
-bool List<T, Allocator>::CommonIterator<is_const>::operator==(
-    const List<T, Allocator>::CommonIterator<is_const>& other_iter) const noexcept {
+template <bool IsConst>
+bool List<T, Allocator>::CommonIterator<IsConst>::operator==(
+    const List<T, Allocator>::CommonIterator<IsConst>& other_iter) const noexcept {
   return (node_ == other_iter.node_);
 }
 
 template <typename T, typename Allocator>
-template <bool is_const>
-bool List<T, Allocator>::CommonIterator<is_const>::operator!=(
-    const List<T, Allocator>::CommonIterator<is_const>& other_iter) const noexcept {
+template <bool IsConst>
+bool List<T, Allocator>::CommonIterator<IsConst>::operator!=(
+    const List<T, Allocator>::CommonIterator<IsConst>& other_iter) const noexcept {
   return !(*this == other_iter);
 }
 
 template <typename T, typename Allocator>
-template <bool is_const>
+template <bool IsConst>
 typename List<T, Allocator>::BaseNode*
-List<T, Allocator>::CommonIterator<is_const>::get_node() const noexcept {
+List<T, Allocator>::CommonIterator<IsConst>::get_node() const noexcept {
   return reinterpret_cast<BaseNode*>(node_);
 }
