@@ -84,16 +84,16 @@ class List {
   const_reverse_iterator crend() const noexcept;
 
   T& front() {
-    return prev;
+    return minor_node_->prev;
   }
   const T& front() const {
-    return *prev;
+    return *(minor_node_->prev);
   }
-  T& back(); {
-    return next;
+  T& back() {
+    return minor_node_->next;
   }
   const T& back() const {
-    return *next;
+    return *(minor_node_->next);
   }
 
  private:
