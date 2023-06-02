@@ -37,13 +37,13 @@ class List {
   List() noexcept;
   List(size_t size);
   List(size_t size, const T& value);
-  List(const Allocator&) noexcept;
-  explicit List(size_t count, const Allocator&);
-  List(size_t count, const T&, const Allocator&);
+  List(const Allocator& allocator) noexcept;
+  explicit List(size_t count, const Allocator& allocator);
+  List(size_t count, const T& value, const Allocator& allocator);
   List(std::initializer_list<T> init, const Allocator& alloc = Allocator());
   List(const List& other_list);
   ~List() noexcept;
-  List& operator=(const List&);
+  List& operator=(const List& arg_list);
 
   const inner_allocator_type& get_allocator() const;
 
@@ -138,7 +138,7 @@ List<T, Allocator>::List(const Allocator& allocator) noexcept: allocator_(alloca
                                                                 end_(&minor_node_) {}
 
 template <typename T, typename Allocator>
-List<T, Allocator>::List(size_t size, const Allocator& allocator)
+List<T, Allocator>::List(size_t count, const Allocator& allocator)
     : List<T, Allocator>(allocator) {
   try {
     while (size-- > 0) {
