@@ -25,23 +25,23 @@ class List {
 
   size_t size_;
 
-  template <bool is_const>
+  template <bool IsConst>
   class CommonIterator;
 
-  using AllocTraits = std::allocator_traits<inner_allocator_type>;
+  using alloc_traits = std::allocator_traits<inner_allocator_type>;
 
   void add_elements(const List&);
   void swap(List<T, Allocator>&) noexcept;
 
  public:
   List() noexcept;
-  List(size_t);
-  List(size_t, const T&);
+  List(size_t size);
+  List(size_t size, const T& value);
   List(const Allocator&) noexcept;
-  List(size_t, const Allocator&);
-  List(size_t, const T&, const Allocator&);
+  explicit List(size_t count, const Allocator&);
+  List(size_t count, const T&, const Allocator&);
   List(std::initializer_list<T> init, const Allocator& alloc = Allocator());
-  List(const List&);
+  List(const List& other_list);
   ~List() noexcept;
   List& operator=(const List&);
 
@@ -183,7 +183,7 @@ void List<T, Allocator>::add_elements(const List<T, Allocator>& arg_list) {
 
 template <typename T, typename Allocator>
 List<T, Allocator>::List(const List& other_list)
-    : List(AllocTraits::select_on_container_copy_construction(
+    : List(alloc_traits ::select_on_container_copy_construction(
           other_list.allocator_)) {
   add_elements(other_list);
 }
@@ -223,7 +223,7 @@ void List<T, Allocator>::swap(List<T, Allocator>& arg_list) noexcept {
 template <typename T, typename Allocator>
 List<T, Allocator>& List<T, Allocator>::operator=(const List& arg_list) {
   List<T, Allocator> tmp_list(arg_list);
-  if (AllocTraits::propagate_on_container_copy_assignment::value) {
+  if (alloc_traits::propagate_on_container_copy_assignment::value) {
     tmp_list.allocator_ = arg_list.allocator_
   }
   tmp_list.add_elements(arg_list);
@@ -248,11 +248,11 @@ template <typename T, typename Allocator>
 template <typename... Args>
 typename List<T, Allocator>::iterator List<T, Allocator>::emplace(
     List::const_iterator iter, const Args&... args) {
-  auto ptr = reinterpret_cast<BaseNode*>(AllocTraits::allocate(allocator_, 1));
+  auto ptr = reinterpret_cast<BaseNode*>(alloc_traits::allocate(allocator_, 1));
   try {
-    AllocTraits::construct(allocator_, reinterpret_cast<Node*>(ptr), args...);
+    alloc_traits::construct(allocator_, reinterpret_cast<Node*>(ptr), args...);
   } catch (...) {
-    AllocTraits::deallocate(allocator_, reinterpret_cast<Node*>(ptr), 1);
+    alloc_traits::deallocate(allocator_, reinterpret_cast<Node*>(ptr), 1);
     throw;
   }
   ++size_;
@@ -320,8 +320,8 @@ typename List<T, Allocator>::iterator List<T, Allocator>::erase(
   BaseNode* next = node_to_delete->next;
   prev->next = next;
   next->prev = prev;
-  AllocTraits::destroy(allocator_, reinterpret_cast<Node*>(node_to_delete));
-  AllocTraits::deallocate(allocator_, reinterpret_cast<Node*>(node_to_delete), 1);
+  alloc_traits::destroy(allocator_, reinterpret_cast<Node*>(node_to_delete));
+  alloc_traits::deallocate(allocator_, reinterpret_cast<Node*>(node_to_delete), 1);
   --size_;
   if (iter == begin_) {
     begin_ = iterator(next);
