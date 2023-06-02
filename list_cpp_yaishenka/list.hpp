@@ -40,7 +40,7 @@ class List {
   List(const Allocator& allocator) noexcept;
   explicit List(size_t count, const Allocator& allocator);
   List(size_t size, const T& value, const Allocator& allocator);
-  List(std::initializer_list<T> init, const Allocator& halloc = Allocator());
+  List(std::initializer_list<T> init, const Allocator& alloc = Allocator());
   List(const List& other_list);
   ~List() noexcept;
   List& operator=(const List& arg_list);
@@ -191,7 +191,7 @@ List<T, Allocator>::List(const List& other_list)
 
 template <typename T, typename Allocator>
 List<T, Allocator>::List(
-    std::initializer_list<T> init, const Allocator& halloc = Allocator()) {
+    std::initializer_list<T> init, const Allocator& alloc = Allocator()) {
   try {
     for (auto iter = init.begin(); iter <= init.end(); ++iter) {
       push_back(*iter);
@@ -258,8 +258,8 @@ typename List<T, Allocator>::iterator List<T, Allocator>::emplace(
   }
   ++size_;
   auto cur = ptr;
-  auto prev = (iter.get_node())->prev, next = reinterpret_cast<BaseNode*>(
-                                           iter.get_node());
+  auto prev = (iter.get_node())->prev;
+  auto next = reinterpret_cast<BaseNode*>(iter.get_node());
   cur->prev = prev;
   cur->next = next;
   prev->next = cur;
@@ -398,7 +398,7 @@ class List<T, Allocator>::CommonIterator {
 
  public:
   CommonIterator() noexcept;
-  CommonIterator(BaseNode*) noexcept;
+  CommonIterator(BaseNode* node) noexcept;
 
   using value_type = T;
   using iterator_category = std::bidirectional_iterator_tag;
@@ -416,8 +416,8 @@ class List<T, Allocator>::CommonIterator {
   reference operator*() const noexcept;
   pointer operator->() const noexcept;
 
-  bool operator==(const CommonIterator<IsConst>&) const noexcept;
-  bool operator!=(const CommonIterator<IsConst>&) const noexcept;
+  bool operator==(const CommonIterator<IsConst>& other_iter) const noexcept;
+  bool operator!=(const CommonIterator<IsConst>& other_iter) const noexcept;
 
   BaseNode* get_node() const noexcept;
 };
