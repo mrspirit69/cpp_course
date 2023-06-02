@@ -258,8 +258,8 @@ typename List<T, Allocator>::iterator List<T, Allocator>::emplace(
   }
   ++size_;
   auto cur = ptr;
-  auto prev = (iter.get_node())->prev;
-  next = reinterpret_cast<BaseNode*>(iter.get_node());
+  auto prev = (iter.get_node())->prev, next = reinterpret_cast<BaseNode*>(
+                                           iter.get_node());
   cur->prev = prev;
   cur->next = next;
   prev->next = cur;
