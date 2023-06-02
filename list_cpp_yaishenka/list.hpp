@@ -30,8 +30,8 @@ class List {
 
   using alloc_traits = std::allocator_traits<inner_allocator_type>;
 
-  void add_elements(const List&);
-  void swap(List<T, Allocator>&) noexcept;
+  void add_elements(const List& arg_list);
+  void swap(List<T, Allocator>& arg_list) noexcept;
 
  public:
   List() noexcept;
@@ -56,17 +56,17 @@ class List {
   using const_reverse_iterator = std::reverse_iterator<const_iterator>;
 
   template <typename... Args>
-  iterator emplace(const_iterator, const Args&...);
+  iterator emplace(const_iterator iter, const Args&... args);
 
   template <typename... Args>
-  iterator insert(const_iterator, const Args&...);
-  iterator erase(const_iterator) noexcept;
+  iterator insert(const_iterator iter, const Args&... args);
+  iterator erase(const_iterator iter) noexcept;
 
-  void push_back(const T&);
+  void push_back(const T& value);
   void push_back();
-  void push_back(T&&);
-  void push_front(const T&);
-  void push_front(T&&);
+  void push_back(T&& value);
+  void push_front(const T& value);
+  void push_front(T&& value);
   void pop_back() noexcept;
   void pop_front() noexcept;
 
