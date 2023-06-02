@@ -40,7 +40,7 @@ class List {
   List(const Allocator& allocator) noexcept;
   explicit List(size_t count, const Allocator& allocator);
   List(size_t size, const T& value, const Allocator& allocator);
-  List(std::initializer_list<T> init, const Allocator& alloc = Allocator());
+  List(std::initializer_list<T> init, const Allocator& halloc = Allocator());
   List(const List& other_list);
   ~List() noexcept;
   List& operator=(const List& arg_list);
@@ -141,8 +141,9 @@ template <typename T, typename Allocator>
 List<T, Allocator>::List(size_t count, const Allocator& allocator)
     : List<T, Allocator>(allocator) {
   try {
-    while (size-- > 0) {
+    while (size > 0) {
       push_back();
+      --size;
     }
   } catch (...) {
     while (size_ > 0) {
@@ -190,7 +191,7 @@ List<T, Allocator>::List(const List& other_list)
 
 template <typename T, typename Allocator>
 List<T, Allocator>::List(
-    std::initializer_list<T> init, const Allocator& alloc = Allocator()) {
+    std::initializer_list<T> init, const Allocator& halloc = Allocator()) {
   try {
     for (auto iter = init.begin(); iter <= init.end(); ++iter) {
       push_back(*iter);
@@ -224,7 +225,7 @@ template <typename T, typename Allocator>
 List<T, Allocator>& List<T, Allocator>::operator=(const List& arg_list) {
   List<T, Allocator> tmp_list(arg_list);
   if (alloc_traits::propagate_on_container_copy_assignment::value) {
-    tmp_list.allocator_ = arg_list.allocator_
+    tmp_list.allocator_ = arg_list.allocator_;
   }
   tmp_list.add_elements(arg_list);
   swap(tmp_list);
@@ -257,8 +258,8 @@ typename List<T, Allocator>::iterator List<T, Allocator>::emplace(
   }
   ++size_;
   auto cur = ptr;
-  auto prev = (iter.get_node())->prev, next = reinterpret_cast<BaseNode*>(
-                                           iter.get_node());
+  auto prev = (iter.get_node())->prev;
+  next = reinterpret_cast<BaseNode*>(iter.get_node());
   cur->prev = prev;
   cur->next = next;
   prev->next = cur;
