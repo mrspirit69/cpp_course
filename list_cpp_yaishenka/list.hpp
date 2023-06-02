@@ -40,7 +40,7 @@ class List {
   List(const Allocator& allocator) noexcept;
   explicit List(size_t count, const Allocator& allocator);
   List(size_t size, const T& value, const Allocator& allocator);
-  List(std::initializer_list<T> init, const Allocator& alloc = Allocator());
+  List(std::initializer_list<T> init, const Allocator& alloc);
   List(const List& other_list);
   ~List() noexcept;
   List& operator=(const List& arg_list);
@@ -141,7 +141,7 @@ template <typename T, typename Allocator>
 List<T, Allocator>::List(size_t count, const Allocator& allocator)
     : List<T, Allocator>(allocator) {
   try {
-    for (size_t i = 0; i < size; ++i) {
+    for (size_t i = 0; i < static_cast(size); ++i) {
       push_back();
     }
   } catch (...) {
