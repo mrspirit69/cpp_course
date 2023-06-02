@@ -141,9 +141,8 @@ template <typename T, typename Allocator>
 List<T, Allocator>::List(size_t count, const Allocator& allocator)
     : List<T, Allocator>(allocator) {
   try {
-    while (size > 0) {
+    for (size_t i = 0; i < size; ++i) {
       push_back();
-      --size;
     }
   } catch (...) {
     while (size_ > 0) {
