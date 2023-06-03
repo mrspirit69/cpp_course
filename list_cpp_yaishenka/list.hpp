@@ -40,7 +40,7 @@ class List {
   List(const Allocator& allocator) noexcept;
   explicit List(size_t count, const Allocator& allocator);
   List(size_t size, const T& value, const Allocator& allocator);
-  List(std::initializer_list<T> init, const Allocator& alloc);
+  List(std::initializer_list<T> init, const Allocator& alloc = Allocator());
   List(const List& other_list);
   ~List() noexcept;
   List& operator=(const List& arg_list);
