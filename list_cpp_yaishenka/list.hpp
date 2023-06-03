@@ -189,7 +189,7 @@ List<T, Allocator>::List(const List& other_list)
   add_elements(other_list);
 }
 
-template <typename T, typename Allocator>
+template <typename T, typename Allocator = std::allocator<T>>
 List<T, Allocator>::List(
     std::initializer_list<T> init, const Allocator& alloc = Allocator()) : allocator_(alloc) {
   try {
