@@ -190,7 +190,7 @@ List<T, Allocator>::List(const List& other_list)
 }
 
 template <typename T, typename Allocator = std::allocator<T>>
-List<T, Allocator>::List(
+List<T, Allocator = std::allocator<T>>::List(
     std::initializer_list<T> init, const Allocator& alloc = Allocator()) : allocator_(alloc) {
   try {
     for (auto iter = init.begin(); iter <= init.end(); ++iter) {
