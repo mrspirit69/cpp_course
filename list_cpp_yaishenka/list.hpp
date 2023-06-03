@@ -141,8 +141,9 @@ template <typename T, typename Allocator>
 List<T, Allocator>::List(size_t count, const Allocator& allocator)
     : List<T, Allocator>(allocator) {
   try {
-    while ((size--) > 0) {
+    while (count > 0) {
       push_back();
+      --count;
     }
   } catch (...) {
     while (size_ > 0) {
@@ -190,7 +191,7 @@ List<T, Allocator>::List(const List& other_list)
 
 template <typename T, typename Allocator>
 List<T, Allocator>::List(
-    std::initializer_list<T> init, const Allocator& alloc = Allocator()) : allocator(alloc) {
+    std::initializer_list<T> init, const Allocator& alloc = Allocator()) : allocator_(alloc) {
   try {
     for (auto iter = init.begin(); iter <= init.end(); ++iter) {
       push_back(*iter);
