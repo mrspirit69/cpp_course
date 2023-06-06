@@ -186,8 +186,7 @@ List<T, Allocator>::List(const List& other_list)
 }
 
 template <typename T, typename Allocator>
-List<T, Allocator>::List(
-    std::initializer_list<T> init, const Allocator& alloc)
+List<T, Allocator>::List(std::initializer_list<T> init, const Allocator& alloc)
     : allocator_(alloc) {
   try {
     for (auto iter = init.begin(); iter <= init.end(); ++iter) {
@@ -348,8 +347,7 @@ typename List<T, Allocator>::const_iterator List<T, Allocator>::cbegin()
 }
 
 template <typename T, typename Allocator>
-typename List<T, Allocator>::iterator List<T, Allocator>::end()
-    noexcept {
+typename List<T, Allocator>::iterator List<T, Allocator>::end() noexcept {
   return end_;
 }
 
@@ -379,15 +377,13 @@ typename List<T, Allocator>::const_reverse_iterator List<T, Allocator>::rbegin()
 
 template <typename T, typename Allocator>
 typename List<T, Allocator>::const_reverse_iterator
-List<T, Allocator>::crbegin()
-    const noexcept {
+List<T, Allocator>::crbegin() const noexcept {
   return const_reverse_iterator(end_);
 }
 
 template <typename T, typename Allocator>
 typename List<T, Allocator>::reverse_iterator
-List<T, Allocator>::rend()
-    noexcept {
+List<T, Allocator>::rend() noexcept {
   return reverse_iterator(begin_);
 }
 
