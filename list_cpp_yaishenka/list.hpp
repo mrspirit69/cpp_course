@@ -84,25 +84,18 @@ class List {
   const_reverse_iterator rend() const noexcept;
   const_reverse_iterator crend() const noexcept;
 
-  T& front() {
-    return minor_node_->prev;
-  }
-  const T& front() const {
-    return *(minor_node_->prev);
-  }
-  T& back() {
-    return minor_node_->next;
-  }
-  const T& back() const {
-    return *(minor_node_->next);
-  }
+  T& front() { return minor_node_->prev; }
+  const T& front() const { return *(minor_node_->prev); }
+  T& back() { return minor_node_->next; }
+  const T& back() const { return *(minor_node_->next); }
 
  private:
   iterator begin_, end_;
 };
 
 template <typename T, typename Allocator>
-List<T, Allocator>::List() noexcept: size_(0), begin_(&minor_node_), end_(&minor_node_) {}
+List<T, Allocator>::List() noexcept
+    : size_(0), begin_(&minor_node_), end_(&minor_node_) {}
 
 template <typename T, typename Allocator>
 List<T, Allocator>::List(size_t size) : List<T, Allocator>() {
@@ -133,9 +126,11 @@ List<T, Allocator>::List(size_t size, const T& value) : List<T, Allocator>() {
 }
 
 template <typename T, typename Allocator>
-List<T, Allocator>::List(const Allocator& allocator) noexcept: allocator_(allocator),
-                                                                size_(0), begin_(&minor_node_),
-                                                                end_(&minor_node_) {}
+List<T, Allocator>::List(const Allocator& allocator) noexcept
+    : allocator_(allocator),
+      size_(0),
+      begin_(&minor_node_),
+      end_(&minor_node_) {}
 
 template <typename T, typename Allocator>
 List<T, Allocator>::List(size_t count, const Allocator& allocator)
@@ -154,7 +149,8 @@ List<T, Allocator>::List(size_t count, const Allocator& allocator)
 }
 
 template <typename T, typename Allocator>
-List<T, Allocator>::List(size_t size, const T& value, const Allocator& allocator)
+List<T, Allocator>::List(size_t size, const T& value,
+                         const Allocator& allocator)
     : List<T, Allocator>(size, allocator) {
   for (auto it = begin_; it != end_; ++it) {
     try {
@@ -191,13 +187,14 @@ List<T, Allocator>::List(const List& other_list)
 
 template <typename T, typename Allocator>
 List<T, Allocator>::List(
-    std::initializer_list<T> init, const Allocator& alloc) : allocator_(alloc) {
+    std::initializer_list<T> init, const Allocator& alloc)
+    : allocator_(alloc) {
   try {
     for (auto iter = init.begin(); iter <= init.end(); ++iter) {
       push_back(*iter);
     }
-  } catch(...) {
-    while(size_ > 0) {
+  } catch (...) {
+    while (size_ > 0) {
       pop_back();
     }
     throw;
@@ -233,7 +230,8 @@ List<T, Allocator>& List<T, Allocator>::operator=(const List& arg_list) {
 }
 
 template <typename T, typename Allocator>
-const typename List<T, Allocator>::inner_allocator_type& List<T, Allocator>::get_allocator() const {
+const typename List<T, Allocator>::inner_allocator_type&
+List<T, Allocator>::get_allocator() const {
   return allocator_;
 }
 
@@ -243,7 +241,9 @@ size_t List<T, Allocator>::size() const noexcept {
 }
 
 template <typename T, typename Allocator>
-bool List<T, Allocator>::empty() const noexcept { return size_ == 0; }
+bool List<T, Allocator>::empty() const noexcept {
+  return size_ == 0;
+}
 
 template <typename T, typename Allocator>
 template <typename... Args>
@@ -300,7 +300,6 @@ void List<T, Allocator>::pop_back() noexcept {
   erase(std::prev(end_));
 }
 
-
 template <typename T, typename Allocator>
 void List<T, Allocator>::pop_front() noexcept {
   erase(begin_);
@@ -322,7 +321,8 @@ typename List<T, Allocator>::iterator List<T, Allocator>::erase(
   prev->next = next;
   next->prev = prev;
   alloc_traits::destroy(allocator_, reinterpret_cast<Node*>(node_to_delete));
-  alloc_traits::deallocate(allocator_, reinterpret_cast<Node*>(node_to_delete), 1);
+  alloc_traits::deallocate(allocator_, reinterpret_cast<Node*>(node_to_delete),
+                           1);
   --size_;
   if (iter == begin_) {
     begin_ = iterator(next);
@@ -336,57 +336,70 @@ typename List<T, Allocator>::iterator List<T, Allocator>::begin() noexcept {
 }
 
 template <typename T, typename Allocator>
-typename List<T, Allocator>::const_iterator List<T, Allocator>::begin() const noexcept {
+typename List<T, Allocator>::const_iterator List<T, Allocator>::begin()
+    const noexcept {
   return cbegin();
 }
 
 template <typename T, typename Allocator>
-typename List<T, Allocator>::const_iterator List<T, Allocator>::cbegin() const noexcept {
+typename List<T, Allocator>::const_iterator List<T, Allocator>::cbegin()
+    const noexcept {
   return static_cast<const_iterator>(begin_);
 }
 
 template <typename T, typename Allocator>
-typename List<T, Allocator>::iterator List<T, Allocator>::end() noexcept {
+typename List<T, Allocator>::iterator List<T, Allocator>::end()
+    noexcept {
   return end_;
 }
 
 template <typename T, typename Allocator>
-typename List<T, Allocator>::const_iterator List<T, Allocator>::end() const noexcept {
+typename List<T, Allocator>::const_iterator List<T, Allocator>::end()
+    const noexcept {
   return cend();
 }
 
 template <typename T, typename Allocator>
-typename List<T, Allocator>::const_iterator List<T, Allocator>::cend() const noexcept {
+typename List<T, Allocator>::const_iterator List<T, Allocator>::cend()
+    const noexcept {
   return static_cast<const_iterator>(end_);
 }
 
 template <typename T, typename Allocator>
-typename List<T, Allocator>::reverse_iterator List<T, Allocator>::rbegin() noexcept {
+typename List<T, Allocator>::reverse_iterator
+List<T, Allocator>::rbegin() noexcept {
   return reverse_iterator(end_);
 }
 
 template <typename T, typename Allocator>
-typename List<T, Allocator>::const_reverse_iterator List<T, Allocator>::rbegin() const noexcept {
+typename List<T, Allocator>::const_reverse_iterator List<T, Allocator>::rbegin()
+    const noexcept {
   return crbegin();
 }
 
 template <typename T, typename Allocator>
-typename List<T, Allocator>::const_reverse_iterator List<T, Allocator>::crbegin() const noexcept {
+typename List<T, Allocator>::const_reverse_iterator
+List<T, Allocator>::crbegin()
+    const noexcept {
   return const_reverse_iterator(end_);
 }
 
 template <typename T, typename Allocator>
-typename List<T, Allocator>::reverse_iterator List<T, Allocator>::rend() noexcept {
+typename List<T, Allocator>::reverse_iterator
+List<T, Allocator>::rend()
+    noexcept {
   return reverse_iterator(begin_);
 }
 
 template <typename T, typename Allocator>
-typename List<T, Allocator>::const_reverse_iterator List<T, Allocator>::rend() const noexcept {
+typename List<T, Allocator>::const_reverse_iterator List<T, Allocator>::rend()
+    const noexcept {
   return crend();
 }
 
 template <typename T, typename Allocator>
-typename List<T, Allocator>::const_reverse_iterator List<T, Allocator>::crend() const noexcept {
+typename List<T, Allocator>::const_reverse_iterator List<T, Allocator>::crend()
+    const noexcept {
   return const_reverse_iterator(begin_);
 }
 
@@ -424,16 +437,19 @@ class List<T, Allocator>::CommonIterator {
 
 template <typename T, typename Allocator>
 template <bool IsConst>
-List<T, Allocator>::CommonIterator<IsConst>::CommonIterator() noexcept = default;
+List<T, Allocator>::CommonIterator<IsConst>::CommonIterator() noexcept =
+    default;
 
 template <typename T, typename Allocator>
 template <bool IsConst>
-List<T, Allocator>::CommonIterator<IsConst>::CommonIterator(BaseNode* node) noexcept
+List<T, Allocator>::CommonIterator<IsConst>::CommonIterator(
+    BaseNode* node) noexcept
     : node_(node) {}
 
 template <typename T, typename Allocator>
 template <bool IsConst>
-List<T, Allocator>::CommonIterator<IsConst>::operator CommonIterator<true>() const noexcept {
+List<T, Allocator>::CommonIterator<IsConst>::operator CommonIterator<true>()
+    const noexcept {
   return CommonIterator<true>(node_);
 }
 
@@ -488,14 +504,16 @@ List<T, Allocator>::CommonIterator<IsConst>::operator->() const noexcept {
 template <typename T, typename Allocator>
 template <bool IsConst>
 bool List<T, Allocator>::CommonIterator<IsConst>::operator==(
-    const List<T, Allocator>::CommonIterator<IsConst>& other_iter) const noexcept {
+    const List<T, Allocator>::CommonIterator<IsConst>& other_iter)
+    const noexcept {
   return (node_ == other_iter.node_);
 }
 
 template <typename T, typename Allocator>
 template <bool IsConst>
 bool List<T, Allocator>::CommonIterator<IsConst>::operator!=(
-    const List<T, Allocator>::CommonIterator<IsConst>& other_iter) const noexcept {
+    const List<T, Allocator>::CommonIterator<IsConst>& other_iter)
+    const noexcept {
   return !(*this == other_iter);
 }
 
