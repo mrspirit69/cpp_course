@@ -55,6 +55,20 @@ class List {
   using const_iterator = CommonIterator<true>;
   using reverse_iterator = std::reverse_iterator<iterator>;
   using const_reverse_iterator = std::reverse_iterator<const_iterator>;
+  using kalloc_traits = std::allocator_traits<Allocator>;
+  using inner_allocator_type =
+      typename kalloc_traits::template rebind_alloc<Node>;
+  inner_allocator_type allocator_;
+  using value_type = T;
+  size_t size_;
+
+  template <bool IsConst>
+  class CommonIterator;
+
+  using alloc_traits = std::allocator_traits<inner_allocator_type>;
+
+  void add_elements(const List& arg_list);
+  void swap(List<T, Allocator>& arg_list) noexcept;
 
   template <typename... Args>
   iterator emplace(const_iterator iter, const Args&... args);
