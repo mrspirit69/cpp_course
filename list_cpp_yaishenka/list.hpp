@@ -21,8 +21,6 @@ class List {
   };
 
   size_t size_;
-  inner_allocator_type allocator_;
-
   void add_elements(const List& arg_list);
   void swap(List<T, Allocator>& arg_list) noexcept;
 
@@ -92,6 +90,7 @@ class List {
 
  private:
   iterator begin_, end_;
+  inner_allocator_type allocator_;
 };
 
 template <typename T, typename Allocator>
