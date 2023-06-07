@@ -21,6 +21,7 @@ class List {
   };
 
   size_t size_;
+  inner_allocator_type allocator_;
 
   void add_elements(const List& arg_list);
   void swap(List<T, Allocator>& arg_list) noexcept;
@@ -29,7 +30,6 @@ class List {
   using kalloc_traits = std::allocator_traits<Allocator>;
   using inner_allocator_type =
       typename kalloc_traits::template rebind_alloc<Node>;
-  inner_allocator_type allocator_;
   using value_type = T;
   template <bool IsConst>
   class CommonIterator;
