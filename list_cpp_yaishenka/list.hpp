@@ -20,7 +20,21 @@ class List {
     Node(const T& value) : value(value) {}
   };
 
+  size_t size_;
+
+  void add_elements(const List& arg_list);
+  void swap(List<T, Allocator>& arg_list) noexcept;
+
  public:
+  using kalloc_traits = std::allocator_traits<Allocator>;
+  using inner_allocator_type =
+      typename kalloc_traits::template rebind_alloc<Node>;
+  inner_allocator_type allocator_;
+  using value_type = T;
+  template <bool IsConst>
+  class CommonIterator;
+
+  using alloc_traits = std::allocator_traits<inner_allocator_type>;
   List() noexcept;
   List(size_t size);
   List(size_t size, const T& value);
@@ -32,31 +46,15 @@ class List {
   ~List() noexcept;
   List& operator=(const List& arg_list);
 
+  const inner_allocator_type& get_allocator() const;
+
   bool empty() const noexcept;
   size_t size() const noexcept;
-
-  using kalloc_traits = std::allocator_traits<Allocator>;
-  using inner_allocator_type =
-      typename kalloc_traits::template rebind_alloc<Node>;
-  inner_allocator_type allocator_;
-  using value_type = T;
-  size_t size_;
-
-  template <bool IsConst>
-  class CommonIterator;
 
   using iterator = CommonIterator<false>;
   using const_iterator = CommonIterator<true>;
   using reverse_iterator = std::reverse_iterator<iterator>;
   using const_reverse_iterator = std::reverse_iterator<const_iterator>;
-
-  using alloc_traits = std::allocator_traits<inner_allocator_type>;
-
-  void add_elements(const List& arg_list);
-  void swap(List<T, Allocator>& arg_list) noexcept;
-
-  const inner_allocator_type& get_allocator() const;
-
 
   template <typename... Args>
   iterator emplace(const_iterator iter, const Args&... args);
