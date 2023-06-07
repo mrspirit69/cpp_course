@@ -27,10 +27,10 @@ class List {
   void swap(List<T, Allocator>& arg_list) noexcept;
 
  public:
+  using value_type = T;
   using kalloc_traits = std::allocator_traits<Allocator>;
   using inner_allocator_type =
       typename kalloc_traits::template rebind_alloc<Node>;
-  using value_type = T;
   template <bool IsConst>
   class CommonIterator;
 
