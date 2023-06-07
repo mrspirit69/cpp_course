@@ -292,7 +292,7 @@ void List<T, Allocator>::push_front(const T& value) {
 
 template <typename T, typename Allocator>
 void List<T, Allocator>::push_front(T&& value) {
-  emplace(begin_, std::forward(value));
+  emplace(begin_, std::move(value));
 }
 
 template <typename T, typename Allocator>
