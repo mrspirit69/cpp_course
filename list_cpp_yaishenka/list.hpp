@@ -32,8 +32,6 @@ class List {
   ~List() noexcept;
   List& operator=(const List& arg_list);
 
-  const inner_allocator_type& get_allocator() const;
-
   bool empty() const noexcept;
   size_t size() const noexcept;
 
@@ -56,6 +54,9 @@ class List {
 
   void add_elements(const List& arg_list);
   void swap(List<T, Allocator>& arg_list) noexcept;
+
+  const inner_allocator_type& get_allocator() const;
+
 
   template <typename... Args>
   iterator emplace(const_iterator iter, const Args&... args);
