@@ -1,9 +1,26 @@
-/**
- * @file deque.hpp
- * @author yaishenka
- * @date 05.01.2023
- */
 #include <deque>
 
 template <typename T>
-using Deque = std::deque<T>;
+class Deque {
+  using Deque = std::deque<T>;
+
+ public:
+  Deque();
+  Deque(const Deque&) {}
+  Deque(size_t count) {}
+  Deque(size_t count, const T& value) {}
+  ~Deque() {}
+  operator=(const Deque& other) {
+
+  }
+  size_t size() {
+
+  }
+  bool empty() {
+
+  }
+  operator[] {
+
+  }
+  at()
+}
