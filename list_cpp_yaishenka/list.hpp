@@ -26,6 +26,7 @@ class List {
 
  public:
   using value_type = T;
+  using allocator_type = Allocator;
   using kalloc_traits = std::allocator_traits<Allocator>;
   using inner_allocator_type =
       typename kalloc_traits::template rebind_alloc<Node>;
