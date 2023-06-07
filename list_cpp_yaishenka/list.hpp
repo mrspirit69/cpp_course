@@ -23,7 +23,7 @@ class List {
   using inner_allocator_type =
       typename kalloc_traits::template rebind_alloc<Node>;
   inner_allocator_type allocator_;
-
+  using value_type = T;
   size_t size_;
 
   template <bool IsConst>
