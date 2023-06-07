@@ -37,10 +37,6 @@ class List {
   bool empty() const noexcept;
   size_t size() const noexcept;
 
-  using iterator = CommonIterator<false>;
-  using const_iterator = CommonIterator<true>;
-  using reverse_iterator = std::reverse_iterator<iterator>;
-  using const_reverse_iterator = std::reverse_iterator<const_iterator>;
   using kalloc_traits = std::allocator_traits<Allocator>;
   using inner_allocator_type =
       typename kalloc_traits::template rebind_alloc<Node>;
@@ -50,6 +46,11 @@ class List {
 
   template <bool IsConst>
   class CommonIterator;
+
+  using iterator = CommonIterator<false>;
+  using const_iterator = CommonIterator<true>;
+  using reverse_iterator = std::reverse_iterator<iterator>;
+  using const_reverse_iterator = std::reverse_iterator<const_iterator>;
 
   using alloc_traits = std::allocator_traits<inner_allocator_type>;
 
