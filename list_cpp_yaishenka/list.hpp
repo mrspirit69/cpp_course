@@ -277,7 +277,7 @@ void List<T, Allocator>::push_back(const T& value) {
 
 template <typename T, typename Allocator>
 void List<T, Allocator>::push_back(T&& value) {
-  emplace(end_, std::forward(value));
+  emplace(end_, std::move(value));
 }
 
 template <typename T, typename Allocator>
