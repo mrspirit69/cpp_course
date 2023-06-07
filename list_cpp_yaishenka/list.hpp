@@ -19,8 +19,8 @@ class List {
 
     Node(const T& value) : value(value) {}
   };
-
-  using inner_allocator_type = typename Allocator::template rebind_alloc<Node>;
+  using alloc_traits = std::allocator_traits<Allocator>;
+  using inner_allocator_type = typename alloc_traits::template rebind_alloc<Node>;
   inner_allocator_type allocator_;
 
   size_t size_;
