@@ -134,7 +134,7 @@ List<T, Allocator>::List(const Allocator& allocator) noexcept
       end_(&minor_node_) {}
 
 template <typename T, typename Allocator>
-List<T, Allocator>::List(size_t count, const Allocator& allocator)
+List<T, Allocator>::List(size_t count, const Allocator& allocator = std::allocator<T>)
     : List<T, Allocator>(allocator) {
   try {
     while (count > 0) {
