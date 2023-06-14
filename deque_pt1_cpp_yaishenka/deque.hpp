@@ -22,6 +22,9 @@ class Deque {
   Deque(size_t count) : Deque(count, T()) {}
 
   Deque(size_t count, const T& value) {
+    frontIndex_ = 0;
+    backIndex_ = 0;
+    numElements_ = 0;
     for (size_t i = 0; i < count; ++i) {
       push_back(value);
     }
