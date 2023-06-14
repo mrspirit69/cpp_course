@@ -112,7 +112,6 @@ class Deque {
     --numElements_;
   }
 
-  // Iterator implementation
   class Iterator {
    private:
     Deque* deque_;
@@ -123,6 +122,7 @@ class Deque {
     using pointer = T*;
     using reference = T&;
     using iterator_category = std::random_access_iterator_tag;
+    using difference_type = std::ptrdiff_t;
 
     Iterator(Deque* deque, size_t index) : deque_(deque), index_(index) {}
 
