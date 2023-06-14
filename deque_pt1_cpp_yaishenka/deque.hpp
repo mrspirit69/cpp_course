@@ -135,7 +135,7 @@ class Deque {
       index_ = iter.index_;
       return *this;
     }
-    Iterator(const Iterator& iter) : deque_(iter.deque_), index_(iter.index_) {}
+    Iterator(const Iterator& iter) = default;
 
     Iterator& operator++() {
       ++index_;
