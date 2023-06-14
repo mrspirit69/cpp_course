@@ -74,7 +74,7 @@ class Deque {
     if (backIndex_ == data_.size() * 4) {
       data_.push_back(std::vector<T>());
     }
-    data_[backIndex_ / 4 - 1][backIndex_ % 4] = value;
+    data_[backIndex_ / 4].push_back(value);
     ++backIndex_;
     ++numElements_;
   }
