@@ -101,9 +101,6 @@ class Deque {
   }
 
   void pop_front() {
-    if (empty()) {
-      throw std::out_of_range("Deque is empty");
-    }
     ++frontIndex_;
     --numElements_;
   }
