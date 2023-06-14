@@ -7,20 +7,20 @@
 template<typename T, typename Allocator = std::allocator<T>>
 class Deque {
  private:
-  using AllocatorTraits = std::allocator_traits<Allocator>;
+  using allocator_traits = std::allocator_traits<Allocator>;
 
  public:
   using value_type = T;
   using reference = value_type&;
   using const_reference = const value_type&;
-  using pointer = typename AllocatorTraits::pointer;
-  using const_pointer = typename AllocatorTraits::const_pointer;
-  using iterator = typename AllocatorTraits::pointer;
-  using const_iterator = typename AllocatorTraits::const_pointer;
+  using pointer = typename allocator_traits::pointer;
+  using const_pointer = typename allocator_traits::const_pointer;
+  using iterator = typename allocator_traits::pointer;
+  using const_iterator = typename allocator_traits::const_pointer;
   using reverse_iterator = std::reverse_iterator<iterator>;
   using const_reverse_iterator = std::reverse_iterator<const_iterator>;
-  using difference_type = typename AllocatorTraits::difference_type;
-  using size_type = typename AllocatorTraits::size_type;
+  using difference_type = typename allocator_traits::difference_type;
+  using size_type = typename allocator_traits::size_type;
 
   // Constructors
   Deque();
@@ -81,7 +81,7 @@ class Deque {
   iterator erase(iterator first, iterator last);
 
  private:
-  static constexpr size_type DEFAULT_CAPACITY = 16;
+  static constexpr size_type default_capacity = 16;
 
   Allocator allocator_;
   pointer buffer_;
@@ -115,18 +115,18 @@ Deque<T, Allocator>::Deque(const Allocator& alloc)
 
 template<typename T, typename Allocator>
 Deque<T, Allocator>::Deque(const Deque& other)
-    : allocator_(AllocatorTraits::select_on_container_copy_construction(other.allocator_)),
+    : allocator_(allocator_traits::select_on_container_copy_construction(other.allocator_)),
       buffer_(nullptr),
       buffer_size_(other.buffer_size_),
       size_(other.size_),
       front_(0),
       back_(other.size_)
 {
-  buffer_ = AllocatorTraits::allocate(allocator_, buffer_size_);
+  buffer_ = allocator_traits::allocate(allocator_, buffer_size_);
   try {
     std::uninitialized_copy(other.begin(), other.end(), buffer_);
   } catch (...) {
-    AllocatorTraits::deallocate(allocator_, buffer_, buffer_size_);
+    allocator_traits::deallocate(allocator_, buffer_, buffer_size_);
     throw;
   }
 }
@@ -156,7 +156,7 @@ Deque<T, Allocator>::Deque(size_type count, const Allocator& alloc)
       front_(0),
       back_(count)
 {
-  buffer_ = AllocatorTraits::allocate(allocator_, buffer_size_);
+  buffer_ = allocator_traits::allocate(allocator_, buffer_size_);
   std::uninitialized_value_construct_n(buffer_, size_);
 }
 
@@ -169,7 +169,7 @@ Deque<T, Allocator>::Deque(size_type count, const T& value, const Allocator& all
       front_(0),
       back_(count)
 {
-  buffer_ = AllocatorTraits::allocate(allocator_, buffer_size_);
+  buffer_ = allocator_traits::allocate(allocator_, buffer_size_);
   std::uninitialized_fill_n(buffer_, size_, value);
 }
 
@@ -182,7 +182,7 @@ Deque<T, Allocator>::Deque(std::initializer_list<T> init, const Allocator& alloc
       front_(0),
       back_(init.size())
 {
-  buffer_ = AllocatorTraits::allocate(allocator_, buffer_size_);
+  buffer_ = allocator_traits::allocate(allocator_, buffer_size_);
   std::uninitialized_copy(init.begin(), init.end(), buffer_);
 }
 
@@ -191,31 +191,32 @@ template<typename T, typename Allocator>
 Deque<T, Allocator>::~Deque()
 {
   destroy_elements();
-  AllocatorTraits::deallocate(allocator_, buffer_, buffer_size_);
+  allocator_traits::deallocate(allocator_, buffer_, buffer_size_);
 }
 
 
 template<typename T, typename Allocator>
 Deque<T, Allocator>& Deque<T, Allocator>::operator=(const Deque& other)
 {
-  if (this == &other)
+  if (this == &other) {
     return *this;
+  }
 
-  if (AllocatorTraits::propagate_on_container_copy_assignment::value &&
+  if (allocator_traits::propagate_on_container_copy_assignment::value &&
       allocator_ != other.allocator_)
   {
     destroy_elements();
-    AllocatorTraits::deallocate(allocator_, buffer_, buffer_size_);
+    allocator_traits::deallocate(allocator_, buffer_, buffer_size_);
     allocator_ = other.allocator_;
     buffer_size_ = other.buffer_size_;
-    buffer_ = AllocatorTraits::allocate(allocator_, buffer_size_);
+    buffer_ = allocator_traits::allocate(allocator_, buffer_size_);
   }
 
   if (buffer_size_ < other.size_) {
     destroy_elements();
-    AllocatorTraits::deallocate(allocator_, buffer_, buffer_size_);
+    allocator_traits::deallocate(allocator_, buffer_, buffer_size_);
     buffer_size_ = other.buffer_size_;
-    buffer_ = AllocatorTraits::allocate(allocator_, buffer_size_);
+    buffer_ = allocator_traits::allocate(allocator_, buffer_size_);
   }
 
   size_ = other.size_;
@@ -229,11 +230,11 @@ Deque<T, Allocator>& Deque<T, Allocator>::operator=(const Deque& other)
 template<typename T, typename Allocator>
 Deque<T, Allocator>& Deque<T, Allocator>::operator=(Deque&& other) noexcept
 {
-  if (this == &other)
+  if (this == &other) {
     return *this;
-
+  }
   destroy_elements();
-  AllocatorTraits::deallocate(allocator_, buffer_, buffer_size_);
+  allocator_traits::deallocate(allocator_, buffer_, buffer_size_);
 
   allocator_ = std::move(other.allocator_);
   buffer_ = other.buffer_;
@@ -267,18 +268,18 @@ typename Deque<T, Allocator>::const_reference Deque<T, Allocator>::operator[](si
 template<typename T, typename Allocator>
 typename Deque<T, Allocator>::reference Deque<T, Allocator>::at(size_type index)
 {
-  if (index >= size_)
+  if (index >= size_) {
     throw std::out_of_range("Deque<T>::at: index out of range");
-
+  }
   return buffer_[next_index(front_ + index)];
 }
 
 template<typename T, typename Allocator>
 typename Deque<T, Allocator>::const_reference Deque<T, Allocator>::at(size_type index) const
 {
-  if (index >= size_)
+  if (index >= size_) {
     throw std::out_of_range("Deque<T>::at: index out of range");
-
+  }
   return buffer_[next_index(front_ + index)];
 }
 
@@ -323,21 +324,21 @@ typename Deque<T, Allocator>::size_type Deque<T, Allocator>::size() const
 template<typename T, typename Allocator>
 void Deque<T, Allocator>::push_back(const T& value)
 {
-  if (size_ == buffer_size_)
+  if (size_ == buffer_size_) {
     reallocate();
-
-  AllocatorTraits::construct(allocator_, std::addressof(buffer_[back_]), value);
+  }
+  allocator_traits::construct(allocator_, std::addressof(buffer_[back_]), value);
   back_ = next_index(back_ + 1);
   ++size_;
 }
 
 template<typename T, typename Allocator>
-void Deque<T, Allocator>::push_back(T&& value)
-{
-  if (size_ == buffer_size_)
-    reallocate();
-
-  AllocatorTraits::construct(allocator_, std::addressof(buffer_[back_]), std::move(value));
+void Deque<T, Allocator>::push_back(T&& value) {
+  if (size_ == buffer_size_) {
+  }
+  reallocate();
+}
+  allocator_traits::construct(allocator_, std::addressof(buffer_[back_]), std::move(value));
   back_ = next_index(back_ + 1);
   ++size_;
 }
@@ -345,22 +346,22 @@ void Deque<T, Allocator>::push_back(T&& value)
 template<typename T, typename Allocator>
 void Deque<T, Allocator>::push_front(const T& value)
 {
-  if (size_ == buffer_size_)
+  if (size_ == buffer_size_) {
     reallocate();
-
+  }
   front_ = prev_index(front_);
-  AllocatorTraits::construct(allocator_, std::addressof(buffer_[front_]), value);
+  allocator_traits::construct(allocator_, std::addressof(buffer_[front_]), value);
   ++size_;
 }
 
 template<typename T, typename Allocator>
 void Deque<T, Allocator>::push_front(T&& value)
 {
-  if (size_ == buffer_size_)
+  if (size_ == buffer_size_) {
     reallocate();
-
+  }
   front_ = prev_index(front_);
-  AllocatorTraits::construct(allocator_, std::addressof(buffer_[front_]), std::move(value));
+  allocator_traits::construct(allocator_, std::addressof(buffer_[front_]), std::move(value));
   ++size_;
 }
 
@@ -368,10 +369,10 @@ template<typename T, typename Allocator>
 template <typename... Args>
 typename Deque<T, Allocator>::reference Deque<T, Allocator>::emplace_back(Args&&... args)
 {
-  if (size_ == buffer_size_)
+  if (size_ == buffer_size_) {
     reallocate();
-
-  AllocatorTraits::construct(allocator_, std::addressof(buffer_[back_]), std::forward<Args>(args)...);
+  }
+  allocator_traits::construct(allocator_, std::addressof(buffer_[back_]), std::forward<Args>(args)...);
   back_ = next_index(back_ + 1);
   ++size_;
 
@@ -382,11 +383,11 @@ template<typename T, typename Allocator>
 template <typename... Args>
 typename Deque<T, Allocator>::reference Deque<T, Allocator>::emplace_front(Args&&... args)
 {
-  if (size_ == buffer_size_)
+  if (size_ == buffer_size_) {
     reallocate();
-
+  }
   front_ = prev_index(front_);
-  AllocatorTraits::construct(allocator_, std::addressof(buffer_[front_]), std::forward<Args>(args)...);
+  allocator_traits::construct(allocator_, std::addressof(buffer_[front_]), std::forward<Args>(args)...);
   ++size_;
 
   return buffer_[front_];
@@ -395,10 +396,10 @@ typename Deque<T, Allocator>::reference Deque<T, Allocator>::emplace_front(Args&
 template<typename T, typename Allocator>
 void Deque<T, Allocator>::pop_back()
 {
-  if (size_ == 0)
+  if (size_ == 0) {
     return;
-
-  AllocatorTraits::destroy(allocator_, std::addressof(buffer_[prev_index(back_)]));
+  }
+  allocator_traits::destroy(allocator_, std::addressof(buffer_[prev_index(back_)]));
   back_ = prev_index(back_);
   --size_;
 }
@@ -406,10 +407,10 @@ void Deque<T, Allocator>::pop_back()
 template<typename T, typename Allocator>
 void Deque<T, Allocator>::pop_front()
 {
-  if (size_ == 0)
+  if (size_ == 0) {
     return;
-
-  AllocatorTraits::destroy(allocator_, std::addressof(buffer_[front_]));
+  }
+  allocator_traits::destroy(allocator_, std::addressof(buffer_[front_]));
   front_ = next_index(front_);
   --size_;
 }
@@ -513,8 +514,9 @@ template<typename T, typename Allocator>
 typename Deque<T, Allocator>::size_type Deque<T, Allocator>::get_new_capacity(size_type required_capacity) const
 {
   size_type new_capacity = buffer_size_;
-  while (new_capacity < required_capacity)
+  while (new_capacity < required_capacity) {
     new_capacity <<= 1;
+  }
   return new_capacity;
 }
 
@@ -522,18 +524,19 @@ template<typename T, typename Allocator>
 void Deque<T, Allocator>::reallocate()
 {
   size_type new_capacity = get_new_capacity(size_ + 1);
-  pointer new_buffer = AllocatorTraits::allocate(allocator_, new_capacity);
+  pointer new_buffer = allocator_traits::allocate(allocator_, new_capacity);
 
   size_type i = 0;
   try {
     for (; i < size_; ++i) {
-      AllocatorTraits::construct(allocator_, std::addressof(new_buffer[i]), std::move(buffer_[next_index(front_ + i)]));
-      AllocatorTraits::destroy(allocator_, std::addressof(buffer_[next_index(front_ + i)]));
+      allocator_traits::construct(allocator_, std::addressof(new_buffer[i]), std::move(buffer_[next_index(front_ + i)]));
+      allocator_traits::destroy(allocator_, std::addressof(buffer_[next_index(front_ + i)]));
     }
   } catch (...) {
-    for (size_type j = 0; j < i; ++j)
-      AllocatorTraits::destroy(allocator_, std::addressof(new_buffer[j]));
-    AllocatorTraits::deallocate(allocator_, new_buffer, new_capacity);
+    for (size_type j = 0; j < i; ++j) {
+      allocator_traits::destroy(allocator_, std::addressof(new_buffer[j]));
+    }
+    allocator_traits::deallocate(allocator_, new_buffer, new_capacity);
     throw;
   }
 
@@ -548,12 +551,15 @@ void Deque<T, Allocator>::reallocate()
   front_ = 0;
   back_ = old_size;
 
-  AllocatorTraits::deallocate(allocator_, old_buffer, old_size);
+  allocator_traits::deallocate(allocator_, old_buffer, old_size);
 }
 
 template<typename T, typename Allocator>
 void Deque<T, Allocator>::destroy_elements() noexcept
 {
-  for (size_type i = 0; i < size_; ++i)
-    AllocatorTraits::destroy(allocator_, std::addressof(buffer_[next_index(front_ + i)]));
+  for (size_type i = 0; i < size_; ++i) {
+    allocator_traits::destroy(allocator_,
+                              std::addressof(
+                                  buffer_[next_index(front_ + i)]));
+  }
 }
