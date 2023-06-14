@@ -107,13 +107,6 @@ class Deque {
   }
 
   void pop_front() {
-    if (frontIndex_ % 4 == 0) {
-      std::reverse(data_.begin(), data_.end());
-      data_.pop_back();
-      std::reverse(data_.begin(), data_.end());
-      ++frontIndex_;
-      --numElements_;
-    }
     ++frontIndex_;
     --numElements_;
   }
