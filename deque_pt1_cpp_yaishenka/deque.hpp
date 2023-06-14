@@ -106,6 +106,10 @@ class Deque {
   }
 
   void pop_front() {
+    if (frontIndex_ % 4 == 0) {
+      data_.pop_back();
+      ++frontIndex_;
+    }
     ++frontIndex_;
     --numElements_;
   }
