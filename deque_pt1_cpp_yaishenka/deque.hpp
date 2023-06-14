@@ -80,9 +80,6 @@ class Deque {
   }
 
   void pop_back() {
-    if (empty()) {
-      throw std::out_of_range("Deque is empty");
-    }
     --backIndex_;
     --numElements_;
   }
