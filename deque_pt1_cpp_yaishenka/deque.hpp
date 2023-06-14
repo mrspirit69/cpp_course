@@ -1,6 +1,6 @@
+#include <array>
 #include <stdexcept>
 #include <vector>
-#include <array>
 
 template <typename T>
 class Deque {
