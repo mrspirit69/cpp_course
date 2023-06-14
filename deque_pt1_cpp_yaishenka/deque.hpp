@@ -80,6 +80,7 @@ class Deque {
   }
 
   void pop_back() {
+    data_[backIndex_ / 4].pop_back();
     --backIndex_;
     --numElements_;
   }
