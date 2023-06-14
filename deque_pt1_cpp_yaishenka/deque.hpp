@@ -1,565 +1,277 @@
-#include <cstddef>
 #include <stdexcept>
-#include <initializer_list>
-#include <memory>
-#include <iterator>
+#include <vector>
+#include <array>
 
-template<typename T, typename Allocator = std::allocator<T>>
+template<typename T>
 class Deque {
  private:
-  using allocator_traits = std::allocator_traits<Allocator>;
+  std::vector<std::array<T, 4>> data;
+  size_t frontIndex;
+  size_t backIndex;
+  size_t numElements;
 
  public:
-  using value_type = T;
-  using reference = value_type&;
-  using const_reference = const value_type&;
-  using pointer = typename allocator_traits::pointer;
-  using const_pointer = typename allocator_traits::const_pointer;
-  using iterator = typename allocator_traits::pointer;
-  using const_iterator = typename allocator_traits::const_pointer;
+  Deque() : frontIndex(0), backIndex(0), numElements(0) {}
+
+  Deque(const Deque& other)
+      : data(other.data),
+        frontIndex(other.frontIndex),
+        backIndex(other.backIndex),
+        numElements(other.numElements) {}
+
+  Deque(size_t count) : Deque(count, T()) {}
+
+  Deque(size_t count, const T& value) : Deque() {
+    for (size_t i = 0; i < count; ++i) {
+      push_back(value);
+    }
+  }
+
+  ~Deque() = default;
+
+  Deque& operator=(const Deque& other) {
+    if (this != &other) {
+      data = other.data;
+      frontIndex = other.frontIndex;
+      backIndex = other.backIndex;
+      numElements = other.numElements;
+    }
+    return *this;
+  }
+
+  size_t size() const {
+    return numElements;
+  }
+
+  bool empty() const {
+    return numElements == 0;
+  }
+
+  T& operator[](size_t index) {
+    if (index >= numElements) {
+      throw std::out_of_range("Index out of range");
+    }
+    size_t dataIndex = (frontIndex + index) / 4;
+    size_t elementIndex = (frontIndex + index) % 4;
+    return data[dataIndex][elementIndex];
+  }
+
+  const T& operator[](size_t index) const {
+    return const_cast<Deque*>(this)->operator[](index);
+  }
+
+  T& at(size_t index) {
+    if (index >= numElements) {
+      throw std::out_of_range("Index out of range");
+    }
+    return operator[](index);
+  }
+
+  const T& at(size_t index) const {
+    return const_cast<Deque*>(this)->at(index);
+  }
+
+  void push_back(const T& value) {
+    if (backIndex == data.size() * 4) {
+      data.emplace_back();
+    }
+    data[backIndex / 4][backIndex % 4] = value;
+    ++backIndex;
+    ++numElements;
+  }
+
+  void pop_back() {
+    if (empty()) {
+      throw std::out_of_range("Deque is empty");
+    }
+    --backIndex;
+    --numElements;
+  }
+
+  void push_front(const T& value) {
+    if (frontIndex == 0) {
+      if (backIndex == data.size() * 4) {
+        data.emplace_back();
+      }
+      for (size_t i = backIndex; i > 0; --i) {
+        data[i / 4][i % 4] = data[(i - 1) / 4][(i - 1) % 4];
+      }
+      ++backIndex;
+    } else {
+      --frontIndex;
+    }
+    data[frontIndex / 4][frontIndex % 4] = value;
+    ++numElements;
+  }
+
+  void pop_front() {
+    if (empty()) {
+      throw std::out_of_range("Deque is empty");
+    }
+    ++frontIndex;
+    --numElements;
+  }
+
+  // Iterator implementation
+  class iterator {
+   private:
+    Deque* deque;
+    size_t index;
+
+   public:
+    using value_type = T;
+    using pointer = T*;
+    using reference = T&;
+    using iterator_category = std::random_access_iterator_tag;
+
+    iterator(Deque* deque, size_t index) : deque(deque), index(index) {}
+
+    iterator& operator++() {
+      ++index;
+      return *this;
+    }
+
+    iterator operator++(int) {
+      iterator prev(deque, index);
+      ++index;
+      return prev;
+    }
+
+    iterator& operator--() {
+      --index;
+      return *this;
+    }
+
+    iterator operator--(int) {
+      iterator prev(deque, index);
+      --index;
+      return prev;
+    }
+
+    iterator& operator+=(size_t n) {
+      index += n;
+      return *this;
+    }
+
+    iterator operator+(size_t n) const {
+      return iterator(deque, index + n);
+    }
+
+    iterator& operator-=(size_t n) {
+      index -= n;
+      return *this;
+    }
+
+    iterator operator-(size_t n) const {
+      return iterator(deque, index - n);
+    }
+
+    bool operator==(const iterator& other) const {
+      return index == other.index;
+    }
+
+    bool operator!=(const iterator& other) const {
+      return !(*this == other);
+    }
+
+    bool operator<(const iterator& other) const {
+      return index < other.index;
+    }
+
+    bool operator<=(const iterator& other) const {
+      return index <= other.index;
+    }
+
+    bool operator>(const iterator& other) const {
+      return index > other.index;
+    }
+
+    bool operator>=(const iterator& other) const {
+      return index >= other.index;
+    }
+
+    T& operator*() const {
+      return deque->operator[](index);
+    }
+
+    T* operator->() const {
+      return &(operator*());
+    }
+
+    difference_type operator-(const iterator& other) const {
+      return static_cast<difference_type>(index - other.index);
+    }
+  };
+
   using reverse_iterator = std::reverse_iterator<iterator>;
+  using const_iterator = iterator;
   using const_reverse_iterator = std::reverse_iterator<const_iterator>;
-  using difference_type = typename allocator_traits::difference_type;
-  using size_type = typename allocator_traits::size_type;
 
-  // Constructors
-  Deque();
-  explicit Deque(const Allocator& alloc);
-  Deque(const Deque& other);
-  Deque(Deque&& other) noexcept;
-  Deque(size_type count, const Allocator& alloc = Allocator());
-  Deque(size_type count, const T& value, const Allocator& alloc = Allocator());
-  Deque(std::initializer_list<T> init, const Allocator& alloc = Allocator());
+  iterator begin() {
+    return iterator(this, 0);
+  }
 
-  ~Deque();
+  iterator end() {
+    return iterator(this, numElements);
+  }
 
-  Deque& operator=(const Deque& other);
-  Deque& operator=(Deque&& other) noexcept;
+  const_iterator begin() const {
+    return const_iterator(const_cast<Deque*>(this), 0);
+  }
 
-  reference operator[](size_type index);
-  const_reference operator[](size_type index) const;
-  reference at(size_type index);
-  const_reference at(size_type index) const;
-  reference front();
-  const_reference front() const;
-  reference back();
-  const_reference back() const;
+  const_iterator end() const {
+    return const_iterator(const_cast<Deque*>(this), numElements);
+  }
 
-  bool empty() const;
-  size_type size() const;
+  const_iterator cbegin() const {
+    return begin();
+  }
 
-  void push_back(const T& value);
-  void push_back(T&& value);
-  void push_front(const T& value);
-  void push_front(T&& value);
-  template <typename... Args>
-  reference emplace_back(Args&&... args);
-  template <typename... Args>
-  reference emplace_front(Args&&... args);
-  void pop_back();
-  void pop_front();
-  void clear();
+  const_iterator cend() const {
+    return end();
+  }
 
-  iterator begin() noexcept;
-  const_iterator begin() const noexcept;
-  const_iterator cbegin() const noexcept;
-  iterator end() noexcept;
-  const_iterator end() const noexcept;
-  const_iterator cend() const noexcept;
-  reverse_iterator rbegin() noexcept;
-  const_reverse_iterator rbegin() const noexcept;
-  const_reverse_iterator crbegin() const noexcept;
-  reverse_iterator rend() noexcept;
-  const_reverse_iterator rend() const noexcept;
-  const_reverse_iterator crend() const noexcept;
+  reverse_iterator rbegin() {
+    return reverse_iterator(end());
+  }
 
-  iterator insert(iterator pos, const T& value);
-  iterator insert(iterator pos, T&& value);
-  template <typename... Args>
-  iterator emplace(iterator pos, Args&&... args);
-  iterator erase(iterator pos);
-  iterator erase(iterator first, iterator last);
+  reverse_iterator rend() {
+    return reverse_iterator(begin());
+  }
 
- private:
-  static constexpr size_type kDefaultCapacity = 16;
+  const_reverse_iterator rbegin() const {
+    return const_reverse_iterator(end());
+  }
 
-  Allocator allocator_;
-  pointer buffer_;
-  size_type buffer_size_;
-  size_type size_;
-  size_type front_;
-  size_type back_;
+  const_reverse_iterator rend() const {
+    return const_reverse_iterator(begin());
+  }
 
-  void reallocate();
-  size_type next_index(size_type index) const;
-  size_type prev_index(size_type index) const;
-  size_type get_new_capacity(size_type requested_size) const;
-  void destroy_elements();
+  const_reverse_iterator crbegin() const {
+    return rbegin();
+  }
+
+  const_reverse_iterator crend() const {
+    return rend();
+  }
+
+  iterator insert(iterator pos, const T& value) {
+    size_t index = pos - begin();
+    push_back(value);
+    for (size_t i = numElements - 1; i > index; --i) {
+      std::swap(data[(frontIndex + i) / 4][(frontIndex + i) % 4],
+                data[(frontIndex + i - 1) / 4][(frontIndex + i - 1) % 4]);
+    }
+    return iterator(this, index);
+  }
+
+  iterator erase(iterator pos) {
+    size_t index = pos - begin();
+    for (size_t i = index; i < numElements - 1; ++i) {
+      std::swap(data[(frontIndex + i) / 4][(frontIndex + i) % 4],
+                data[(frontIndex + i + 1) / 4][(frontIndex + i + 1) % 4]);
+    }
+    pop_back();
+    return iterator(this, index);
+  }
 };
-
-
-template<typename T, typename Allocator>
-Deque<T, Allocator>::Deque()
-    : Deque(Allocator())
-{}
-
-template<typename T, typename Allocator>
-Deque<T, Allocator>::Deque(const Allocator& alloc)
-    : allocator_(alloc),
-      buffer_(nullptr),
-      buffer_size_(0),
-      size_(0),
-      front_(0),
-      back_(0)
-{}
-
-template<typename T, typename Allocator>
-Deque<T, Allocator>::Deque(const Deque& other)
-    : allocator_(allocator_traits::select_on_container_copy_construction(other.allocator_)),
-      buffer_(nullptr),
-      buffer_size_(other.buffer_size_),
-      size_(other.size_),
-      front_(0),
-      back_(other.size_)
-{
-  buffer_ = allocator_traits::allocate(allocator_, buffer_size_);
-  try {
-    std::uninitialized_copy(other.begin(), other.end(), buffer_);
-  } catch (...) {
-    allocator_traits::deallocate(allocator_, buffer_, buffer_size_);
-    throw;
-  }
-}
-
-template<typename T, typename Allocator>
-Deque<T, Allocator>::Deque(Deque&& other) noexcept
-    : allocator_(std::move(other.allocator_)),
-      buffer_(other.buffer_),
-      buffer_size_(other.buffer_size_),
-      size_(other.size_),
-      front_(other.front_),
-      back_(other.back_)
-{
-  other.buffer_ = nullptr;
-  other.buffer_size_ = 0;
-  other.size_ = 0;
-  other.front_ = 0;
-  other.back_ = 0;
-}
-
-template<typename T, typename Allocator>
-Deque<T, Allocator>::Deque(size_type count, const Allocator& alloc)
-    : allocator_(alloc),
-      buffer_(nullptr),
-      buffer_size_(get_new_capacity(count)),
-      size_(count),
-      front_(0),
-      back_(count)
-{
-  buffer_ = allocator_traits::allocate(allocator_, buffer_size_);
-  std::uninitialized_value_construct_n(buffer_, size_);
-}
-
-template<typename T, typename Allocator>
-Deque<T, Allocator>::Deque(size_type count, const T& value, const Allocator& alloc)
-    : allocator_(alloc),
-      buffer_(nullptr),
-      buffer_size_(get_new_capacity(count)),
-      size_(count),
-      front_(0),
-      back_(count)
-{
-  buffer_ = allocator_traits::allocate(allocator_, buffer_size_);
-  std::uninitialized_fill_n(buffer_, size_, value);
-}
-
-template<typename T, typename Allocator>
-Deque<T, Allocator>::Deque(std::initializer_list<T> init, const Allocator& alloc)
-    : allocator_(alloc),
-      buffer_(nullptr),
-      buffer_size_(get_new_capacity(init.size())),
-      size_(init.size()),
-      front_(0),
-      back_(init.size())
-{
-  buffer_ = allocator_traits::allocate(allocator_, buffer_size_);
-  std::uninitialized_copy(init.begin(), init.end(), buffer_);
-}
-
-
-template<typename T, typename Allocator>
-Deque<T, Allocator>::~Deque()
-{
-  destroy_elements();
-  allocator_traits::deallocate(allocator_, buffer_, buffer_size_);
-}
-
-
-template<typename T, typename Allocator>
-Deque<T, Allocator>& Deque<T, Allocator>::operator=(const Deque& other)
-{
-  if (this == &other) {
-    return *this;
-  }
-
-  if (allocator_traits::propagate_on_container_copy_assignment::value &&
-      allocator_ != other.allocator_)
-  {
-    destroy_elements();
-    allocator_traits::deallocate(allocator_, buffer_, buffer_size_);
-    allocator_ = other.allocator_;
-    buffer_size_ = other.buffer_size_;
-    buffer_ = allocator_traits::allocate(allocator_, buffer_size_);
-  }
-
-  if (buffer_size_ < other.size_) {
-    destroy_elements();
-    allocator_traits::deallocate(allocator_, buffer_, buffer_size_);
-    buffer_size_ = other.buffer_size_;
-    buffer_ = allocator_traits::allocate(allocator_, buffer_size_);
-  }
-
-  size_ = other.size_;
-  front_ = 0;
-  back_ = other.size_;
-  std::uninitialized_copy(other.begin(), other.end(), buffer_);
-
-  return *this;
-}
-
-template<typename T, typename Allocator>
-Deque<T, Allocator>& Deque<T, Allocator>::operator=(Deque&& other) noexcept
-{
-  if (this == &other) {
-    return *this;
-  }
-  destroy_elements();
-  allocator_traits::deallocate(allocator_, buffer_, buffer_size_);
-
-  allocator_ = std::move(other.allocator_);
-  buffer_ = other.buffer_;
-  buffer_size_ = other.buffer_size_;
-  size_ = other.size_;
-  front_ = other.front_;
-  back_ = other.back_;
-
-  other.buffer_ = nullptr;
-  other.buffer_size_ = 0;
-  other.size_ = 0;
-  other.front_ = 0;
-  other.back_ = 0;
-
-  return *this;
-}
-
-
-template<typename T, typename Allocator>
-typename Deque<T, Allocator>::reference Deque<T, Allocator>::operator[](size_type index)
-{
-  return buffer_[next_index(front_ + index)];
-}
-
-template<typename T, typename Allocator>
-typename Deque<T, Allocator>::const_reference Deque<T, Allocator>::operator[](size_type index) const
-{
-  return buffer_[next_index(front_ + index)];
-}
-
-template<typename T, typename Allocator>
-typename Deque<T, Allocator>::reference Deque<T, Allocator>::at(size_type index)
-{
-  if (index >= size_) {
-    throw std::out_of_range("Deque<T>::at: index out of range");
-  }
-  return buffer_[next_index(front_ + index)];
-}
-
-template<typename T, typename Allocator>
-typename Deque<T, Allocator>::const_reference Deque<T, Allocator>::at(size_type index) const
-{
-  if (index >= size_) {
-    throw std::out_of_range("Deque<T>::at: index out of range");
-  }
-  return buffer_[next_index(front_ + index)];
-}
-
-template<typename T, typename Allocator>
-typename Deque<T, Allocator>::reference Deque<T, Allocator>::front()
-{
-  return buffer_[front_];
-}
-
-template<typename T, typename Allocator>
-typename Deque<T, Allocator>::const_reference Deque<T, Allocator>::front() const
-{
-  return buffer_[front_];
-}
-
-template<typename T, typename Allocator>
-typename Deque<T, Allocator>::reference Deque<T, Allocator>::back()
-{
-  return buffer_[prev_index(back_)];
-}
-
-template<typename T, typename Allocator>
-typename Deque<T, Allocator>::const_reference Deque<T, Allocator>::back() const
-{
-  return buffer_[prev_index(back_)];
-}
-
-
-template<typename T, typename Allocator>
-bool Deque<T, Allocator>::empty() const
-{
-  return size_ == 0;
-}
-
-template<typename T, typename Allocator>
-typename Deque<T, Allocator>::size_type Deque<T, Allocator>::size() const
-{
-  return size_;
-}
-
-
-template<typename T, typename Allocator>
-void Deque<T, Allocator>::push_back(const T& value)
-{
-  if (size_ == buffer_size_) {
-    reallocate();
-  }
-  allocator_traits::construct(allocator_, std::addressof(buffer_[back_]), value);
-  back_ = next_index(back_ + 1);
-  ++size_;
-}
-
-template<typename T, typename Allocator>
-void Deque<T, Allocator>::push_back(T&& value) {
-  if (size_ == buffer_size_) {
-  }
-  reallocate();
-}
-  allocator_traits::construct(allocator_, std::addressof(buffer_[back_]), std::move(value));
-  back_ = next_index(back_ + 1);
-  ++size_;
-}
-
-template<typename T, typename Allocator>
-void Deque<T, Allocator>::push_front(const T& value)
-{
-  if (size_ == buffer_size_) {
-    reallocate();
-  }
-  front_ = prev_index(front_);
-  allocator_traits::construct(allocator_, std::addressof(buffer_[front_]), value);
-  ++size_;
-}
-
-template<typename T, typename Allocator>
-void Deque<T, Allocator>::push_front(T&& value)
-{
-  if (size_ == buffer_size_) {
-    reallocate();
-  }
-  front_ = prev_index(front_);
-  allocator_traits::construct(allocator_, std::addressof(buffer_[front_]), std::move(value));
-  ++size_;
-}
-
-template<typename T, typename Allocator>
-template <typename... Args>
-typename Deque<T, Allocator>::reference Deque<T, Allocator>::emplace_back(Args&&... args)
-{
-  if (size_ == buffer_size_) {
-    reallocate();
-  }
-  allocator_traits::construct(allocator_, std::addressof(buffer_[back_]), std::forward<Args>(args)...);
-  back_ = next_index(back_ + 1);
-  ++size_;
-
-  return buffer_[prev_index(back_)];
-}
-
-template<typename T, typename Allocator>
-template <typename... Args>
-typename Deque<T, Allocator>::reference Deque<T, Allocator>::emplace_front(Args&&... args)
-{
-  if (size_ == buffer_size_) {
-    reallocate();
-  }
-  front_ = prev_index(front_);
-  allocator_traits::construct(allocator_, std::addressof(buffer_[front_]), std::forward<Args>(args)...);
-  ++size_;
-
-  return buffer_[front_];
-}
-
-template<typename T, typename Allocator>
-void Deque<T, Allocator>::pop_back()
-{
-  if (size_ == 0) {
-    return;
-  }
-  allocator_traits::destroy(allocator_, std::addressof(buffer_[prev_index(back_)]));
-  back_ = prev_index(back_);
-  --size_;
-}
-
-template<typename T, typename Allocator>
-void Deque<T, Allocator>::pop_front()
-{
-  if (size_ == 0) {
-    return;
-  }
-  allocator_traits::destroy(allocator_, std::addressof(buffer_[front_]));
-  front_ = next_index(front_);
-  --size_;
-}
-
-template<typename T, typename Allocator>
-void Deque<T, Allocator>::clear()
-{
-  destroy_elements();
-  front_ = 0;
-  back_ = 0;
-  size_ = 0;
-}
-
-
-template<typename T, typename Allocator>
-typename Deque<T, Allocator>::iterator Deque<T, Allocator>::begin() noexcept
-{
-  return buffer_ + front_;
-}
-
-template<typename T, typename Allocator>
-typename Deque<T, Allocator>::const_iterator Deque<T, Allocator>::begin() const noexcept
-{
-  return buffer_ + front_;
-}
-
-template<typename T, typename Allocator>
-typename Deque<T, Allocator>::const_iterator Deque<T, Allocator>::cbegin() const noexcept
-{
-  return buffer_ + front_;
-}
-
-template<typename T, typename Allocator>
-typename Deque<T, Allocator>::iterator Deque<T, Allocator>::end() noexcept
-{
-  return buffer_ + back_;
-}
-
-template<typename T, typename Allocator>
-typename Deque<T, Allocator>::const_iterator Deque<T, Allocator>::end() const noexcept
-{
-  return buffer_ + back_;
-}
-
-template<typename T, typename Allocator>
-typename Deque<T, Allocator>::const_iterator Deque<T, Allocator>::cend() const noexcept
-{
-  return buffer_ + back_;
-}
-
-template<typename T, typename Allocator>
-typename Deque<T, Allocator>::reverse_iterator Deque<T, Allocator>::rbegin() noexcept
-{
-  return reverse_iterator(end());
-}
-
-template<typename T, typename Allocator>
-typename Deque<T, Allocator>::const_reverse_iterator Deque<T, Allocator>::rbegin() const noexcept
-{
-  return const_reverse_iterator(end());
-}
-
-template<typename T, typename Allocator>
-typename Deque<T, Allocator>::const_reverse_iterator Deque<T, Allocator>::crbegin() const noexcept
-{
-  return const_reverse_iterator(end());
-}
-
-template<typename T, typename Allocator>
-typename Deque<T, Allocator>::reverse_iterator Deque<T, Allocator>::rend() noexcept
-{
-  return reverse_iterator(begin());
-}
-
-template<typename T, typename Allocator>
-typename Deque<T, Allocator>::const_reverse_iterator Deque<T, Allocator>::rend() const noexcept
-{
-  return const_reverse_iterator(begin());
-}
-
-template<typename T, typename Allocator>
-typename Deque<T, Allocator>::const_reverse_iterator Deque<T, Allocator>::crend() const noexcept
-{
-  return const_reverse_iterator(begin());
-}
-
-
-template<typename T, typename Allocator>
-typename Deque<T, Allocator>::size_type Deque<T, Allocator>::next_index(size_type index) const noexcept
-{
-  return index >= buffer_size_ ? index - buffer_size_ : index;
-}
-
-template<typename T, typename Allocator>
-typename Deque<T, Allocator>::size_type Deque<T, Allocator>::prev_index(size_type index) const noexcept
-{
-  return index == 0 ? buffer_size_ - 1 : index - 1;
-}
-
-template<typename T, typename Allocator>
-typename Deque<T, Allocator>::size_type Deque<T, Allocator>::get_new_capacity(size_type required_capacity) const
-{
-  size_type new_capacity = buffer_size_;
-  while (new_capacity < required_capacity) {
-    new_capacity <<= 1;
-  }
-  return new_capacity;
-}
-
-template<typename T, typename Allocator>
-void Deque<T, Allocator>::reallocate()
-{
-  size_type new_capacity = get_new_capacity(size_ + 1);
-  pointer new_buffer = allocator_traits::allocate(allocator_, new_capacity);
-
-  size_type i = 0;
-  try {
-    for (; i < size_; ++i) {
-      allocator_traits::construct(allocator_, std::addressof(new_buffer[i]), std::move(buffer_[next_index(front_ + i)]));
-      allocator_traits::destroy(allocator_, std::addressof(buffer_[next_index(front_ + i)]));
-    }
-  } catch (...) {
-    for (size_type j = 0; j < i; ++j) {
-      allocator_traits::destroy(allocator_, std::addressof(new_buffer[j]));
-    }
-    allocator_traits::deallocate(allocator_, new_buffer, new_capacity);
-    throw;
-  }
-
-  pointer old_buffer = buffer_;
-  size_type old_size = size_;
-  size_type old_front = front_;
-  size_type old_back = back_;
-
-  buffer_ = new_buffer;
-  buffer_size_ = new_capacity;
-  size_ = old_size;
-  front_ = 0;
-  back_ = old_size;
-
-  allocator_traits::deallocate(allocator_, old_buffer, old_size);
-}
-
-template<typename T, typename Allocator>
-void Deque<T, Allocator>::destroy_elements() noexcept
-{
-  for (size_type i = 0; i < size_; ++i) {
-    allocator_traits::destroy(allocator_,
-                              std::addressof(
-                                  buffer_[next_index(front_ + i)]));
-  }
-}
