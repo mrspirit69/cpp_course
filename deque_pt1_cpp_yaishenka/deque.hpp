@@ -21,7 +21,7 @@ class Deque {
 
   Deque(size_t count) : Deque(count, T()) {}
 
-  Deque(size_t count, const T& value) : Deque() {
+  Deque(size_t count, const T& value) {
     for (size_t i = 0; i < count; ++i) {
       push_back(value);
     }
@@ -69,7 +69,7 @@ class Deque {
 
   void push_back(const T& value) {
     if (backIndex_ == data_.size() * 4) {
-      data_.emplace_back();
+      data_.push_back();
     }
     data_[backIndex_ / 4][backIndex_ % 4] = value;
     ++backIndex_;
@@ -87,7 +87,7 @@ class Deque {
   void push_front(const T& value) {
     if (frontIndex_ == 0) {
       if (backIndex_ == data_.size() * 4) {
-        data_.emplace_back();
+        data_.push_back();
       }
       for (size_t i = backIndex_; i > 0; --i) {
         data_[i / 4][i % 4] = data_[(i - 1) / 4][(i - 1) % 4];
