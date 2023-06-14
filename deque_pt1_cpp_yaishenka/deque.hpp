@@ -206,7 +206,7 @@ class Deque {
 
   using iterator = Iterator;
   using reverse_iterator = std::reverse_iterator<Iterator>;
-  using const_iterator = Iterator;
+  using const_iterator = const Iterator;
   using const_reverse_iterator = std::reverse_iterator<const_iterator>;
 
   Iterator begin() { return Iterator(this, 0); }
