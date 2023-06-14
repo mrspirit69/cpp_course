@@ -5,7 +5,7 @@
 template <typename T>
 class Deque {
  private:
-  std::vector<std::vector<T, 4>> data_;
+  std::vector<std::array<T, 4>> data_;
   size_t frontIndex_;
   size_t backIndex_;
   size_t numElements_;
