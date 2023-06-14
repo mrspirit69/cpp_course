@@ -68,10 +68,12 @@ class Deque {
   }
 
   void push_back(const T& value) {
-    if (data_.empty() || data_.back().size() == 4) {
-      data_.emplace_back(std::array<T, 4>());
+    if (backIndex_ == data_.size() * 4) {
+      data_.emplace_back();
     }
-    data_.back()[data_.back().size()] = value;
+    data_[backIndex_ / 4][backIndex_ % 4] = value;
+    ++backIndex_;
+    ++numElements_;
   }
 
   void pop_back() {
