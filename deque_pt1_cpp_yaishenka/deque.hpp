@@ -83,6 +83,7 @@ class Deque {
     if (backIndex_ % 4 == 0) {
       data_.pop_back();
       --backIndex_;
+      --numElements_;
     }
     data_[backIndex_ / 4].pop_back();
     --backIndex_;
@@ -109,6 +110,7 @@ class Deque {
     if (frontIndex_ % 4 == 0) {
       data_.pop_back();
       ++frontIndex_;
+      --numElements_;
     }
     ++frontIndex_;
     --numElements_;
