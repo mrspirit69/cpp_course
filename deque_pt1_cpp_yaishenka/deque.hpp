@@ -131,6 +131,11 @@ class Deque {
     using difference_type = std::ptrdiff_t;
 
     Iterator(Deque* deque, size_t index) : deque_(deque), index_(index) {}
+    const Iterator& operator=(const Iterator& iter) {
+      index_ = iter.index_;
+      return *this;
+    }
+    Iterator(const Iterator& iter) : deque_(iter.deque_), index_(iter.index_) {}
 
     Iterator& operator++() {
       ++index_;
@@ -209,11 +214,11 @@ class Deque {
   Iterator end() { return Iterator(this, numElements_); }
 
   const_iterator begin() const {
-    return const_iterator(const_cast<Deque*>(this));
+    return const_iterator(const_cast<Deque*>(this), 0);
   }
 
   const_iterator end() const {
-    return const_iterator(const_cast<Deque*>(this));
+    return const_iterator(const_cast<Deque*>(this), numElements_);
   }
 
   const_iterator cbegin() const { return begin(); }
