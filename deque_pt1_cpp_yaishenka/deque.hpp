@@ -19,7 +19,7 @@ class Deque {
         backIndex_(other.backIndex_),
         numElements_(other.numElements_) {}
 
-  Deque(size_t count) : Deque(count) {}
+  Deque(size_t count) : Deque(count, T) {}
 
   Deque(size_t count, const T& value) {
     for (size_t i = 0; i < count; ++i) {
