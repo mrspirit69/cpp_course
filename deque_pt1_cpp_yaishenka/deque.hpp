@@ -209,11 +209,11 @@ class Deque {
   Iterator end() { return Iterator(this, numElements_); }
 
   const_iterator begin() const {
-    return const_iterator(const_cast<Deque*>(this), 0);
+    return const_iterator(const_cast<Deque*>(this));
   }
 
   const_iterator end() const {
-    return const_iterator(const_cast<Deque*>(this), numElements_);
+    return const_iterator(const_cast<Deque*>(this));
   }
 
   const_iterator cbegin() const { return begin(); }
