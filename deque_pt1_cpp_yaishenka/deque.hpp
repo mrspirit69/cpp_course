@@ -48,27 +48,27 @@ class Deque {
   }
 
   T& operator[](size_t index) {
-    if (index_ >= numElements_) {
+    if (index >= numElements_) {
       throw std::out_of_range("Index out of range");
     }
-    size_t data_index = (frontIndex_ + index_) / 4;
-    size_t element_index = (frontIndex_ + index_) % 4;
+    size_t data_index = (frontIndex_ + index) / 4;
+    size_t element_index = (frontIndex_ + index) % 4;
     return data_[data_index][element_index];
   }
 
   const T& operator[](size_t index) const {
-    return const_cast<Deque*>(this)->operator[](index_);
+    return const_cast<Deque*>(this)->operator[](index);
   }
 
   T& at(size_t index) {
-    if (index_ >= numElements_) {
+    if (index >= numElements_) {
       throw std::out_of_range("Index out of range");
     }
-    return operator[](index_);
+    return operator[](index);
   }
 
   const T& at(size_t index) const {
-    return const_cast<Deque*>(this)->at(index_);
+    return const_cast<Deque*>(this)->at(index);
   }
 
   void push_back(const T& value) {
@@ -258,20 +258,20 @@ class Deque {
   Iterator insert(Iterator pos, const T& value) {
     size_t index = pos - begin();
     push_back(value);
-    for (size_t i = numElements_ - 1; i > index_; --i) {
+    for (size_t i = numElements_ - 1; i > index; --i) {
       std::swap(data_[(frontIndex_ + i) / 4][(frontIndex_ + i) % 4],
                 data_[(frontIndex_ + i - 1) / 4][(frontIndex_ + i - 1) % 4]);
     }
-    return Iterator(this, index_);
+    return Iterator(this, index);
   }
 
   Iterator erase(Iterator pos) {
     size_t index = pos - begin();
-    for (size_t i = index_; i < numElements_ - 1; ++i) {
+    for (size_t i = index; i < numElements_ - 1; ++i) {
       std::swap(data_[(frontIndex_ + i) / 4][(frontIndex_ + i) % 4],
                 data_[(frontIndex_ + i + 1) / 4][(frontIndex_ + i + 1) % 4]);
     }
     pop_back();
-    return Iterator(this, index_);
+    return Iterator(this, index);
   }
 };
