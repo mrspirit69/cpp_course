@@ -61,7 +61,7 @@ class Deque {
 
   T& at(size_t index) {
     if (index >= numElements_) {
-      throw std::out_of_range("Index out of range");
+      throw std::out_of_range("out of range");
     }
     return operator[](index);
   }
