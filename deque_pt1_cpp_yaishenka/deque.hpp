@@ -81,7 +81,7 @@ class Deque {
   iterator erase(iterator first, iterator last);
 
  private:
-  static constexpr size_type default_capacity = 16;
+  static constexpr size_type kDefaultCapacity = 16;
 
   Allocator allocator_;
   pointer buffer_;
