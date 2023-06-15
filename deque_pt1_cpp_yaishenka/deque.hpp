@@ -204,15 +204,11 @@ class Deque {
 
   Iterator begin() { return Iterator(this, frontIndex_); }
 
-  Iterator end() { return Iterator(this, backIndex_); }
+  Iterator end() { return Iterator(this, frontIndex_ + numElements_); }
 
-  const_iterator begin() const {
-    return const_iterator(const_cast<Deque*>(this), frontIndex_);
-  }
+  const_iterator begin() const { return const_iterator(this, frontIndex_); }
 
-  const_iterator end() const {
-    return const_iterator(const_cast<Deque*>(this), backIndex_);
-  }
+  const_iterator end() const { return const_iterator(this, frontIndex_ + numElements_); }
 
   const_iterator cbegin() const { return begin(); }
 
@@ -222,13 +218,9 @@ class Deque {
 
   reverse_iterator rend() { return reverse_iterator(begin()); }
 
-  const_reverse_iterator rbegin() const {
-    return const_reverse_iterator(end());
-  }
+  const_reverse_iterator rbegin() const { return const_reverse_iterator(end()); }
 
-  const_reverse_iterator rend() const {
-    return const_reverse_iterator(begin());
-  }
+  const_reverse_iterator rend() const { return const_reverse_iterator(begin()); }
 
   const_reverse_iterator crbegin() const { return rbegin(); }
 
