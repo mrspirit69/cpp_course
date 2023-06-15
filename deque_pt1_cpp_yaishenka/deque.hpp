@@ -73,6 +73,8 @@ class Deque {
   void push_back(const T& value) {
     if (backIndex_ == data_.size() * 4) {
       data_.push_back(std::vector<T>());
+      ++backIndex_;
+      ++numElements_;
     }
     data_[backIndex_ / 4].push_back(value);
     ++backIndex_;
@@ -202,16 +204,16 @@ class Deque {
   using const_iterator = Iterator;
   using const_reverse_iterator = std::reverse_iterator<const_iterator>;
 
-  Iterator begin() { return Iterator(this, frontIndex_); }
+  Iterator begin() { return Iterator(this, 0); }
 
-  Iterator end() { return Iterator(this, frontIndex_ + numElements_); }
+  Iterator end() { return Iterator(this, numElements_); }
 
   const_iterator begin() const {
-    return const_iterator(const_cast<Deque*>(this), frontIndex_);
+    return const_iterator(const_cast<Deque*>(this), 0);
   }
 
   const_iterator end() const {
-    return const_iterator(const_cast<Deque*>(this), frontIndex_ + numElements_);
+    return const_iterator(const_cast<Deque*>(this), numElements_);
   }
 
   const_iterator cbegin() const { return begin(); }
