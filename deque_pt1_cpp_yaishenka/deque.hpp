@@ -206,10 +206,12 @@ class Deque {
 
   Iterator end() { return Iterator(this, frontIndex_ + numElements_); }
 
-  const_iterator begin() const { return const_iterator(this, frontIndex_); }
+  const_iterator begin() const {
+    return const_iterator(const_cast<Deque*>(this), frontIndex_);
+  }
 
   const_iterator end() const {
-    return const_iterator(this, frontIndex_ + numElements_);
+    return const_iterator(const_cast<Deque*>(this), frontIndex_ + numElements_);
   }
 
   const_iterator cbegin() const { return begin(); }
