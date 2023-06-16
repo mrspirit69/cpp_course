@@ -272,17 +272,17 @@ typename List<T, Allocator>::iterator List<T, Allocator>::emplace(
 
 template <typename T, typename Allocator>
 void List<T, Allocator>::push_back(const T& value) {
-  emplace(end_, value);
+  emplace(--end_, value);
 }
 
 template <typename T, typename Allocator>
 void List<T, Allocator>::push_back(T&& value) {
-  emplace(end_, std::move(value));
+  emplace(--end_, std::move(value));
 }
 
 template <typename T, typename Allocator>
 void List<T, Allocator>::push_back() {
-  emplace(end_);
+  emplace(--end_);
 }
 
 template <typename T, typename Allocator>
