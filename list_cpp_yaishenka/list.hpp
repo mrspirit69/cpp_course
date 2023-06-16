@@ -53,7 +53,7 @@ class List {
   {
     if (this != &other) {
       if (std::allocator_traits<Allocator>::propagate_on_container_copy_assignment::value) {
-        allocator = other.allocator;
+        allocator_ = other.allocator;
       }
       clear();
       insert_copy(other);
@@ -221,15 +221,15 @@ class List {
   template<typename... Args>
   Node* create_node(Args&&... args)
   {
-    Node* new_node = std::allocator_traits<Allocator>::allocate(allocator, 1);
-    std::allocator_traits<Allocator>::construct(allocator, new_node, std::forward<Args>(args)...);
+    Node* new_node = std::allocator_traits<Allocator>::allocate(allocator_, 1);
+    std::allocator_traits<Allocator>::construct(allocator_, new_node, std::forward<Args>(args)...);
     return new_node;
   }
 
   void destroy_node(Node* node)
   {
-    std::allocator_traits<Allocator>::destroy(allocator, node);
-    std::allocator_traits<Allocator>::deallocate(allocator, node, 1);
+    std::allocator_traits<Allocator>::destroy(allocator_, node);
+    std::allocator_traits<Allocator>::deallocate(allocator_, node, 1);
   }
 
   void insert_default_initialized(size_t count, const T& value = T())
