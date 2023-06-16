@@ -23,6 +23,24 @@ class List {
   size_t size_;
   void add_elements(const List& arg_list);
   void swap(List<T, Allocator>& arg_list) noexcept;
+  void put_after(Node* ptr, const T& value) {
+    Node* tmp = node_alloc_traits::allocate(alloc_n_, 1);
+    node_alloc_traits::construct(alloc_n_, tmp, value, ptr, ptr->front);
+
+    ptr->front = tmp;
+    tmp->front->back = tmp;
+    ++sz_;
+  }
+  void put_after(Node* ptr, T&& value) {
+    Node* tmp = node_alloc_traits::allocate(alloc_n_, 1);
+    node_alloc_traits::construct(alloc_n_, tmp, std::move(value), ptr,
+                                 ptr->front);
+
+    ptr->front = tmp;
+    tmp->front->back = tmp;
+
+    ++sz_;
+  }
 
  public:
   using value_type = T;
@@ -272,17 +290,17 @@ typename List<T, Allocator>::iterator List<T, Allocator>::emplace(
 
 template <typename T, typename Allocator>
 void List<T, Allocator>::push_back(const T& value) {
-  emplace(end_, value);
+  put_after(minor_node_, value);
 }
 
 template <typename T, typename Allocator>
 void List<T, Allocator>::push_back(T&& value) {
-  emplace(end_, std::move(value));
+  put_after(minor_node_, std::move(value));
 }
 
 template <typename T, typename Allocator>
 void List<T, Allocator>::push_back() {
-  emplace(end_);
+  put_after(minor_node_, T());
 }
 
 template <typename T, typename Allocator>
