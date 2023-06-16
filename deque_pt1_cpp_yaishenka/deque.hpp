@@ -113,6 +113,7 @@ class Deque {
     using pointer = T*;
     using reference = T&;
     using iterator_category = std::random_access_iterator_tag;
+    using difference_type = std::ptrdiff_t;
 
     Iterator() : deque_(nullptr), index_(0) {}
 
@@ -183,90 +184,6 @@ class Deque {
     }
   };
 
-  class ConstIterator {
-   private:
-    friend class Deque<T>;
-    const Deque* deque_;
-    size_t index_;
-
-    const_iterator(const Deque* deque, size_t index) : deque_(deque), index_(index) {}
-
-   public:
-    using value_type = T;
-    using pointer = const T*;
-    using reference = const T&;
-    using iterator_category = std::random_access_iterator_tag;
-
-    const_iterator() : deque_(nullptr), index_(0) {}
-
-    const_iterator(const Iterator& other) : deque_(other.deque_), index_(other.index_) {}
-
-    const_iterator& operator++() {
-      ++index_;
-      return *this;
-    }
-
-    const_iterator operator++(int) {
-      const_iterator temp(*this);
-      ++index_;
-      return temp;
-    }
-
-    const_iterator& operator--() {
-      --index_;
-      return *this;
-    }
-
-    const_iterator operator--(int) {
-      const_iterator temp(*this);
-      --index_;
-      return temp;
-    }
-
-    const_iterator operator+(size_t n) const {
-      return const_iterator(deque_, index_ + n);
-    }
-
-    const_iterator operator-(size_t n) const {
-      return const_iterator(deque_, index_ - n);
-    }
-
-    Iterator operator-(const const_iterator& other) const {
-      return (index_ - other.index_);
-    }
-
-    bool operator<(const const_iterator& other) const {
-      return index_ < other.index_;
-    }
-
-    bool operator>(const const_iterator& other) const {
-      return index_ > other.index_;
-    }
-
-    bool operator<=(const const_iterator& other) const {
-      return index_ <= other.index_;
-    }
-
-    bool operator>=(const const_iterator& other) const {
-      return index_ >= other.index_;
-    }
-
-    bool operator==(const const_iterator& other) const {
-      return index_ == other.index_;
-    }
-
-    bool operator!=(const const_iterator& other) const {
-      return index_ != other.index_;
-    }
-
-    const T& operator*() const {
-      return (*deque_)[index_];
-    }
-
-    const T* operator->() const {
-      return &(operator*());
-    }
-  };
   using iterator = Iterator;
   using const_iterator = Iterator;
   using reverse_iterator = std::reverse_iterator<Iterator>;
