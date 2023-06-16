@@ -4,21 +4,15 @@
 template <typename T, typename Allocator = std::allocator<T>>
 class List {
  private:
-  struct BaseNode {
-    BaseNode* prev;
-    BaseNode* next;
-
-    BaseNode() : prev(this), next(this) {}
-  };
-
-  BaseNode minor_node_;
-
-  struct Node : BaseNode {
+  struct Node {
     T value;
-    Node() = default;
+    Node* prev;
+    Node* next;
 
-    Node(const T& value) : value(value) {}
+    Node(T value = T(), Node* prev = nullptr, Node* next = nullptr) : value(value), prev(prev), next(next) {}
   };
+
+  Node* minor_node_;
 
   size_t size_;
   void add_elements(const List& arg_list);
