@@ -16,41 +16,35 @@ class List {
  public:
   using value_type = T;
   using allocator_type = Allocator;
-  using iterator = typename std::allocator_traits<Allocator>::template rebind_alloc<Node>;
+  using iterator =
+      typename std::allocator_traits<Allocator>::template rebind_alloc<Node>;
 
   List() : head_(nullptr), tail_(nullptr) {}
 
   List(size_t count, const T& value = T(), const Allocator& alloc = Allocator())
-      : List(alloc)
-  {
+      : List(alloc) {
     insert_default_initialized(count, value);
   }
 
   explicit List(size_t count, const Allocator& alloc = Allocator())
-      : List(alloc)
-  {
+      : List(alloc) {
     insert_default_initialized(count);
   }
 
   List(const List& other)
-      : List(std::allocator_traits<Allocator>::select_on_container_copy_construction(other.allocator))
-  {
+      : List(std::allocator_traits<Allocator>::
+          select_on_container_copy_construction(other.allocator)) {
     insert_copy(other);
   }
 
   List(std::initializer_list<T> init, const Allocator& alloc = Allocator())
-      : List(alloc)
-  {
+      : List(alloc) {
     insert_range(init.begin(), init.end());
   }
 
-  ~List()
-  {
-    clear();
-  }
+  ~List() { clear(); }
 
-  List& operator=(const List& other)
-  {
+  List& operator=(const List& other) {
     if (this != &other) {
       if (std::allocator_traits<Allocator>::propagate_on_container_copy_assignment::value) {
         allocator_ = other.allocator;
@@ -61,33 +55,17 @@ class List {
     return *this;
   }
 
-  T& front()
-  {
-    return head_->data;
-  }
+  T& front() { return head_->data; }
 
-  const T& front() const
-  {
-    return head_->data;
-  }
+  const T& front() const { return head_->data; }
 
-  T& back()
-  {
-    return tail_->data;
-  }
+  T& back() { return tail_->data; }
 
-  const T& back() const
-  {
-    return tail_->data;
-  }
+  const T& back() const { return tail_->data; }
 
-  bool empty() const
-  {
-    return head_ == nullptr;
-  }
+  bool empty() const { return head_ == nullptr; }
 
-  size_t size() const
-  {
+  size_t size() const {
     size_t count = 0;
     Node* current = head_;
     while (current) {
@@ -97,28 +75,15 @@ class List {
     return count;
   }
 
-  void push_back(const T& value)
-  {
-    insert_back(value);
-  }
+  void push_back(const T& value) { insert_back(value); }
 
-  void push_back(T&& value)
-  {
-    insert_back(std::move(value));
-  }
+  void push_back(T&& value) { insert_back(std::move(value)); }
 
-  void push_front(const T& value)
-  {
-    insert_front(value);
-  }
+  void push_front(const T& value) { insert_front(value); }
 
-  void push_front(T&& value)
-  {
-    insert_front(std::move(value));
-  }
+  void push_front(T&& value) { insert_front(std::move(value)); }
 
-  void pop_back()
-  {
+  void pop_back() {
     if (!empty()) {
       Node* node = tail_;
       tail_ = tail_->prev;
@@ -131,8 +96,7 @@ class List {
     }
   }
 
-  void pop_front()
-  {
+  void pop_front() {
     if (!empty()) {
       Node* node = head_;
       head_ = head_->next;
@@ -145,33 +109,20 @@ class List {
     }
   }
 
-  iterator begin()
-  {
-    return iterator(head_);
-  }
+  iterator begin() { return iterator(head_); }
 
-  iterator end()
-  {
-    return iterator(nullptr);
-  }
+  iterator end() { return iterator(nullptr); }
 
-  iterator cbegin() const
-  {
-    return iterator(head_);
-  }
+  iterator cbegin() const { return iterator(head_); }
 
-  iterator cend() const
-  {
-    return iterator(nullptr);
-  }
+  iterator cend() const { return iterator(nullptr); }
 
  private:
   Node* head_;
   Node* tail_;
   Allocator allocator_;
 
-  void insert_back(const T& value)
-  {
+  void insert_back(const T& value) {
     Node* new_node = create_node(value);
     if (empty()) {
       head_ = new_node;
@@ -182,8 +133,7 @@ class List {
     tail_ = new_node;
   }
 
-  void insert_back(T&& value)
-  {
+  void insert_back(T&& value) {
     Node* new_node = create_node(std::move(value));
     if (empty()) {
       head_ = new_node;
@@ -194,8 +144,7 @@ class List {
     tail_ = new_node;
   }
 
-  void insert_front(const T& value)
-  {
+  void insert_front(const T& value) {
     Node* new_node = create_node(value);
     if (empty()) {
       tail_ = new_node;
@@ -206,8 +155,7 @@ class List {
     head_ = new_node;
   }
 
-  void insert_front(T&& value)
-  {
+  void insert_front(T&& value) {
     Node* new_node = create_node(std::move(value));
     if (empty()) {
       tail_ = new_node;
@@ -219,28 +167,24 @@ class List {
   }
 
   template<typename... Args>
-  Node* create_node(Args&&... args)
-  {
+  Node* create_node(Args&&... args) {
     Node* new_node = std::allocator_traits<Allocator>::allocate(allocator_, 1);
     std::allocator_traits<Allocator>::construct(allocator_, new_node, std::forward<Args>(args)...);
     return new_node;
   }
 
-  void destroy_node(Node* node)
-  {
+  void destroy_node(Node* node) {
     std::allocator_traits<Allocator>::destroy(allocator_, node);
     std::allocator_traits<Allocator>::deallocate(allocator_, node, 1);
   }
 
-  void insert_default_initialized(size_t count, const T& value = T())
-  {
+  void insert_default_initialized(size_t count, const T& value = T()) {
     for (size_t i = 0; i < count; ++i) {
       insert_back(value);
     }
   }
 
-  void insert_copy(const List& other)
-  {
+  void insert_copy(const List& other) {
     Node* current = other.head_;
     while (current) {
       insert_back(current->data);
@@ -249,16 +193,14 @@ class List {
   }
 
   template<typename InputIt>
-  void insert_range(InputIt first, InputIt last)
-  {
+  void insert_range(InputIt first, InputIt last) {
     while (first != last) {
       insert_back(*first);
       ++first;
     }
   }
 
-  void clear()
-  {
+  void clear() {
     Node* current = head_;
     while (current) {
       Node* next = current->next;
