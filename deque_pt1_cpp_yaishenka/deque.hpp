@@ -102,7 +102,7 @@ class Deque {
     } else {
       --frontIndex_;
     }
-    data_[frontIndex_ / 4][frontIndex_ % 4] = value;
+    data_[frontIndex_ / 4][(frontIndex_ - 1) % 4] = value;
     ++numElements_;
   }
 
