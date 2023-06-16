@@ -33,9 +33,7 @@ class List {
   }
   void put_after(Node* ptr, T&& value) {
     Node* tmp = alloc_traits::allocate(allocator_, 1);
-    alloc_traits::construct(allocator_, tmp, std::move(value), ptr,
-                                 ptr->front);
-
+    alloc_traits::construct(allocator_, tmp, std::move(value), ptr, ptr->front);
     ptr->next = tmp;
     tmp->next->prev = tmp;
 
