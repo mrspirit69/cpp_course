@@ -33,7 +33,7 @@ class List {
 
   List(const List& other)
       : List(std::allocator_traits<Allocator>::
-                select_on_container_copy_construction(other.allocator)) {
+                 select_on_container_copy_construction(other.allocator)) {
     insert_copy(other);
   }
 
@@ -47,7 +47,7 @@ class List {
   List& operator=(const List& other) {
     if (this != &other) {
       if (std::allocator_traits<
-          Allocator>::propagate_on_container_copy_assignment::value) {
+              Allocator>::propagate_on_container_copy_assignment::value) {
         allocator_ = other.allocator;
       }
       clear();
