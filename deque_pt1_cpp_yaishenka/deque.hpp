@@ -189,15 +189,23 @@ class Deque {
 
   reverse_iterator rbegin() { return reverse_iterator(end()); }
 
-  const_reverse_iterator rbegin() const { return const_reverse_iterator(end()); }
+  const_reverse_iterator rbegin() const {
+    return const_reverse_iterator(end());
+  }
 
-  const_reverse_iterator crbegin() const { return const_reverse_iterator(end()); }
+  const_reverse_iterator crbegin() const {
+    return const_reverse_iterator(end());
+  }
 
   reverse_iterator rend() { return reverse_iterator(begin()); }
 
-  const_reverse_iterator rend() const { return const_reverse_iterator(begin()); }
+  const_reverse_iterator rend() const {
+    return const_reverse_iterator(begin());
+  }
 
-  const_reverse_iterator crend() const { return const_reverse_iterator(begin()); }
+  const_reverse_iterator crend() const {
+    return const_reverse_iterator(begin());
+  }
 
   Iterator insert(iterator pos, const T& value) {
     size_t index = pos - begin();
