@@ -99,10 +99,11 @@ class Deque {
       for (size_t i = backIndex_; i > 0; --i) {
         data_[i / 4][i % 4] = data_[(i - 1) / 4][(i - 1) % 4];
       }
+      frontIndex_ -=
     } else {
       --frontIndex_;
     }
-    data_[frontIndex_ / 4][(frontIndex_ - 1) % 4] = value;
+    data_[frontIndex_ / 4][frontIndex_ % 4] = value;
     ++numElements_;
   }
 
