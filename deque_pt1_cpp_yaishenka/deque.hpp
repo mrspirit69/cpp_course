@@ -41,28 +41,32 @@ class Deque {
   }
 
   T& operator[](size_t index) {
-    if (index < front_.size())
+    if (index < front_.size()) {
       return front_[front_.size() - index - 1];
-    else
+    } else {
       return back_[index - front_.size()];
+    }
   }
 
   const T& operator[](size_t index) const {
-    if (index < front_.size())
+    if (index < front_.size()) {
       return front_[front_.size() - index - 1];
-    else
+    } else {
       return back_[index - front_.size()];
+    }
   }
 
   T& at(size_t index) {
-    if (index >= size())
+    if (index >= size()) {
       throw std::out_of_range("Index out of range");
+    }
     return (*this)[index];
   }
 
   const T& at(size_t index) const {
-    if (index >= size())
+    if (index >= size()) {
       throw std::out_of_range("Index out of range");
+    }
     return (*this)[index];
   }
 
@@ -72,8 +76,9 @@ class Deque {
 
   void pop_back() {
     if (back_.empty()) {
-      if (front_.empty())
+      if (front_.empty()) {
         throw std::out_of_range("Deque is empty");
+      }
       front_.pop_back();
     } else {
       back_.pop_back();
@@ -86,8 +91,9 @@ class Deque {
 
   void pop_front() {
     if (front_.empty()) {
-      if (back_.empty())
+      if (back_.empty()) {
         throw std::out_of_range("Deque is empty");
+      }
       back_.pop_back();
     } else {
       front_.pop_back();
@@ -100,7 +106,7 @@ class Deque {
     Deque* deque_;
     size_t index_;
 
-    iterator(Deque* deque, size_t index) : deque_(deque), index_(index) {}
+    Iterator(Deque* deque, size_t index) : deque_(deque), index_(index) {}
 
    public:
     using value_type = T;
@@ -108,7 +114,7 @@ class Deque {
     using reference = T&;
     using iterator_category = std::random_access_iterator_tag;
 
-    iterator() : deque_(nullptr), index_(0) {}
+    Iterator() : deque_(nullptr), index_(0) {}
 
     Iterator& operator++() {
       ++index_;
@@ -140,31 +146,31 @@ class Deque {
       return iterator(deque_, index_ - n);
     }
 
-    Iterator operator-(const iterator& other) const {
+    Iterator operator-(const Iterator& other) const {
       return (index_ - other.index_);
     }
 
-    bool operator<(const iterator& other) const {
+    bool operator<(const Iterator& other) const {
       return index_ < other.index_;
     }
 
-    bool operator>(const iterator& other) const {
+    bool operator>(const Iterator& other) const {
       return index_ > other.index_;
     }
 
-    bool operator<=(const iterator& other) const {
+    bool operator<=(const Iterator& other) const {
       return index_ <= other.index_;
     }
 
-    bool operator>=(const iterator& other) const {
+    bool operator>=(const Iterator& other) const {
       return index_ >= other.index_;
     }
 
-    bool operator==(const iterator& other) const {
+    bool operator==(const Iterator& other) const {
       return index_ == other.index_;
     }
 
-    bool operator!=(const iterator& other) const {
+    bool operator!=(const Iterator& other) const {
       return index_ != other.index_;
     }
 
@@ -177,7 +183,7 @@ class Deque {
     }
   };
 
-  class const_iterator {
+  class ConstIterator {
    private:
     friend class Deque<T>;
     const Deque* deque_;
@@ -193,7 +199,7 @@ class Deque {
 
     const_iterator() : deque_(nullptr), index_(0) {}
 
-    const_iterator(const iterator& other) : deque_(other.deque_), index_(other.index_) {}
+    const_iterator(const Iterator& other) : deque_(other.deque_), index_(other.index_) {}
 
     const_iterator& operator++() {
       ++index_;
@@ -262,6 +268,7 @@ class Deque {
     }
   };
   using iterator = Iterator;
+  using const_iterator = Iterator;
   using reverse_iterator = std::reverse_iterator<Iterator>;
   using const_reverse_iterator = std::reverse_iterator<const_iterator>;
 
