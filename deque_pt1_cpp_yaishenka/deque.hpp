@@ -43,7 +43,8 @@ class Deque {
   T& operator[](size_t index) {
     if (index < front_.size()) {
       return front_[front_.size() - index - 1];
-    } else {
+    }
+    if (index >= front_.size()) {
       return back_[index - front_.size()];
     }
   }
@@ -51,7 +52,8 @@ class Deque {
   const T& operator[](size_t index) const {
     if (index < front_.size()) {
       return front_[front_.size() - index - 1];
-    } else {
+    }
+    if (index >= front_.size()) {
       return back_[index - front_.size()];
     }
   }
