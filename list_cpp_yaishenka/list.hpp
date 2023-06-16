@@ -133,7 +133,7 @@ List<T, Allocator>::List(const Allocator& allocator) noexcept
       begin_(&minor_node_),
       end_(&minor_node_) {}
 
-template <typename T, typename Allocator = std::allocator<T>>
+template <typename T, typename Allocator>
 List<T, Allocator>::List(size_t count, const Allocator& allocator = std::allocator<T>())
     : List<T, Allocator>(allocator) {
   try {
