@@ -92,7 +92,7 @@ class Deque {
 
   void push_front(const T& value) {
     if (frontIndex_ == 0) {
-      if (backIndex_ == data_.size() * 4) {
+      if ((backIndex_ == data_.size() * 4) && (backIndex_ > 0)) {
         data_.push_back(std::vector<T>());
       }
       data_[backIndex_ / 4].push_back(
