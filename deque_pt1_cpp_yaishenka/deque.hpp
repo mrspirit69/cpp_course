@@ -203,14 +203,12 @@ class Deque {
 
   const_iterator cend() const { return end(); }
 
-  reverse_iterator rbegin() {
-    return reverse_iterator(const_cast<Deque*>(this), numElements_ - 1);
-  }
+  reverse_iterator rbegin() { return reverse_iterator(end()); }
 
   reverse_iterator rend() { return reverse_iterator(begin()); }
 
   const_reverse_iterator rbegin() const {
-    return reverse_iterator(const_cast<Deque*>(this), numElements_ - 1);
+    return const_reverse_iterator(end());
   }
 
   const_reverse_iterator rend() const {
