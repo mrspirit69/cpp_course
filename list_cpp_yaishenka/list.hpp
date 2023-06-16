@@ -118,9 +118,9 @@ class List {
 
   iterator cend() const { return iterator(nullptr); }
 
-  iterator rbegin() { return end() }
+  iterator rbegin() { return end(); }
 
-  iterator rend() { return begin() }
+  iterator rend() { return begin(); }
 
  private:
   Node* head_;
