@@ -24,22 +24,22 @@ class List {
   void add_elements(const List& arg_list);
   void swap(List<T, Allocator>& arg_list) noexcept;
   void put_after(Node* ptr, const T& value) {
-    Node* tmp = node_alloc_traits::allocate(alloc_n_, 1);
-    node_alloc_traits::construct(alloc_n_, tmp, value, ptr, ptr->front);
+    Node* tmp = alloc_traits::allocate(allocator_, 1);
+    alloc_traits::construct(allocator_, tmp, value, ptr, ptr->front);
 
     ptr->front = tmp;
     tmp->front->back = tmp;
     ++sz_;
   }
   void put_after(Node* ptr, T&& value) {
-    Node* tmp = node_alloc_traits::allocate(alloc_n_, 1);
-    node_alloc_traits::construct(alloc_n_, tmp, std::move(value), ptr,
+    Node* tmp = alloc_traits::allocate(allocator_, 1);
+    alloc_traits::construct(allocator_, tmp, std::move(value), ptr,
                                  ptr->front);
 
-    ptr->front = tmp;
-    tmp->front->back = tmp;
+    ptr->next = tmp;
+    tmp->next->prev = tmp;
 
-    ++sz_;
+    ++size_;
   }
 
  public:
