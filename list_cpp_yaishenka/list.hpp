@@ -1,7 +1,7 @@
-#include <memory>
 #include <initializer_list>
+#include <memory>
 
-template<typename T, typename Allocator = std::allocator<T>>
+template <typename T, typename Allocator = std::allocator<T>>
 class List {
  private:
   struct Node {
@@ -33,7 +33,7 @@ class List {
 
   List(const List& other)
       : List(std::allocator_traits<Allocator>::
-          select_on_container_copy_construction(other.allocator)) {
+                select_on_container_copy_construction(other.allocator)) {
     insert_copy(other);
   }
 
@@ -46,7 +46,8 @@ class List {
 
   List& operator=(const List& other) {
     if (this != &other) {
-      if (std::allocator_traits<Allocator>::propagate_on_container_copy_assignment::value) {
+      if (std::allocator_traits<
+          Allocator>::propagate_on_container_copy_assignment::value) {
         allocator_ = other.allocator;
       }
       clear();
@@ -166,10 +167,11 @@ class List {
     head_ = new_node;
   }
 
-  template<typename... Args>
+  template <typename... Args>
   Node* create_node(Args&&... args) {
     Node* new_node = std::allocator_traits<Allocator>::allocate(allocator_, 1);
-    std::allocator_traits<Allocator>::construct(allocator_, new_node, std::forward<Args>(args)...);
+    std::allocator_traits<Allocator>::construct(allocator_, new_node,
+                                                std::forward<Args>(args)...);
     return new_node;
   }
 
@@ -192,7 +194,7 @@ class List {
     }
   }
 
-  template<typename InputIt>
+  template <typename InputIt>
   void insert_range(InputIt first, InputIt last) {
     while (first != last) {
       insert_back(*first);
