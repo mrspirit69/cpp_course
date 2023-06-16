@@ -5,7 +5,7 @@
 template <typename T>
 class Deque {
  private:
-  std::vector<std::vector<T>> data_;
+  std::vector<T> data_;
   size_t frontIndex_;
   size_t backIndex_;
   size_t numElements_;
@@ -68,40 +68,28 @@ class Deque {
   }
 
   void push_back(const T& value) {
-    if (backIndex_ == data_.size() * 4) {
-      data_.push_back(std::vector<T>());
+    if (backIndex_ == data_.size()) {
+      data_.push_back(value);
+    } else {
+      data_[backIndex_] = value;
     }
-    data_[backIndex_ / 4].push_back(value);
     ++backIndex_;
     ++numElements_;
   }
 
   void pop_back() {
-    if (backIndex_ % 4 == 0) {
-      data_.pop_back();
-      --backIndex_;
-      --numElements_;
-    }
-    data_[backIndex_ / 4].pop_back();
     --backIndex_;
     --numElements_;
   }
 
   void push_front(const T& value) {
     if (frontIndex_ == 0) {
-      if ((backIndex_ == data_.size() * 4) && (backIndex_ > 0)) {
-        data_.push_back(std::vector<T>());
-      }
-      data_[backIndex_ / 4].push_back(
-          data_[(backIndex_ - 1) / 4][(backIndex_ - 1) % 4]);
-      for (size_t i = backIndex_ - 1; i > 0; --i) {
-        data_[i / 4][i % 4] = data_[(i - 1) / 4][(i - 1) % 4];
-      }
+      data_.insert(data_.begin(), value);
       ++backIndex_;
     } else {
       --frontIndex_;
+      data_[frontIndex_] = value;
     }
-    data_[frontIndex_ / 4][frontIndex_ % 4] = value;
     ++numElements_;
   }
 
