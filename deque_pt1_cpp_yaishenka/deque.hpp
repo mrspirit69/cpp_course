@@ -1,9 +1,9 @@
-#include <iostream>
-#include <vector>
 #include <array>
+#include <iostream>
 #include <stdexcept>
+#include <vector>
 
-template<typename T>
+template <typename T>
 class Deque {
  private:
   std::vector<T> front_;
@@ -32,13 +32,9 @@ class Deque {
     return *this;
   }
 
-  size_t size() const {
-    return front_.size() + back_.size();
-  }
+  size_t size() const { return front_.size() + back_.size(); }
 
-  bool empty() const {
-    return front_.empty() && back_.empty();
-  }
+  bool empty() const { return front_.empty() && back_.empty(); }
 
   T& operator[](size_t index) {
     if (index < front_.size()) {
@@ -72,9 +68,7 @@ class Deque {
     return (*this)[index];
   }
 
-  void push_back(const T& value) {
-    back_.push_back(value);
-  }
+  void push_back(const T& value) { back_.push_back(value); }
 
   void pop_back() {
     if (back_.empty()) {
@@ -87,9 +81,7 @@ class Deque {
     }
   }
 
-  void push_front(const T& value) {
-    front_.push_back(value);
-  }
+  void push_front(const T& value) { front_.push_back(value); }
 
   void pop_front() {
     if (front_.empty()) {
@@ -141,13 +133,9 @@ class Deque {
       return temp;
     }
 
-    Iterator operator+(size_t n) const {
-      return iterator(deque_, index_ + n);
-    }
+    Iterator operator+(size_t n) const { return iterator(deque_, index_ + n); }
 
-    Iterator operator-(size_t n) const {
-      return iterator(deque_, index_ - n);
-    }
+    Iterator operator-(size_t n) const { return iterator(deque_, index_ - n); }
 
     Iterator operator-(const Iterator& other) const {
       return (index_ - other.index_);
@@ -177,13 +165,9 @@ class Deque {
       return index_ != other.index_;
     }
 
-    T& operator*() const {
-      return (*deque_)[index_];
-    }
+    T& operator*() const { return (*deque_)[index_]; }
 
-    T* operator->() const {
-      return &(operator*());
-    }
+    T* operator->() const { return &(operator*()); }
   };
 
   using iterator = Iterator;
@@ -191,53 +175,29 @@ class Deque {
   using reverse_iterator = std::reverse_iterator<Iterator>;
   using const_reverse_iterator = std::reverse_iterator<const_iterator>;
 
-  iterator begin() {
-    return iterator(this, 0);
-  }
+  iterator begin() { return iterator(this, 0); }
 
-  const_iterator begin() const {
-    return const_iterator(this, 0);
-  }
+  const_iterator begin() const { return const_iterator(this, 0); }
 
-  const_iterator cbegin() const {
-    return const_iterator(this, 0);
-  }
+  const_iterator cbegin() const { return const_iterator(this, 0); }
 
-  iterator end() {
-    return iterator(this, size());
-  }
+  iterator end() { return iterator(this, size()); }
 
-  const_iterator end() const {
-    return const_iterator(this, size());
-  }
+  const_iterator end() const { return const_iterator(this, size()); }
 
-  const_iterator cend() const {
-    return const_iterator(this, size());
-  }
+  const_iterator cend() const { return const_iterator(this, size()); }
 
-  reverse_iterator rbegin() {
-    return reverse_iterator(end());
-  }
+  reverse_iterator rbegin() { return reverse_iterator(end()); }
 
-  const_reverse_iterator rbegin() const {
-    return const_reverse_iterator(end());
-  }
+  const_reverse_iterator rbegin() const { return const_reverse_iterator(end()); }
 
-  const_reverse_iterator crbegin() const {
-    return const_reverse_iterator(end());
-  }
+  const_reverse_iterator crbegin() const { return const_reverse_iterator(end()); }
 
-  reverse_iterator rend() {
-    return reverse_iterator(begin());
-  }
+  reverse_iterator rend() { return reverse_iterator(begin()); }
 
-  const_reverse_iterator rend() const {
-    return const_reverse_iterator(begin());
-  }
+  const_reverse_iterator rend() const { return const_reverse_iterator(begin()); }
 
-  const_reverse_iterator crend() const {
-    return const_reverse_iterator(begin());
-  }
+  const_reverse_iterator crend() const { return const_reverse_iterator(begin()); }
 
   Iterator insert(iterator pos, const T& value) {
     size_t index = pos - begin();
