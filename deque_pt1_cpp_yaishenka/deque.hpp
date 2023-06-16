@@ -50,8 +50,8 @@ class Deque {
     if (index >= numElements_) {
       throw std::out_of_range("Index out of range");
     }
-    size_t data_index = (frontIndex_ + 1 + index) / 4;
-    size_t element_index = (frontIndex_ + 1 + index) % 4;
+    size_t data_index = (frontIndex_ + index) / 4;
+    size_t element_index = (frontIndex_ + index) % 4;
     return data_[data_index][element_index];
   }
 
