@@ -202,12 +202,12 @@ class Deque {
   using const_iterator = Iterator;
   using const_reverse_iterator = std::reverse_iterator<const_iterator>;
 
-  Iterator begin() { return Iterator(this, 0); }
+  Iterator begin() { return Iterator(this, 1); }
 
   Iterator end() { return Iterator(this, backIndex_); }
 
   const_iterator begin() const {
-    return const_iterator(const_cast<Deque*>(this), 0);
+    return const_iterator(const_cast<Deque*>(this), 1);
   }
 
   const_iterator end() const {
