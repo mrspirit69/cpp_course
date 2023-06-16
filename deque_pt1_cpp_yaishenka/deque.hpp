@@ -223,8 +223,7 @@ class Deque {
     size_t index = pos - begin();
     push_back(value);
     for (size_t i = numElements_ - 1; i > index; --i) {
-      std::swap(data_[(frontIndex_ + i) / 4][(frontIndex_ + i) % 4],
-                data_[(frontIndex_ + i - 1) / 4][(frontIndex_ + i - 1) % 4]);
+      std::swap(data_[i], data_[i - 1]);
     }
     return Iterator(this, index);
   }
@@ -232,8 +231,7 @@ class Deque {
   Iterator erase(Iterator pos) {
     size_t index = pos - begin();
     for (size_t i = index; i < numElements_ - 1; ++i) {
-      std::swap(data_[(frontIndex_ + i) / 4][(frontIndex_ + i) % 4],
-                data_[(frontIndex_ + i + 1) / 4][(frontIndex_ + i + 1) % 4]);
+      std::swap(data[i], data[i + 1]);
     }
     pop_back();
     return Iterator(this, index);
