@@ -118,6 +118,10 @@ class List {
 
   iterator cend() const { return iterator(nullptr); }
 
+  iterator rbegin() { return end() }
+
+  iterator rend() { return begin() }
+
  private:
   Node* head_;
   Node* tail_;
