@@ -93,16 +93,16 @@ class Deque {
   void push_front(const T& value) {
     if (frontIndex_ == 0) {
       if (backIndex_ == data_.size() * 4) {
-        data_.push_back(std::vector<T>());
+        data_.push_back(std::vector<T>(1));
       }
-      ++backIndex_;
       for (size_t i = backIndex_; i > 0; --i) {
         data_[i / 4][i % 4] = data_[(i - 1) / 4][(i - 1) % 4];
       }
+      ++backIndex_;
     } else {
       --frontIndex_;
     }
-    data_[frontIndex_ / 4][(frontIndex_ - 1) % 4] = value;
+    data_[frontIndex_ / 4][frontIndex_ % 4] = value;
     ++numElements_;
   }
 
