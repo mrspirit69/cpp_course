@@ -29,7 +29,7 @@ class List {
 
     ptr->front = tmp;
     tmp->front->back = tmp;
-    ++sz_;
+    ++size_;
   }
   void put_after(Node* ptr, T&& value) {
     Node* tmp = alloc_traits::allocate(allocator_, 1);
