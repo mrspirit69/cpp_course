@@ -47,9 +47,7 @@ class Deque {
   bool empty() const { return numElements_ == 0; }
 
   T& operator[](size_t index) {
-    size_t data_index = (frontIndex_ + index) / 4;
-    size_t element_index = (frontIndex_ + index) % 4;
-    return data_[data_index][element_index];
+    return data_[(frontIndex_ + index) % data_.size()];
   }
 
   const T& operator[](size_t index) const {
