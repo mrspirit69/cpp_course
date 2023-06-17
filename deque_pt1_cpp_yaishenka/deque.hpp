@@ -1,236 +1,560 @@
-#include <iostream>
-#include <stdexcept>
+#include <iterator>
+#include <type_traits>
 #include <vector>
 
-template<typename T, bool IsConst = false>
-class Iterator;
-
-template<typename T>
+template <typename T>
 class Deque {
  public:
-  using iterator = Iterator<T>;
-  using const_iterator = Iterator<T, true>;
-  using reverse_iterator = std::reverse_iterator<iterator>;
-  using const_reverse_iterator = std::reverse_iterator<const_iterator>;
+  Deque() : startInd_(0), endInd_(0), startBlockInd_(0), endBlockInd_(0) {
+    data_.push_back((T*)new char[kBlockSize * sizeof(T)]);
+  };
 
-  Deque() = default;
+  Deque(size_t count) : data_((count + kBlockSize - 1) / kBlockSize) {
+    startInd_ = 0;
+    endInd_ = count % kBlockSize;
+    startBlockInd_ = 0;
+    endBlockInd_ = count / kBlockSize;
 
-  Deque(const Deque& other) : data_(other.data_), front_idx_(other.front_idx_) {}
-
-  Deque(size_t count) { data_.resize(count); }
-
-  Deque(size_t count, const T& value) { data_.resize(count, value); }
-
-  ~Deque() = default;
-
-  Deque& operator=(const Deque& other) {
-    if (this != &other) {
-      data_ = other.data_;
-      front_idx_ = other.front_idx_;
+    for (auto& ptr : data_) {
+      ptr = (T*)new char[kBlockSize * sizeof(T)];
+      memset(ptr, 0, kBlockSize * sizeof(T));
     }
+
+    if (endInd_ == kBlockSize) {
+      endInd_ = 0;
+      ++endBlockInd_;
+      data_.push_back((T*)new char[kBlockSize * sizeof(T)]);
+      memset(data_.back(), 0, kBlockSize * sizeof(T));
+    }
+  };
+
+  Deque(size_t count, const T& value) : Deque(count) {
+    int block_ind = 0;
+    int ind = 0;
+
+    try {
+      while ((count--) != 0) {
+        new (&(data_[block_ind][ind])) T(value);
+        ++ind;
+        if (ind == kBlockSize) {
+          ++block_ind;
+          ind = 0;
+        }
+      }
+    } catch (...) {
+      throw;
+    }
+  };
+
+  Deque(const Deque& deque)
+      : data_(deque.data_.size(), nullptr),
+        startInd_(deque.startInd_),
+        endInd_(deque.endInd_),
+        startBlockInd_(deque.startBlockInd_),
+        endBlockInd_(deque.endBlockInd_) {
+    for (size_t i = 0; i < (size_t)deque.data_.size(); ++i) {
+      data_[i] = (T*)new char[kBlockSize * sizeof(T)];
+      memcpy(data_[i], deque.data_[i], sizeof(T) * kBlockSize);
+    }
+  };
+
+  Deque& operator=(const Deque& deque) {
+    for (auto ptr : data_) {
+      delete[] (char*)ptr;
+    }
+
+    startInd_ = deque.startInd_;
+    endInd_ = deque.endInd_;
+    startBlockInd_ = deque.startBlockInd_;
+    endBlockInd_ = deque.endBlockInd_;
+
+    data_.resize(deque.data_.size());
+    for (size_t i = 0; i < (size_t)data_.size(); ++i) {
+      data_[i] = (T*)new char[kBlockSize * sizeof(T)];
+      memcpy(data_[i], deque.data_[i], sizeof(T) * kBlockSize);
+    }
+
     return *this;
-  }
+  };
 
-  size_t size() const { return data_.size(); }
-
-  bool empty() const { return data_.empty(); }
-
-  T& operator[](size_t index_) { return data_[get_absolute_index(index_)]; }
-
-  const T& operator[](size_t index_) const {
-    return data_[get_absolute_index(index_)];
-  }
-
-  T& at(size_t index_) {
-    if (index_ >= size()) {
-      throw std::out_of_range("Index out of range");
+  ~Deque() noexcept {
+    for (auto ptr : data_) {
+      delete[] (char*)ptr;
     }
-    return data_[get_absolute_index(index_)];
-  }
+  };
 
-  const T& at(size_t index_) const {
-    if (index_ >= size()) {
-      throw std::out_of_range("Index out of range");
+  size_t size() const noexcept {
+    if (startBlockInd_ == endBlockInd_) {
+      return endInd_ - startInd_;
     }
-    return data_[get_absolute_index(index_)];
-  }
 
-  void push_back(const T& value) { data_.push_back(value); }
+    size_t res = 0;
+    res += kBlockSize * (endBlockInd_ - startBlockInd_ - 1);
+    res += kBlockSize - startInd_;
+    res += endInd_;
+    return res;
+  };
+
+  bool empty() const noexcept {
+    return startBlockInd_ == endBlockInd_ && startInd_ == endInd_;
+  };
+
+  T& operator[](size_t ind) {
+    size_t cur_block_ind = startBlockInd_ + ind / kBlockSize;
+    size_t cur_ind = startInd_ + ind % kBlockSize;
+
+    cur_block_ind += cur_ind / kBlockSize;
+    cur_ind %= kBlockSize;
+
+    return data_[cur_block_ind][cur_ind];
+  };
+
+  const T& operator[](size_t ind) const {
+    size_t cur_block_ind = startBlockInd_ + ind / kBlockSize;
+    size_t cur_ind = startInd_ + ind % kBlockSize;
+
+    cur_block_ind += cur_ind / kBlockSize;
+    cur_ind %= kBlockSize;
+
+    return data_[cur_block_ind][cur_ind];
+  };
+
+  T& at(size_t ind) {
+    iterator iter = begin() + ind;
+
+    if (ind >= size()) {
+      throw std::out_of_range("");
+    }
+
+    return *iter;
+  };
+
+  const T& at(size_t ind) const {
+    iterator iter = begin() + ind;
+
+    if (ind >= size()) {
+      throw std::out_of_range("");
+    }
+
+    return *iter;
+  };
+
+  void push_back(const T& value) {
+    try {
+      new (&(data_[endBlockInd_][endInd_])) T(value);
+    } catch (...) {
+      throw;
+    }
+    ++endInd_;
+    if (endInd_ == kBlockSize) {
+      endInd_ = 0;
+      ++endBlockInd_;
+      if ((int64_t)data_.size() == endBlockInd_) {
+        data_.push_back((T*)new char[kBlockSize * sizeof(T)]);
+      }
+    }
+  };
 
   void pop_back() {
-    if (empty()) {
-      throw std::out_of_range("Deque is empty");
+    if (endInd_ == 0) {
+      endInd_ = kBlockSize - 1;
+      --endBlockInd_;
+    } else {
+      --endInd_;
     }
-    data_.pop_back();
   }
 
   void push_front(const T& value) {
-    data_.insert(data_.begin() + front_idx_, value);
-    front_idx_++;
+    if (startInd_ == 0) {
+      if (startBlockInd_ == 0) {
+        data_.insert(data_.begin(), (T*)new char[kBlockSize * sizeof(T)]);
+        ++endBlockInd_;
+      } else {
+        --startBlockInd_;
+      }
+
+      startInd_ = kBlockSize - 1;
+    } else {
+      --startInd_;
+    }
+
+    try {
+      new (&(data_[startBlockInd_][startInd_])) T(value);
+    } catch (...) {
+      pop_front();
+      throw;
+    }
   }
 
   void pop_front() {
-    if (empty()) {
-      throw std::out_of_range("Deque is empty");
+    ++startInd_;
+    if (startInd_ == kBlockSize) {
+      ++startBlockInd_;
+      startInd_ = 0;
     }
-    data_.erase(data_.begin() + front_idx_);
-    front_idx_--;
-  }
+  };
 
-  iterator begin() { return iterator(this, 0); }
+  template <bool IsConst>
+  class RawIterator;
+
+  template <class Iter>
+  class ReverseIterator;
+
+  using iterator = RawIterator<false>;
+  using const_iterator = RawIterator<true>;
+  using reverse_iterator = ReverseIterator<iterator>;
+  using const_reverse_iterator = ReverseIterator<const_iterator>;
+
+  void insert(iterator iter, const T& value) {
+    int64_t dist_start = iter - begin();
+    int64_t dist_end = end() - iter;
+
+    if (dist_start > dist_end) {
+      push_back(*(end() - 1));
+      shift_right(iter, end() - 1);
+    } else {
+      push_front(*begin());
+      if (begin().ind_ == kBlockSize - 1) {
+        ++iter.blockInd_;
+      }
+      shift_left(begin(), iter);
+      --iter;
+    }
+    *iter = value;
+  };
+
+  void erase(iterator iter) {
+    int64_t dist_start = iter - begin();
+    int64_t dist_end = end() - iter;
+
+    if (dist_start > dist_end) {
+      shift_left(iter, end());
+      pop_back();
+    } else {
+      shift_right(begin() - 1, iter);
+      pop_front();
+    }
+  };
+
+  iterator begin() { return iterator(&data_, startBlockInd_, startInd_); };
 
   const_iterator begin() const {
-    return const_iterator(this, 0);
-  }
+    return const_iterator(&data_, startBlockInd_, startInd_);
+  };
 
-  iterator end() {
-    return iterator(this, size());
-  }
+  iterator end() { return iterator(&data_, endBlockInd_, endInd_); };
 
   const_iterator end() const {
-    return const_iterator(this, size());
-  }
+    return const_iterator(&data_, endBlockInd_, endInd_);
+  };
 
   const_iterator cbegin() const {
-    return const_iterator(this, 0);
-  }
+    return const_iterator(&data_, startBlockInd_, startInd_);
+  };
 
   const_iterator cend() const {
-    return const_iterator(this, size());
-  }
+    return const_iterator(&data_, endBlockInd_, endInd_);
+  };
 
-  reverse_iterator rbegin() {
-    return reverse_iterator(end());
-  }
+  reverse_iterator rbegin() { return reverse_iterator(end() - 1); };
 
-  const_reverse_iterator rbegin() const {
-    return const_reverse_iterator(end());
-  }
-
-  reverse_iterator rend() {
-    return reverse_iterator(begin());
-  }
-
-  const_reverse_iterator rend() const {
-    return const_reverse_iterator(begin());
-  }
+  reverse_iterator rend() { return reverse_iterator(begin() - 1); };
 
   const_reverse_iterator crbegin() const {
-    return const_reverse_iterator(end());
-  }
+    return const_reverse_iterator(cend() - 1);
+  };
 
   const_reverse_iterator crend() const {
-    return const_reverse_iterator(begin());
-  }
-
-  iterator insert(iterator pos, const T& value) {
-    size_t index_ = pos.index_;
-    data_.insert(data_.begin() + get_absolute_index(index_), value);
-    front_idx_++;
-    return iterator(this, index_);
-  }
-
-  iterator erase(iterator pos) {
-    size_t index_ = pos.index_;
-    data_.erase(data_.begin() + get_absolute_index(index_));
-    front_idx_--;
-    return iterator(this, index_);
-  }
+    return const_reverse_iterator(cbegin() - 1);
+  };
 
  private:
-  std::vector<T> data_;
-  size_t front_idx_ = 0;
+  std::vector<T*> data_;
+  int64_t startInd_;
+  int64_t endInd_;
+  int64_t startBlockInd_;
+  int64_t endBlockInd_;
 
-  size_t get_absolute_index(size_t relative_index) const {
-    return (front_idx_ + relative_index) % data_.size();
+  static const int64_t kBlockSize = 1000;
+
+  void shift_right(iterator left, iterator right) {
+    if (left == right) {
+      return;
+    }
+
+    iterator prev = right--;
+    while (left != right) {
+      *prev = *right;
+      --right;
+      --prev;
+    }
+  }
+
+  void shift_left(iterator left, iterator right) {
+    if (left == right) {
+      return;
+    }
+
+    iterator prev = left++;
+    while (left != right) {
+      *prev = *left;
+      ++left;
+      ++prev;
+    }
   }
 };
 
-template<typename T, bool IsConst>
-class Iterator {
+template <typename T>
+template <bool IsConst>
+class Deque<T>::RawIterator {
  public:
-  using value_type = typename std::conditional<IsConst, const T, T>::type;
-  using pointer = value_type*;
-  using reference = value_type&;
-  using iterator_category = std::random_access_iterator_tag;
-
   friend class Deque<T>;
 
-  Iterator() : deque_(nullptr), index_(0) {}
+  using iterator_category = std::random_access_iterator_tag;
+  using value_type = std::conditional_t<IsConst, const T, T>;
+  using difference_type = ptrdiff_t;
+  using pointer = value_type*;
+  using reference = value_type&;
 
-  Iterator(const Iterator& other) = default;
+  using vector_type =
+      std::conditional_t<IsConst, const std::vector<T*>, std::vector<T*>>;
 
-  Iterator& operator=(const Iterator& other) = default;
+  RawIterator(vector_type* data, int64_t block_ind, int64_t ind)
+      : data_(data), blockInd_(block_ind), ind_(ind){};
+  RawIterator(const RawIterator& iter) = default;
+  RawIterator& operator=(const RawIterator& iter) = default;
+  ~RawIterator() = default;
 
-  reference operator*() const { return (*deque_)[index_]; }
-
-  pointer operator->() const { return &(*deque_)[index_]; }
-
-  Iterator& operator++() {
-    ++index_;
+  RawIterator& operator++() {
+    ++ind_;
+    if (ind_ == kBlockSize) {
+      ++blockInd_;
+      ind_ = 0;
+    }
     return *this;
-  }
+  };
 
-  Iterator operator++(int) {
-    Iterator old = *this;
+  RawIterator operator++(int) {
+    RawIterator tmp = *this;
     ++(*this);
-    return old;
-  }
+    return tmp;
+  };
 
-  Iterator& operator--() {
-    --index_;
+  RawIterator& operator--() {
+    if (ind_ == 0) {
+      --blockInd_;
+      ind_ = kBlockSize - 1;
+    } else {
+      --ind_;
+    }
     return *this;
-  }
+  };
 
-  Iterator operator--(int) {
-    Iterator old = *this;
+  RawIterator operator--(int) {
+    RawIterator tmp = *this;
     --(*this);
-    return old;
-  }
+    return tmp;
+  };
 
-  Iterator& operator+=(ptrdiff_t n) {
-    index_ += n;
+  RawIterator operator+(int64_t value) const {
+    if (value < 0) {
+      return *this - (-value);
+    }
+
+    int64_t cur_block_ind = blockInd_ + value / kBlockSize;
+    int64_t cur_ind = ind_ + value % kBlockSize;
+
+    cur_block_ind += cur_ind / kBlockSize;
+    cur_ind %= kBlockSize;
+
+    return RawIterator(data_, cur_block_ind, cur_ind);
+  };
+
+  RawIterator& operator+=(int64_t value) {
+    if (value < 0) {
+      return *this -= (-value);
+    }
+
+    int64_t cur_block_ind = blockInd_ + value / kBlockSize;
+    int64_t cur_ind = ind_ + value % kBlockSize;
+
+    cur_block_ind += cur_ind / kBlockSize;
+    cur_ind %= kBlockSize;
+
+    blockInd_ = cur_block_ind;
+    ind_ = cur_ind;
     return *this;
-  }
+  };
 
-  Iterator operator+(ptrdiff_t n) const {
-    Iterator temp = *this;
-    temp += n;
-    return temp;
-  }
+  RawIterator operator-(int64_t value) const {
+    if (value < 0) {
+      return *this + (-value);
+    }
 
-  friend Iterator operator+(ptrdiff_t n, const Iterator& it) { return it + n; }
+    int64_t cur_block_ind = blockInd_ - value / kBlockSize;
+    int64_t cur_ind = ind_;
 
-  Iterator& operator-=(ptrdiff_t n) {
-    index_ -= n;
+    if (value % kBlockSize > cur_ind) {
+      --cur_block_ind;
+      cur_ind = kBlockSize - (value % kBlockSize - cur_ind);
+    } else {
+      cur_ind -= value % kBlockSize;
+    }
+
+    return RawIterator(data_, cur_block_ind, cur_ind);
+  };
+
+  RawIterator& operator-=(int64_t value) {
+    if (value < 0) {
+      return *this += (-value);
+    }
+
+    int64_t cur_block_ind = blockInd_ - value / kBlockSize;
+    int64_t cur_ind = ind_;
+
+    if (value % kBlockSize > cur_ind) {
+      --cur_block_ind;
+      cur_ind = kBlockSize - (value % kBlockSize - cur_ind);
+    } else {
+      cur_ind -= value % kBlockSize;
+    }
+
+    blockInd_ = cur_block_ind;
+    ind_ = cur_ind;
     return *this;
-  }
+  };
 
-  Iterator operator-(ptrdiff_t n) const {
-    Iterator temp = *this;
-    temp -= n;
-    return temp;
-  }
+  bool operator==(const RawIterator& iter) const {
+    return blockInd_ == iter.blockInd_ && ind_ == iter.ind_;
+  };
+  bool operator!=(const RawIterator& iter) const { return !(*this == iter); };
+  bool operator<(const RawIterator& iter) const {
+    if (blockInd_ > iter.blockInd_) {
+      return false;
+    }
+    if (blockInd_ < iter.blockInd_) {
+      return true;
+    }
+    return ind_ < iter.ind_;
+  };
+  bool operator>(const RawIterator& iter) const { return iter < *this; };
+  bool operator>=(const RawIterator& iter) const { return !(*this < iter); };
+  bool operator<=(const RawIterator& iter) const { return !(iter < *this); };
 
-  ptrdiff_t operator-(const Iterator& other) const { return index_ - other.index_; }
+  difference_type operator-(const RawIterator& iter) const {
+    if (*this == iter) {
+      return 0;
+    }
+    if (*this < iter) {
+      return -(iter - *this);
+    }
 
-  bool operator==(const Iterator& other) const {
-    return deque_ == other.deque_ && index_ == other.index_;
-  }
+    if (blockInd_ == iter.blockInd_) {
+      return ind_ - iter.ind_;
+    }
 
-  bool operator!=(const Iterator& other) const { return !(*this == other); }
+    difference_type res = (blockInd_ - iter.blockInd_ - 1) * kBlockSize;
+    res += kBlockSize - iter.ind_;
+    res += ind_;
+    return res;
+  };
 
-  bool operator<(const Iterator& other) const { return index_ < other.index_; }
+  reference operator*() { return (*data_)[blockInd_][ind_]; };
+  const T& operator*() const { return (*data_)[blockInd_][ind_]; };
 
-  bool operator>(const Iterator& other) const { return index_ > other.index_; }
-
-  bool operator<=(const Iterator& other) const { return index_ <= other.index_; }
-
-  bool operator>=(const Iterator& other) const { return index_ >= other.index_; }
+  pointer operator->() { return &((*data_)[blockInd_][ind_]); };
+  const T* operator->() const { return &((*data_)[blockInd_][ind_]); };
 
  private:
-  Iterator(Deque<T>* d, size_t i) : deque_(d), index_(i) {}
+  vector_type* data_;
+  int64_t blockInd_;
+  int64_t ind_;
+};
 
-  Deque<T>* deque_;
-  size_t index_;
+template <typename T>
+template <class Iter>
+class Deque<T>::ReverseIterator {
+ public:
+  friend class Deque<T>;
+
+  using iterator_category = std::random_access_iterator_tag;
+  using value_type = typename Iter::value_type;
+  using difference_type = typename Iter::difference_type;
+  using pointer = typename Iter::pointer;
+  using reference = typename Iter::reference;
+
+  ReverseIterator(Iter iter) : base_(iter){};
+  ReverseIterator(const ReverseIterator& iter) = default;
+  ReverseIterator& operator=(const ReverseIterator& iter) = default;
+  ~ReverseIterator() = default;
+
+  ReverseIterator& operator++() {
+    --base_;
+    return *this;
+  };
+
+  ReverseIterator operator++(int) {
+    ReverseIterator tmp = *this;
+    ++(*this);
+    return tmp;
+  };
+
+  ReverseIterator& operator--() {
+    ++base_;
+    return *this;
+  };
+
+  ReverseIterator operator--(int) {
+    ReverseIterator tmp = *this;
+    --(*this);
+    return tmp;
+  };
+
+  ReverseIterator operator+(int value) const {
+    return ReverseIterator(base_ - value);
+  };
+
+  ReverseIterator& operator+=(int value) {
+    base_ -= value;
+    return *this;
+  };
+
+  ReverseIterator operator-(int value) const {
+    return ReverseIterator(base_ + value);
+  };
+
+  ReverseIterator& operator-=(int value) {
+    base_ += value;
+    return *this;
+  };
+
+  bool operator==(const ReverseIterator& iter) const {
+    return base_ == iter.base_;
+  };
+  bool operator!=(const ReverseIterator& iter) const {
+    return !(*this == iter);
+  };
+  bool operator<(const ReverseIterator& iter) const {
+    return base_ > iter.base_;
+  };
+  bool operator>(const ReverseIterator& iter) const { return iter < *this; };
+  bool operator>=(const ReverseIterator& iter) const {
+    return !(*this < iter);
+  };
+  bool operator<=(const ReverseIterator& iter) const {
+    return !(iter < *this);
+  };
+
+  difference_type operator-(const ReverseIterator& iter) const {
+    return iter.base_ - base_;
+  };
+
+  reference operator*() { return *base_; };
+  const T& operator*() const { return *base_; };
+
+  pointer operator->() { return &(*base_); };
+  const T* operator->() const { return &(*base_); };
+
+ private:
+  Iter base_;
 };
