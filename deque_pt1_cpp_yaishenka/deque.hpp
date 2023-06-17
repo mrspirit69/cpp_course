@@ -118,9 +118,9 @@ class Deque {
     size_t index_;
 
    public:
-    using value_type = T;
-    using pointer = T*;
-    using reference = T&;
+    using value_type = typename std::conditional<IsConst, const T, T>::type;
+    using pointer = value_type*;
+    using reference = value_type&;
     using iterator_category = std::random_access_iterator_tag;
     using difference_type = std::ptrdiff_t;
 
