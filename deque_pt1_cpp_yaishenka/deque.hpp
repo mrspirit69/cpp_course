@@ -9,8 +9,6 @@ class Deque {
   size_t frontIndex_;
   size_t backIndex_;
   size_t numElements_;
-  iterator frontIter_;
-  iterator backIter_;
 
  public:
   Deque() : frontIndex_(0), backIndex_(0), numElements_(0) {}
