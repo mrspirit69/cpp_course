@@ -15,66 +15,66 @@ class Deque {
 
   Deque() = default;
 
-  Deque(const Deque& other) : data(other.data), front_idx(other.front_idx) {}
+  Deque(const Deque& other) : data_(other.data_), front_idx_(other.front_idx_) {}
 
-  Deque(size_t count) { data.resize(count); }
+  Deque(size_t count) { data_.resize(count); }
 
-  Deque(size_t count, const T& value) { data.resize(count, value); }
+  Deque(size_t count, const T& value) { data_.resize(count, value); }
 
   ~Deque() = default;
 
   Deque& operator=(const Deque& other) {
     if (this != &other) {
-      data = other.data;
-      front_idx = other.front_idx;
+      data_ = other.data_;
+      front_idx_ = other.front_idx_;
     }
     return *this;
   }
 
-  size_t size() const { return data.size(); }
+  size_t size() const { return data_.size(); }
 
-  bool empty() const { return data.empty(); }
+  bool empty() const { return data_.empty(); }
 
-  T& operator[](size_t index) { return data[getAbsoluteIndex(index)]; }
+  T& operator[](size_t index_) { return data_[get_absolute_index(index_)]; }
 
-  const T& operator[](size_t index) const {
-    return data[getAbsoluteIndex(index)];
+  const T& operator[](size_t index_) const {
+    return data_[get_absolute_index(index_)];
   }
 
-  T& at(size_t index) {
-    if (index >= size()) {
+  T& at(size_t index_) {
+    if (index_ >= size()) {
       throw std::out_of_range("Index out of range");
     }
-    return data[getAbsoluteIndex(index)];
+    return data_[get_absolute_index(index_)];
   }
 
-  const T& at(size_t index) const {
-    if (index >= size()) {
+  const T& at(size_t index_) const {
+    if (index_ >= size()) {
       throw std::out_of_range("Index out of range");
     }
-    return data[getAbsoluteIndex(index)];
+    return data_[get_absolute_index(index_)];
   }
 
-  void push_back(const T& value) { data.push_back(value); }
+  void push_back(const T& value) { data_.push_back(value); }
 
   void pop_back() {
     if (empty()) {
       throw std::out_of_range("Deque is empty");
     }
-    data.pop_back();
+    data_.pop_back();
   }
 
   void push_front(const T& value) {
-    data.insert(data.begin() + front_idx, value);
-    front_idx++;
+    data_.insert(data_.begin() + front_idx_, value);
+    front_idx_++;
   }
 
   void pop_front() {
     if (empty()) {
       throw std::out_of_range("Deque is empty");
     }
-    data.erase(data.begin() + front_idx);
-    front_idx--;
+    data_.erase(data_.begin() + front_idx_);
+    front_idx_--;
   }
 
   iterator begin() { return iterator(this, 0); }
@@ -124,25 +124,25 @@ class Deque {
   }
 
   iterator insert(iterator pos, const T& value) {
-    size_t index = pos.index;
-    data.insert(data.begin() + getAbsoluteIndex(index), value);
-    front_idx++;
-    return iterator(this, index);
+    size_t index_ = pos.index_;
+    data_.insert(data_.begin() + get_absolute_index(index_), value);
+    front_idx_++;
+    return iterator(this, index_);
   }
 
   iterator erase(iterator pos) {
-    size_t index = pos.index;
-    data.erase(data.begin() + getAbsoluteIndex(index));
-    front_idx--;
-    return iterator(this, index);
+    size_t index_ = pos.index_;
+    data_.erase(data_.begin() + get_absolute_index(index_));
+    front_idx_--;
+    return iterator(this, index_);
   }
 
  private:
-  std::vector<T> data;
-  size_t front_idx = 0;
+  std::vector<T> data_;
+  size_t front_idx_ = 0;
 
-  size_t getAbsoluteIndex(size_t relativeIndex) const {
-    return (front_idx + relativeIndex) % data.size();
+  size_t get_absolute_index(size_t relative_index) const {
+    return (front_idx_ + relative_index) % data_.size();
   }
 };
 
@@ -156,18 +156,18 @@ class Iterator {
 
   friend class Deque<T>;
 
-  Iterator() : deque(nullptr), index(0) {}
+  Iterator() : deque_(nullptr), index_(0) {}
 
   Iterator(const Iterator& other) = default;
 
   Iterator& operator=(const Iterator& other) = default;
 
-  reference operator*() const { return (*deque)[index]; }
+  reference operator*() const { return (*deque_)[index_]; }
 
-  pointer operator->() const { return &(*deque)[index]; }
+  pointer operator->() const { return &(*deque_)[index_]; }
 
   Iterator& operator++() {
-    ++index;
+    ++index_;
     return *this;
   }
 
@@ -178,7 +178,7 @@ class Iterator {
   }
 
   Iterator& operator--() {
-    --index;
+    --index_;
     return *this;
   }
 
@@ -189,7 +189,7 @@ class Iterator {
   }
 
   Iterator& operator+=(ptrdiff_t n) {
-    index += n;
+    index_ += n;
     return *this;
   }
 
@@ -202,7 +202,7 @@ class Iterator {
   friend Iterator operator+(ptrdiff_t n, const Iterator& it) { return it + n; }
 
   Iterator& operator-=(ptrdiff_t n) {
-    index -= n;
+    index_ -= n;
     return *this;
   }
 
@@ -212,25 +212,25 @@ class Iterator {
     return temp;
   }
 
-  ptrdiff_t operator-(const Iterator& other) const { return index - other.index; }
+  ptrdiff_t operator-(const Iterator& other) const { return index_ - other.index_; }
 
   bool operator==(const Iterator& other) const {
-    return deque == other.deque && index == other.index;
+    return deque_ == other.deque_ && index_ == other.index_;
   }
 
   bool operator!=(const Iterator& other) const { return !(*this == other); }
 
-  bool operator<(const Iterator& other) const { return index < other.index; }
+  bool operator<(const Iterator& other) const { return index_ < other.index_; }
 
-  bool operator>(const Iterator& other) const { return index > other.index; }
+  bool operator>(const Iterator& other) const { return index_ > other.index_; }
 
-  bool operator<=(const Iterator& other) const { return index <= other.index; }
+  bool operator<=(const Iterator& other) const { return index_ <= other.index_; }
 
-  bool operator>=(const Iterator& other) const { return index >= other.index; }
+  bool operator>=(const Iterator& other) const { return index_ >= other.index_; }
 
  private:
-  Iterator(Deque<T>* d, size_t i) : deque(d), index(i) {}
+  Iterator(Deque<T>* d, size_t i) : deque_(d), index_(i) {}
 
-  Deque<T>* deque;
-  size_t index;
+  Deque<T>* deque_;
+  size_t index_;
 };
