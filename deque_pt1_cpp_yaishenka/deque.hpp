@@ -77,7 +77,7 @@ class Deque {
   }
 
   void pop_back() {
-    /*if (backIndex_ % 4 == 0) {
+    if (backIndex_ % 4 == 0) {
       data_.pop_back();
       --backIndex_;
       --numElements_;
@@ -85,7 +85,7 @@ class Deque {
       data_[backIndex_ / 4].pop_back();
       --backIndex_;
       --numElements_;
-    }*/
+    }
   }
 
   void push_front(const T& value) {
@@ -106,9 +106,9 @@ class Deque {
     ++numElements_;*/
   }
 
-  void pop_front() { /*
+  void pop_front() {
     ++frontIndex_;
-    --numElements_;*/
+    --numElements_;
   }
 
   template <bool IsConst>
