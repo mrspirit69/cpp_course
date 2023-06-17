@@ -61,7 +61,7 @@ class Deque {
 
   T& at(size_t index) {
     if (index >= numElements_) {
-      throw std::out_of_range("Index out of range");
+      throw std::out_of_range("out of range");
     }
     return operator[](index);
   }
@@ -71,7 +71,7 @@ class Deque {
   }
 
   void push_back(const T& value) {
-    if (backIndex_ % 4 == 0 && backIndex_ != 0) {
+    if (backIndex_ == data_.size() * 4) {
       data_.push_back(std::vector<T>());
     }
     data_[backIndex_ / 4].push_back(value);
@@ -80,17 +80,14 @@ class Deque {
   }
 
   void pop_back() {
-    if (numElements_ == 0) {
-      throw std::out_of_range("Cannot pop from an empty deque");
+    if (backIndex_ % 4 == 0) {
+      data_.pop_back();
+      --backIndex_;
+      --numElements_;
     }
-
     data_[backIndex_ / 4].pop_back();
     --backIndex_;
     --numElements_;
-
-    if (backIndex_ % 4 == 0 && backIndex_ != 0) {
-      data_.pop_back();
-    }
   }
 
   void push_front(const T& value) {
@@ -99,30 +96,21 @@ class Deque {
         data_.push_back(std::vector<T>());
       }
       ++backIndex_;
-      data_.back().push_back(value);
+      for (size_t i = backIndex_; i > 0; --i) {
+        data_[i / 4][i % 4] = data_[(i - 1) / 4][(i - 1) % 4];
+      }
     } else {
       --frontIndex_;
-      data_[frontIndex_ / 4][frontIndex_ % 4] = value;
     }
-
+    data_[frontIndex_ / 4][frontIndex_ % 4] = value;
     ++numElements_;
   }
 
   void pop_front() {
-    if (numElements_ == 0) {
-      throw std::out_of_range("Cannot pop from an empty deque");
-    }
-
-    if (frontIndex_ % 4 == 3) {
-      data_.erase(data_.begin());
-      --backIndex_;
-    } else {
-      ++frontIndex_;
-    }
-
+    ++frontIndex_;
     --numElements_;
   }
-
+  template <bool IsConst>
   class Iterator {
    private:
     Deque* deque_;
@@ -136,12 +124,14 @@ class Deque {
     using difference_type = std::ptrdiff_t;
 
     Iterator(Deque* deque, size_t index) : deque_(deque), index_(index) {}
-
-    Iterator(const Iterator& iter) = default;
-
-    Iterator& operator=(const Iterator& iter) {
+    const Iterator& operator=(const Iterator& iter) {
       index_ = iter.index_;
       return *this;
+    }
+    Iterator(const Iterator& iter) = default;
+
+    operator Iterator<true>() const {
+      return operator<true>(index_);
     }
 
     Iterator& operator++() {
@@ -150,7 +140,7 @@ class Deque {
     }
 
     Iterator operator++(int) {
-      Iterator prev(*this);
+      Iterator prev(deque_, index_);
       ++index_;
       return prev;
     }
@@ -161,7 +151,7 @@ class Deque {
     }
 
     Iterator operator--(int) {
-      Iterator prev(*this);
+      Iterator prev(deque_, index_);
       --index_;
       return prev;
     }
@@ -171,14 +161,14 @@ class Deque {
       return *this;
     }
 
-    Iterator operator+(size_t n) const { return Iterator(*this) += n; }
+    Iterator operator+(size_t n) const { return Iterator(deque_, index_ + n); }
 
     Iterator& operator-=(size_t n) {
       index_ -= n;
       return *this;
     }
 
-    Iterator operator-(size_t n) const { return Iterator(*this) -= n; }
+    Iterator operator-(size_t n) const { return Iterator(deque_, index_ - n); }
 
     bool operator==(const Iterator& other) const {
       return index_ == other.index_;
@@ -211,18 +201,22 @@ class Deque {
     }
   };
 
-  using iterator = Iterator;
-  using const_iterator = Iterator;
+  using iterator = Iterator<false>;
   using reverse_iterator = std::reverse_iterator<Iterator>;
-  using const_reverse_iterator = std::reverse_iterator<Iterator>;
+  using const_iterator = Iterator<true>;
+  using const_reverse_iterator = std::reverse_iterator<const_iterator>;
 
-  iterator begin() { return Iterator(this, frontIndex_); }
+  Iterator begin() { return Iterator(this, 0); }
 
-  iterator end() { return Iterator(this, backIndex_); }
+  Iterator end() { return Iterator(this, backIndex_); }
 
-  const_iterator begin() const { return const_iterator(this, frontIndex_); }
+  const_iterator begin() const {
+    return const_iterator(const_cast<Deque*>(this), 0);
+  }
 
-  const_iterator end() const { return const_iterator(this, backIndex_); }
+  const_iterator end() const {
+    return const_iterator(const_cast<Deque*>(this), backIndex_);
+  }
 
   const_iterator cbegin() const { return begin(); }
 
@@ -243,4 +237,24 @@ class Deque {
   const_reverse_iterator crbegin() const { return rbegin(); }
 
   const_reverse_iterator crend() const { return rend(); }
+
+  Iterator insert(Iterator pos, const T& value) {
+    size_t index = pos - begin();
+    push_back(value);
+    for (size_t i = numElements_ - 1; i > index; --i) {
+      std::swap(data_[(frontIndex_ + i) / 4][(frontIndex_ + i) % 4],
+                data_[(frontIndex_ + i - 1) / 4][(frontIndex_ + i - 1) % 4]);
+    }
+    return Iterator(this, index);
+  }
+
+  Iterator erase(Iterator pos) {
+    size_t index = pos - begin();
+    for (size_t i = index; i < numElements_ - 1; ++i) {
+      std::swap(data_[(frontIndex_ + i) / 4][(frontIndex_ + i) % 4],
+                data_[(frontIndex_ + i + 1) / 4][(frontIndex_ + i + 1) % 4]);
+    }
+    pop_back();
+    return Iterator(this, index);
+  }
 };
