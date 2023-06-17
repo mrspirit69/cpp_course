@@ -245,7 +245,7 @@ class Deque {
       std::swap(data_[(frontIndex_ + i) / 4][(frontIndex_ + i) % 4],
                 data_[(frontIndex_ + i - 1) / 4][(frontIndex_ + i - 1) % 4]);
     }
-    return Iterator(this, index);
+    return iterator(this, index);
   }
 
   iterator erase(iterator pos) {
