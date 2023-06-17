@@ -255,6 +255,6 @@ class Deque {
                 data_[(frontIndex_ + i + 1) / 4][(frontIndex_ + i + 1) % 4]);
     }
     pop_back();
-    return Iterator(this, index);
+    return iterator(this, index);
   }
 };
