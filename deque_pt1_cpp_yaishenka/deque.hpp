@@ -76,7 +76,7 @@ class Deque {
     ++numElements_;
   }
 
-  void pop_back() {
+  void pop_back() { /*
     if (backIndex_ % 4 == 0) {
       data_.pop_back();
       --backIndex_;
@@ -85,7 +85,7 @@ class Deque {
       data_[backIndex_ / 4].pop_back();
       --backIndex_;
       --numElements_;
-    }
+    }*/
   }
 
   void push_front(const T& value) {
