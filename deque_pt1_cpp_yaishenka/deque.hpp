@@ -77,16 +77,16 @@ class Deque {
   }
 
   void pop_back() {
-    if (backIndex_ % 4 == 1 && backIndex_ > 4) {
+    /*if (backIndex_ % 4 == 1 && backIndex_ > 4) {
       data_[backIndex_ / 4].pop_back();
       data_.pop_back();
       --backIndex_;
       --numElements_;
     } else {
-      data_[(backIndex_ - 1) / 4].pop_back();
+      data_[backIndex_ / 4].pop_back();
       --backIndex_;
       --numElements_;
-    }
+    }*/
   }
 
   void push_front(const T& value) {
