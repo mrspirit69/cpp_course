@@ -9,6 +9,8 @@ class Deque {
   size_t frontIndex_;
   size_t backIndex_;
   size_t numElements_;
+  iterator frontIter_;
+  iterator backIter_;
 
  public:
   Deque() : frontIndex_(0), backIndex_(0), numElements_(0) {}
@@ -107,11 +109,6 @@ class Deque {
   }
 
   void pop_front() {
-    if (frontIndex_ % 4 == 0) {
-      data_.pop_front();
-      ++frontIndex_;
-      --numElements_;
-    }
     ++frontIndex_;
     --numElements_;
   }
