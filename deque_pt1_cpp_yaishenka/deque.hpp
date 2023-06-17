@@ -192,9 +192,9 @@ class Deque {
       return index_ >= other.index_;
     }
 
-    reference& operator*() const { return deque_->operator[](index_); }
+    reference operator*() const { return deque_->operator[](index_); }
 
-    pointer* operator->() const { return &(operator*()); }
+    pointer operator->() const { return &(operator*()); }
 
     difference_type operator-(const Iterator& other) const {
       return static_cast<difference_type>(index_ - other.index_);
