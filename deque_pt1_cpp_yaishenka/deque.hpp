@@ -129,11 +129,10 @@ class Deque {
       index_ = iter.index_;
       return *this;
     }
+
     Iterator(const Iterator& iter) = default;
 
-    operator Iterator<true>() const {
-      return Iterator<true>(index_);
-    }
+    operator Iterator<true>() const { return Iterator<true>(index_); }
 
     Iterator& operator++() {
       ++index_;
