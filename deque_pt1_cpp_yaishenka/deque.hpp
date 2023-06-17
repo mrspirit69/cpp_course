@@ -28,6 +28,9 @@ class Deque {
     for (size_t i = 0; i < count; ++i) {
       push_back(value);
     }
+    if (count > 0) {
+      frontIndex_ = 1;
+    }
   }
 
   ~Deque() = default;
@@ -71,7 +74,6 @@ class Deque {
   }
 
   void push_back(const T& value) {
-    frontIndex_ = 1;
     if (backIndex_ == data_.size() * 4) {
       data_.push_back(std::vector<T>());
     }
