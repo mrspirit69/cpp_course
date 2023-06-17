@@ -28,9 +28,6 @@ class Deque {
     for (size_t i = 0; i < count; ++i) {
       push_back(value);
     }
-    if (count > 0) {
-      frontIndex_ = 1;
-    }
   }
 
   ~Deque() = default;
@@ -209,12 +206,12 @@ class Deque {
   using const_iterator = Iterator<true>;
   using const_reverse_iterator = std::reverse_iterator<const_iterator>;
 
-  iterator begin() { return iterator(this, 0); }
+  iterator begin() { return iterator(this, frontIndex_); }
 
   iterator end() { return iterator(this, numElements_); }
 
   const_iterator begin() const {
-    return const_iterator(const_cast<Deque*>(this), 0);
+    return const_iterator(const_cast<Deque*>(this), frontIndex_);
   }
 
   const_iterator end() const {
