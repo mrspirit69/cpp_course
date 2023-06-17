@@ -110,6 +110,7 @@ class Deque {
     ++frontIndex_;
     --numElements_;
   }
+
   template <bool IsConst>
   class Iterator {
    private:
@@ -206,9 +207,9 @@ class Deque {
   using const_iterator = Iterator<true>;
   using const_reverse_iterator = std::reverse_iterator<const_iterator>;
 
-  Iterator begin() { return Iterator(this, 0); }
+  iterator begin() { return iterator(this, 0); }
 
-  Iterator end() { return Iterator(this, numElements_); }
+  iterator end() { return iterator(this, numElements_); }
 
   const_iterator begin() const {
     return const_iterator(const_cast<Deque*>(this), 0);
@@ -238,7 +239,7 @@ class Deque {
 
   const_reverse_iterator crend() const { return rend(); }
 
-  Iterator insert(Iterator pos, const T& value) {
+  iterator insert(iterator pos, const T& value) {
     size_t index = pos - begin();
     push_back(value);
     for (size_t i = numElements_ - 1; i > index; --i) {
@@ -248,7 +249,7 @@ class Deque {
     return Iterator(this, index);
   }
 
-  Iterator erase(Iterator pos) {
+  iterator erase(iterator pos) {
     size_t index = pos - begin();
     for (size_t i = index; i < numElements_ - 1; ++i) {
       std::swap(data_[(frontIndex_ + i) / 4][(frontIndex_ + i) % 4],
