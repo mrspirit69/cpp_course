@@ -60,7 +60,7 @@ class Deque {
 
   Deque& operator=(const Deque& deque) {
     for (auto ptr : data_) {
-      delete[] (char*)ptr;
+      delete[](char*) ptr;
     }
 
     startInd_ = deque.startInd_;
@@ -79,7 +79,7 @@ class Deque {
 
   ~Deque() noexcept {
     for (auto ptr : data_) {
-      delete[] (char*)ptr;
+      delete[](char*) ptr;
     }
   };
 
