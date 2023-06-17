@@ -132,7 +132,7 @@ class Deque {
     Iterator(const Iterator& iter) = default;
 
     operator Iterator<true>() const {
-      return operator<true>(index_);
+      return Iterator<true>(index_);
     }
 
     Iterator& operator++() {
