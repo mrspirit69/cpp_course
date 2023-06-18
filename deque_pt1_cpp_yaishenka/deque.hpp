@@ -81,7 +81,7 @@ class Deque {
       data_[backIndex_ / 4].pop_back();
       --backIndex_;
       --numElements_;
-      if (backIndex_ != 1) {
+      if (backIndex_ != 0) {
         data_.pop_back();
       }
     } else {
