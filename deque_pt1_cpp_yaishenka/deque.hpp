@@ -106,9 +106,9 @@ class Deque {
     }*/
   }
 
-  void pop_front() {
+  void pop_front() { /*
     ++frontIndex_;
-    --numElements_;
+    --numElements_;*/
   }
 
   template <bool IsConst>
