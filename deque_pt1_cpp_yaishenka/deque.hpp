@@ -91,9 +91,7 @@ class Deque {
     }
   }
 
-  void push_front(const T& value) {
-    T tmp = value;
-  }
+  void push_front(const T& value) { T tmp = value; }
 
   void pop_front() {
     ++frontIndex_;
