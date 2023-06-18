@@ -93,9 +93,9 @@ class Deque {
 
   void push_front(const T& value) { T tmp = value; }
 
-  void pop_front() {
+  void pop_front() { /*
     ++frontIndex_;
-    --numElements_;
+    --numElements_;*/
   }
 
   template <bool IsConst>
