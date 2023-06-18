@@ -68,16 +68,15 @@ class Deque {
   }
 
   void push_back(const T& value) {
-    T tmp = value; /*
     if (backIndex_ == data_.size() * 4) {
       data_.push_back(std::vector<T>());
     }
     data_[backIndex_ / 4].push_back(value);
     ++backIndex_;
-    ++numElements_;*/
+    ++numElements_;
   }
 
-  void pop_back() { /*
+  void pop_back() {
     if (backIndex_ % 4 == 0) {
       data_.pop_back();
       --backIndex_;
@@ -86,7 +85,7 @@ class Deque {
       data_[backIndex_ / 4].pop_back();
       --backIndex_;
       --numElements_;
-    }*/
+    }
   }
 
   void push_front(const T& value) {
@@ -114,9 +113,9 @@ class Deque {
     ++numElements_;
   }
 
-  void pop_front() { /*
+  void pop_front() {
     ++frontIndex_;
-    --numElements_;*/
+    --numElements_;
   }
 
   template <bool IsConst>
