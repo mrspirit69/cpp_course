@@ -108,7 +108,7 @@ class Deque {
     if (frontIndex_ % 4 == 0) {
       data_[(frontIndex_ - 1) / 4][3] = value;
     } else {
-      data_[frontIndex_ / 4][frontIndex_ % 4];
+      data_[frontIndex_ / 4][(frontIndex_ - 1) % 4];
     }
     ++numElements_;
   }
