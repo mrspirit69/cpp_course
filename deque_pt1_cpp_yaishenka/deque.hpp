@@ -77,9 +77,8 @@ class Deque {
   }
 
   void pop_back() {
-      --backIndex_;
-      --numElements_;
-    }
+    --backIndex_;
+    --numElements_;
   }
 
   void push_front(const T& value) {
